@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Read a draft and prioritize the errors before making edits.">
+<meta name="theme-color" content="#f8f7f3">
+<meta property="og:title" content="Review a figure · Scientific Visualization Skills">
+<meta property="og:description" content="Read a draft and prioritize the errors before making edits.">
+<title>Review a figure · Scientific Visualization Skills</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top"><a class="brand" href="index.html"><img width="38" height="38" src="icon.png" alt="">Scientific Visualization</a>
+<nav aria-label="Main"><a href="index.html#skills">Skills</a><a href="index.html#install">Install</a>
+<a href="https://github.com/JLSteenwyk/scientific-visualization-skills">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main" class="wrap">
+<nav class="neighbors" aria-label="Skill pages"><a href="index.html#skills">← All skills</a>
+<span>10 / 16</span><div><a href="infographic.html" aria-label="Previous skill, Scientific infographic">Previous</a>
+<a href="improve-figure.html" aria-label="Next skill, Improve a figure">Next →</a></div></nav>
+<div class="heading"><span class="eyebrow">Check &nbsp; / &nbsp; review-figure</span>
+<h1>Review a figure</h1><p>Read a draft and prioritize the errors before making edits.</p></div>
+<section class="study" aria-label="Worked example">
+<div class="panel " data-panel>
+<div class="paneltop"><span class="eyebrow">Compare</span>
+<div class="switch" role="group" aria-label="Compare versions" hidden><button type="button" aria-pressed="false" aria-controls="view-0" data-view="0">Faulty draft</button><button type="button" aria-pressed="true" aria-controls="view-1" data-view="1">Findings</button></div></div>
+<figure id="view-0" class="view wide" hidden>
+<span class="warning">Deliberate errors · Teaching example</span><a class="enlarge" aria-label="Enlarge Faulty draft" href="images/comparisons-draft-1640.webp" data-label="Review a figure · Faulty draft"><img src="images/comparisons-draft-1640.webp" width="1640" height="930" loading="lazy" decoding="async" alt="Deliberately faulty draft. Tray II has four records at three visible positions and a label of five. The description claims tray II has the larger mean."><span aria-hidden="true">⤢</span></a>
+<figcaption><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/comparisons/draft.svg" data-local="../examples/comparisons/draft.svg">Original SVG</a><span>Object diameters · Simulated</span></figcaption></figure><figure id="view-1" class="view wide" >
+<a class="enlarge" aria-label="Enlarge Findings" href="images/audit-1640.webp" data-label="Review a figure · Findings"><img src="images/audit-1640.webp" width="1640" height="1016" fetchpriority="high" decoding="async" alt="The audit finds a reversed accessible description, a mark at 20 instead of 19 mm, a missing value counted as observed and a hidden tie at 11 mm."><span aria-hidden="true">⤢</span></a>
+<figcaption><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/comparisons/proof/audit.pdf" data-local="../examples/comparisons/proof/audit.pdf">Original PDF</a><span>Object diameters · Simulated</span></figcaption></figure><noscript><p class="resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/comparisons/draft.svg" data-local="../examples/comparisons/draft.svg">Faulty draft</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/comparisons/proof/audit.pdf" data-local="../examples/comparisons/proof/audit.pdf">Findings</a></p></noscript></div>
+<div class="reason"><span class="eyebrow">Object diameters · Simulated</span>
+<h2>What would a reader get wrong?</h2><p>An apparently tidy plot has four faults. The most consequential one is in the accessible description. It reverses which tray has the larger mean diameter.</p>
+<h3>Check it yourself</h3><p>Read the SVG description and compare it with the table. Tray I averages 14 mm and tray II averages 12.25 mm. In tray II, one diameter is missing and two are 11 mm.</p>
+<div class="resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/comparisons/samples.csv" data-local="../examples/comparisons/samples.csv">Source table</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/comparisons/README.md" data-local="../examples/comparisons/README.md">Case notes</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/skills/scientific-plotting/references/proof-review.md" data-local="../skills/scientific-plotting/references/proof-review.md">Review guide</a></div></div></section>
+<section class="try"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
+<p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
+<div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
+<button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
+<div data-skill="review-figure" data-command="Review the supplied SVG and table without editing either. Read the graphic first, then reconcile each ID, axis position, denominator and accessible claim. Rank your findings by how they could change the reading."><div class="copybox wide"><pre><code>Use $review-figure with my files. Review the supplied SVG and table without editing either. Read the graphic first, then reconcile each ID, axis position, denominator and accessible claim. Rank your findings by how they could change the reading.</code></pre>
+<button type="button" class="copy" aria-label="Copy example prompt" hidden>Copy</button></div></div>
+<div class="resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/skills/review-figure/SKILL.md" data-local="../skills/review-figure/SKILL.md">Read SKILL.md</a><a href="index.html#install">Installation</a></div></div></section>
+<nav class="following" aria-label="Continue"><a class="textlink" href="infographic.html">← Scientific infographic</a><a class="textlink" href="improve-figure.html">Improve a figure →</a></nav></main>
+<footer class="wrap">
+<div><strong>Scientific Visualization Skills</strong><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
+<nav aria-label="Resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
+<a href="https://github.com/JLSteenwyk/scientific-visualization-skills/releases">Releases</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/LICENSE" data-local="../LICENSE">MIT</a></nav>
+</footer>
+<dialog aria-label="Enlarged proof" id="viewer">
+<div class="viewerbar"><strong id="proof-title">Figure</strong><div>
+<button type="button" data-size="fit">Fit</button>
+<button type="button" data-size="large">Zoom in</button>
+<button type="button" id="close">Close <span aria-hidden="true">×</span></button></div></div>
+<div class="scroll" tabindex="0" aria-label="Zoomed proof. Use arrow keys to pan."><img id="proof-image" alt=""></div>
+</dialog>
+<p id="status" role="status" class="sr"></p>
+</body>
+</html>

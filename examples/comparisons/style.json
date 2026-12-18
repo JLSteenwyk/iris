@@ -1,0 +1,7 @@
+{
+  "terms": {"early": "First visit", "late": "Return visit"},
+  "roles": {
+    "early": {"palette": "contrast_three", "index": 1, "symbol": "circle"},
+    "late": {"palette": "contrast_three", "index": 2, "symbol": "diamond"}
+  }
+}

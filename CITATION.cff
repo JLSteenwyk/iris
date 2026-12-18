@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the collection, its release version and the specific software and data used for your figure."
+type: software
+title: Scientific Visualization Skills
+version: 1.0.0
+authors:
+  - family-names: Steenwyk
+    given-names: Jacob L.
+repository-code: "https://github.com/JLSteenwyk/scientific-visualization-skills"
+license: MIT
+keywords:
+  - scientific visualization
+  - illustration
+  - data visualization
+  - agent skills

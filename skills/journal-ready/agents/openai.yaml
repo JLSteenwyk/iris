@@ -1,0 +1,4 @@
+interface:
+  display_name: "Journal figure preflight"
+  short_description: "Check a placed figure against the destination journal"
+  default_prompt: "Use $journal-ready to preflight this PDF for Nature at 89 mm, including its caption, artwork provenance and unresolved checks."

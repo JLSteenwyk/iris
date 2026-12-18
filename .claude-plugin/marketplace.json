@@ -1,0 +1,12 @@
+{
+  "name": "scientific-visualization-skills",
+  "owner": {"name": "Jacob L. Steenwyk"},
+  "metadata": {"description": "Scientific plotting, illustration, visual storytelling and review."},
+  "plugins": [
+    {
+      "name": "sciviz",
+      "source": "./",
+      "description": "Scientific visualization skills for publication figures, visual explanations and evidence checks."
+    }
+  ]
+}

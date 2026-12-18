@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Inspect a manuscript figure at final size and flag outstanding checks.">
+<meta name="theme-color" content="#f8f7f3">
+<meta property="og:title" content="Journal preflight · Scientific Visualization Skills">
+<meta property="og:description" content="Inspect a manuscript figure at final size and flag outstanding checks.">
+<title>Journal preflight · Scientific Visualization Skills</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top"><a class="brand" href="index.html"><img width="38" height="38" src="icon.png" alt="">Scientific Visualization</a>
+<nav aria-label="Main"><a href="index.html#skills">Skills</a><a href="index.html#install">Install</a>
+<a href="https://github.com/JLSteenwyk/scientific-visualization-skills">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main" class="wrap">
+<nav class="neighbors" aria-label="Skill pages"><a href="index.html#skills">← All skills</a>
+<span>14 / 16</span><div><a href="stress-test-figure.html" aria-label="Previous skill, Stress-test a figure">Previous</a>
+<a href="learn-figure-style.html" aria-label="Next skill, Learn a lab style">Next →</a></div></nav>
+<div class="heading"><span class="eyebrow">Check &nbsp; / &nbsp; journal-ready</span>
+<h1>Journal preflight</h1><p>Inspect a manuscript figure at final size and flag outstanding checks.</p></div>
+<section class="study" aria-label="Worked example">
+<div class="panel " data-panel>
+<div class="paneltop"><span class="eyebrow">Compare</span>
+<div class="switch" role="group" aria-label="Compare versions" hidden><button type="button" aria-pressed="false" aria-controls="view-0" data-view="0">Wide proof</button><button type="button" aria-pressed="true" aria-controls="view-1" data-view="1">Recomposed</button></div></div>
+<figure id="view-0" class="view wide" hidden>
+<a class="enlarge" aria-label="Enlarge Wide proof" href="images/bills_nature-1640.webp" data-label="Journal preflight · Wide proof"><img src="images/bills_nature-1640.webp" width="1640" height="1049" loading="lazy" decoding="async" alt="A bill schematic, fitted lines and seasonal correlations occupy a 183 mm proof."><span aria-hidden="true">⤢</span></a>
+<figcaption><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/journals/bills_nature.pdf" data-local="../examples/scientific-plotting/journals/bills_nature.pdf">Original PDF</a><span>Palmer penguins · Example placements</span></figcaption></figure><figure id="view-1" class="view" >
+<a class="enlarge" aria-label="Enlarge Recomposed" href="images/bills_nature_compact-1640.webp" data-label="Journal preflight · Recomposed"><img src="images/bills_nature_compact-1640.webp" width="1254" height="2198" fetchpriority="high" decoding="async" alt="An 89 mm composition stacks the same evidence. Body type remains 6.3 to 7 points."><span aria-hidden="true">⤢</span></a>
+<figcaption><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/journals/bills_nature_compact.pdf" data-local="../examples/scientific-plotting/journals/bills_nature_compact.pdf">Original PDF</a><span>Palmer penguins · Example placements</span></figcaption></figure><noscript><p class="resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/journals/bills_nature.pdf" data-local="../examples/scientific-plotting/journals/bills_nature.pdf">Wide proof</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/journals/bills_nature_compact.pdf" data-local="../examples/scientific-plotting/journals/bills_nature_compact.pdf">Recomposed</a></p></noscript></div>
+<div class="reason"><span class="eyebrow">Palmer penguins · Example placements</span>
+<h2>What happens at one-column width?</h2><p>Reducing the wide figure to 89 mm would shrink the smallest text to 3.1 pt. The recomposed version keeps body text at 6.3–7 pt. The files are example placements for a Nature profile.</p>
+<h3>Check it yourself</h3><p>Use the PDF page boxes to check width. Compare the 16 correlations and sample counts. Confirm current author instructions, artwork eligibility and disclosure separately before submitting.</p>
+<div class="resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/journals/README.md" data-local="../examples/scientific-plotting/journals/README.md">Placement notes</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/skills/scientific-plotting/references/journals.md" data-local="../skills/scientific-plotting/references/journals.md">Journal guidance</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/skills/scientific-plotting/scripts/preflight.py" data-local="../skills/scientific-plotting/scripts/preflight.py">Preflight</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/journals/estimates.csv" data-local="../examples/scientific-plotting/journals/estimates.csv">Estimates</a></div></div></section>
+<section class="try"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
+<p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
+<div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
+<button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
+<div data-skill="journal-ready" data-command="Check the attached PDF at 89 mm against the current target journal’s instructions. Measure placed type and strokes, verify units and panel labels, and separate technical fixes from editorial questions. Reflow where needed."><div class="copybox wide"><pre><code>Use $journal-ready with my files. Check the attached PDF at 89 mm against the current target journal’s instructions. Measure placed type and strokes, verify units and panel labels, and separate technical fixes from editorial questions. Reflow where needed.</code></pre>
+<button type="button" class="copy" aria-label="Copy example prompt" hidden>Copy</button></div></div>
+<div class="resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/skills/journal-ready/SKILL.md" data-local="../skills/journal-ready/SKILL.md">Read SKILL.md</a><a href="index.html#install">Installation</a></div></div></section>
+<nav class="following" aria-label="Continue"><a class="textlink" href="stress-test-figure.html">← Stress-test a figure</a><a class="textlink" href="learn-figure-style.html">Learn a lab style →</a></nav></main>
+<footer class="wrap">
+<div><strong>Scientific Visualization Skills</strong><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
+<nav aria-label="Resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
+<a href="https://github.com/JLSteenwyk/scientific-visualization-skills/releases">Releases</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/LICENSE" data-local="../LICENSE">MIT</a></nav>
+</footer>
+<dialog aria-label="Enlarged proof" id="viewer">
+<div class="viewerbar"><strong id="proof-title">Figure</strong><div>
+<button type="button" data-size="fit">Fit</button>
+<button type="button" data-size="large">Zoom in</button>
+<button type="button" id="close">Close <span aria-hidden="true">×</span></button></div></div>
+<div class="scroll" tabindex="0" aria-label="Zoomed proof. Use arrow keys to pan."><img id="proof-image" alt=""></div>
+</dialog>
+<p id="status" role="status" class="sr"></p>
+</body>
+</html>

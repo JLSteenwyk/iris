@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Turn a data table into a figure someone can check.">
+<meta name="theme-color" content="#f8f7f3">
+<meta property="og:title" content="Scientific plotting · Scientific Visualization Skills">
+<meta property="og:description" content="Turn a data table into a figure someone can check.">
+<title>Scientific plotting · Scientific Visualization Skills</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top"><a class="brand" href="index.html"><img width="38" height="38" src="icon.png" alt="">Scientific Visualization</a>
+<nav aria-label="Main"><a href="index.html#skills">Skills</a><a href="index.html#install">Install</a>
+<a href="https://github.com/JLSteenwyk/scientific-visualization-skills">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main" class="wrap">
+<nav class="neighbors" aria-label="Skill pages"><a href="index.html#skills">← All skills</a>
+<span>01 / 16</span><div><a href="ask-viz.html" aria-label="Previous skill, Choose a skill">Previous</a>
+<a href="illustrate-science.html" aria-label="Next skill, Scientific illustration">Next →</a></div></nav>
+<div class="heading"><span class="eyebrow">Draw &nbsp; / &nbsp; scientific-plotting</span>
+<h1>Scientific plotting</h1><p>Turn a data table into a figure someone can check.</p></div>
+<section class="study" aria-label="Worked example">
+<div class="panel " data-panel>
+<div class="paneltop"><span class="eyebrow">Compare</span>
+<div class="switch" role="group" aria-label="Compare versions" hidden><button type="button" aria-pressed="false" aria-controls="view-0" data-view="0">Means</button><button type="button" aria-pressed="true" aria-controls="view-1" data-view="1">Paired heights</button></div></div>
+<figure id="view-0" class="view wide" hidden>
+<a class="enlarge" aria-label="Enlarge Means" href="images/means-1640.webp" data-label="Scientific plotting · Means"><img src="images/means-1640.webp" width="1640" height="1055" loading="lazy" decoding="async" alt="Mean heights of 51.29 and 44.64 cm for crossed and self-fertilised seedlings."><span aria-hidden="true">⤢</span></a>
+<figcaption><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/comparisons/proof/means.pdf" data-local="../examples/comparisons/proof/means.pdf">Original PDF</a><span>Darwin’s maize · 15 pairs</span></figcaption></figure><figure id="view-1" class="view" >
+<a class="enlarge" aria-label="Enlarge Paired heights" href="images/botany-figure-1640.webp" data-label="Scientific plotting · Paired heights"><img src="images/botany-figure-1640.webp" width="1640" height="1282" fetchpriority="high" decoding="async" alt="The crossed seedling is taller in 13 of 15 pairs. Pot I has two positive differences but a negative mean."><span aria-hidden="true">⤢</span></a>
+<figcaption><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/benchmark/botany/proof/figure.pdf" data-local="../examples/scientific-plotting/benchmark/botany/proof/figure.pdf">Original PDF</a><span>Darwin’s maize · 15 pairs</span></figcaption></figure><noscript><p class="resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/comparisons/proof/means.pdf" data-local="../examples/comparisons/proof/means.pdf">Means</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/benchmark/botany/proof/figure.pdf" data-local="../examples/scientific-plotting/benchmark/botany/proof/figure.pdf">Paired heights</a></p></noscript></div>
+<div class="reason"><span class="eyebrow">Darwin’s maize · 15 pairs</span>
+<h2>Did the taller group win every pair?</h2><p>Two bars give the difference between the means. The rows show where it breaks down. In pot I, one difference of −21.27 cm outweighs two positive differences.</p>
+<h3>Check it yourself</h3><p>Follow pair 02 in pot I from the soil line to the two leaf tips. The marked heights are 30.48 and 51.75 cm. Only the heights are measured. The plant shapes are schematic.</p>
+<div class="resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/benchmark/botany/README.md" data-local="../examples/scientific-plotting/benchmark/botany/README.md">Study</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/benchmark/botany/brief/maize.csv" data-local="../examples/scientific-plotting/benchmark/botany/brief/maize.csv">Heights</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/benchmark/botany/figure.py" data-local="../examples/scientific-plotting/benchmark/botany/figure.py">Code</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/benchmark/botany/proof/figure.svg" data-local="../examples/scientific-plotting/benchmark/botany/proof/figure.svg">Editable SVG</a></div></div></section>
+<section class="try"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
+<p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
+<div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
+<button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
+<div data-skill="scientific-plotting" data-command="Plot these seedling heights in centimetres. Use pot and pair together as the key. Show the original measurements, the signed differences and the effect of giving each pot equal weight. Draw one actual pair with scaled tip heights. Deliver editable code, a PDF and a caption."><div class="copybox wide"><pre><code>Use $scientific-plotting with my files. Plot these seedling heights in centimetres. Use pot and pair together as the key. Show the original measurements, the signed differences and the effect of giving each pot equal weight. Draw one actual pair with scaled tip heights. Deliver editable code, a PDF and a caption.</code></pre>
+<button type="button" class="copy" aria-label="Copy example prompt" hidden>Copy</button></div></div>
+<div class="resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/skills/scientific-plotting/SKILL.md" data-local="../skills/scientific-plotting/SKILL.md">Read SKILL.md</a><a href="index.html#install">Installation</a></div></div></section>
+<nav class="following" aria-label="Continue"><a class="textlink" href="ask-viz.html">← Choose a skill</a><a class="textlink" href="illustrate-science.html">Scientific illustration →</a></nav></main>
+<footer class="wrap">
+<div><strong>Scientific Visualization Skills</strong><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
+<nav aria-label="Resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
+<a href="https://github.com/JLSteenwyk/scientific-visualization-skills/releases">Releases</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/LICENSE" data-local="../LICENSE">MIT</a></nav>
+</footer>
+<dialog aria-label="Enlarged proof" id="viewer">
+<div class="viewerbar"><strong id="proof-title">Figure</strong><div>
+<button type="button" data-size="fit">Fit</button>
+<button type="button" data-size="large">Zoom in</button>
+<button type="button" id="close">Close <span aria-hidden="true">×</span></button></div></div>
+<div class="scroll" tabindex="0" aria-label="Zoomed proof. Use arrow keys to pan."><img id="proof-image" alt=""></div>
+</dialog>
+<p id="status" role="status" class="sr"></p>
+</body>
+</html>

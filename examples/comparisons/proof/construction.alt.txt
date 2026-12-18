@@ -1,0 +1,1 @@
+Unfilled construction lines show the layers of an iris. Leader dots identify a petal and sepal. Schematic.

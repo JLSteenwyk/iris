@@ -1,0 +1,27 @@
+# Contributing
+
+Start with a reading task and one failure a reader could encounter. If a current skill already covers that task, add a better example, a check, or a reference to it. Introduce a new skill when the input, the action or the expected deliverable meaningfully differs.
+
+## A useful contribution
+
+1. Write a realistic request. Describe available files, audience, constraints and what would make the result wrong. Keep projects self-contained. Use public, licensed observations or explicitly simulated examples. Remove private metadata, IDs, machine paths and unpublished studies.
+2. Make an original drawing or a plot with readable labels. Keep measured shapes, illustrative features and hypothetical states distinct. Use a named palette and a second visual cue. Preserve editable files, source data or retrieval instructions, a build command and a proof at the actual target size.
+3. Explain one reading path through the figure. Include an exception, denominator or value that a reviewer can verify. Check it independently from the export. Add a test that fails if that particular feature drifts. Record the limits of the check.
+4. For a new skill, add `skills/<name>/SKILL.md` with a matching name and trigger description, plus `agents/openai.yaml`. Make the instructions useful if installed separately. Put shared rendering or validation tools in `scientific-plotting`, with a clear fallback when it is absent.
+5. Add the corresponding entry to [the gallery cases](tools/cases.py). Use at least two views, a precise prompt, a reading test and working source links. Label simulated and intentionally flawed examples. Add one task row to the main README and a routing entry to [ask-viz](skills/ask-viz/SKILL.md). Update the credits and any counts affected by the change.
+
+## Rebuild and review
+
+Use Python 3.12 or later. Run from the repository root with a fresh virtual environment active.
+
+```sh
+python -m pip install -r skills/scientific-plotting/requirements.txt
+python -m pip install PyYAML markdown-it-py
+python tools/build_gallery.py
+python tools/check_collection.py
+python tests/test_exports.py
+```
+
+The site consists of local HTML, CSS, JavaScript and images under `docs/`. Change content in `tools/cases.py` or `tools/build_gallery.py`, edit `docs/site.css` and `docs/site.js` directly, and commit the rebuilt pages. Open `docs/index.html` with a narrow viewport and a desktop viewport. Try a filter, a keyboard-only comparison, zoom and a copied prompt. Check grayscale, source links, licensing and the [tests related to your change](tests/README.md).
+
+For a plugin change, run `claude plugin validate . --profile directory` and test an installation in a disposable project. To prepare a release, match the version in `CITATION.cff` and `.claude-plugin/plugin.json`. Build the [offline kit](examples/scientific-plotting/atlas/#build-the-offline-starter-kit) from a clean commit. Reopen the extracted kit without a network connection before distribution.

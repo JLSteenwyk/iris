@@ -1,0 +1,4 @@
+interface:
+  display_name: "Choose a visualization skill"
+  short_description: "Match a research question to the smallest useful workflow"
+  default_prompt: "Use $ask-viz to choose a workflow for a figure that will be read by both reviewers and museum visitors."

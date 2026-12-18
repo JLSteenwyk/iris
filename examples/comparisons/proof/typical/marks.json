@@ -1,0 +1,662 @@
+[
+  {
+    "svg_id": "observation-1",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 24.51425,
+    "y_mm": 43.73119,
+    "value": 7.393685536791278,
+    "members": [
+      "1-004"
+    ]
+  },
+  {
+    "svg_id": "observation-2",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 24.51425,
+    "y_mm": 39.86813,
+    "value": 8.436183075286316,
+    "members": [
+      "1-019"
+    ]
+  },
+  {
+    "svg_id": "observation-3",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 25.99787,
+    "y_mm": 39.53126,
+    "value": 8.527091825996667,
+    "members": [
+      "1-013"
+    ]
+  },
+  {
+    "svg_id": "observation-4",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 24.51425,
+    "y_mm": 38.05273,
+    "value": 8.926093529279429,
+    "members": [
+      "1-007"
+    ]
+  },
+  {
+    "svg_id": "observation-5",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 25.99787,
+    "y_mm": 37.64634,
+    "value": 9.035761374640044,
+    "members": [
+      "1-015"
+    ]
+  },
+  {
+    "svg_id": "observation-6",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 24.51425,
+    "y_mm": 36.24072,
+    "value": 9.415086498069822,
+    "members": [
+      "1-018"
+    ]
+  },
+  {
+    "svg_id": "observation-7",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 25.99787,
+    "y_mm": 35.97937,
+    "value": 9.485615518762259,
+    "members": [
+      "1-020"
+    ]
+  },
+  {
+    "svg_id": "observation-8",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 27.4815,
+    "y_mm": 35.28063,
+    "value": 9.674180104013894,
+    "members": [
+      "1-014"
+    ]
+  },
+  {
+    "svg_id": "observation-9",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 24.51425,
+    "y_mm": 33.86263,
+    "value": 10.05684448263159,
+    "members": [
+      "1-011"
+    ]
+  },
+  {
+    "svg_id": "observation-10",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 25.99787,
+    "y_mm": 33.77889,
+    "value": 10.07944421496332,
+    "members": [
+      "1-017"
+    ]
+  },
+  {
+    "svg_id": "observation-11",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 24.51425,
+    "y_mm": 31.89341,
+    "value": 10.58826499331105,
+    "members": [
+      "1-010"
+    ]
+  },
+  {
+    "svg_id": "observation-12",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 25.99787,
+    "y_mm": 31.62435,
+    "value": 10.66087415236677,
+    "members": [
+      "1-003"
+    ]
+  },
+  {
+    "svg_id": "observation-13",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 27.4815,
+    "y_mm": 31.51209,
+    "value": 10.69116838412957,
+    "members": [
+      "1-001"
+    ]
+  },
+  {
+    "svg_id": "observation-14",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 28.96512,
+    "y_mm": 31.37137,
+    "value": 10.72914479237215,
+    "members": [
+      "1-009"
+    ]
+  },
+  {
+    "svg_id": "observation-15",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 30.44875,
+    "y_mm": 30.76512,
+    "value": 10.89274914472802,
+    "members": [
+      "1-006"
+    ]
+  },
+  {
+    "svg_id": "observation-16",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 24.51425,
+    "y_mm": 30.0215,
+    "value": 11.09342597322489,
+    "members": [
+      "1-012"
+    ]
+  },
+  {
+    "svg_id": "observation-17",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 25.99787,
+    "y_mm": 29.76651,
+    "value": 11.16223620839271,
+    "members": [
+      "1-008"
+    ]
+  },
+  {
+    "svg_id": "observation-18",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 27.4815,
+    "y_mm": 29.63513,
+    "value": 11.19769242526925,
+    "members": [
+      "1-016"
+    ]
+  },
+  {
+    "svg_id": "observation-19",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 24.51425,
+    "y_mm": 27.98413,
+    "value": 11.64323628700232,
+    "members": [
+      "1-002"
+    ]
+  },
+  {
+    "svg_id": "observation-20",
+    "key": "Control",
+    "kind": "observations",
+    "x_mm": 25.99787,
+    "y_mm": 27.36353,
+    "value": 11.81071173334623,
+    "members": [
+      "1-005"
+    ]
+  },
+  {
+    "svg_id": "observation-21",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 50.5051,
+    "y_mm": 43.0494,
+    "value": 7.577675042068063,
+    "members": [
+      "2-005"
+    ]
+  },
+  {
+    "svg_id": "observation-22",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 50.5051,
+    "y_mm": 36.95632,
+    "value": 9.221973508064654,
+    "members": [
+      "2-006"
+    ]
+  },
+  {
+    "svg_id": "observation-23",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 50.5051,
+    "y_mm": 35.17069,
+    "value": 9.703849658288695,
+    "members": [
+      "2-018"
+    ]
+  },
+  {
+    "svg_id": "observation-24",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 50.5051,
+    "y_mm": 31.1979,
+    "value": 10.77595847461544,
+    "members": [
+      "2-012"
+    ]
+  },
+  {
+    "svg_id": "observation-25",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 50.5051,
+    "y_mm": 26.76591,
+    "value": 11.97198725662507,
+    "members": [
+      "2-017"
+    ]
+  },
+  {
+    "svg_id": "observation-26",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 51.98872,
+    "y_mm": 26.08545,
+    "value": 12.15561917684729,
+    "members": [
+      "2-008"
+    ]
+  },
+  {
+    "svg_id": "observation-27",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 53.47235,
+    "y_mm": 25.75502,
+    "value": 12.244789985746,
+    "members": [
+      "2-013"
+    ]
+  },
+  {
+    "svg_id": "observation-28",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 50.5051,
+    "y_mm": 24.99907,
+    "value": 12.44879418940126,
+    "members": [
+      "2-002"
+    ]
+  },
+  {
+    "svg_id": "observation-29",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 51.98872,
+    "y_mm": 24.25179,
+    "value": 12.65045581588968,
+    "members": [
+      "2-007"
+    ]
+  },
+  {
+    "svg_id": "observation-30",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 50.5051,
+    "y_mm": 22.89618,
+    "value": 13.01628436103669,
+    "members": [
+      "2-001"
+    ]
+  },
+  {
+    "svg_id": "observation-31",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 51.98872,
+    "y_mm": 22.1486,
+    "value": 13.2180281756431,
+    "members": [
+      "2-020"
+    ]
+  },
+  {
+    "svg_id": "observation-32",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 53.47235,
+    "y_mm": 21.71542,
+    "value": 13.33492948844548,
+    "members": [
+      "2-019"
+    ]
+  },
+  {
+    "svg_id": "observation-33",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 50.5051,
+    "y_mm": 21.37318,
+    "value": 13.42728599499722,
+    "members": [
+      "2-009"
+    ]
+  },
+  {
+    "svg_id": "observation-34",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 54.95597,
+    "y_mm": 21.34592,
+    "value": 13.43464386204513,
+    "members": [
+      "2-010"
+    ]
+  },
+  {
+    "svg_id": "observation-35",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 50.5051,
+    "y_mm": 18.1637,
+    "value": 14.29340599240369,
+    "members": [
+      "2-015"
+    ]
+  },
+  {
+    "svg_id": "observation-36",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 51.98872,
+    "y_mm": 18.04245,
+    "value": 14.32612674475252,
+    "members": [
+      "2-016"
+    ]
+  },
+  {
+    "svg_id": "observation-37",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 50.5051,
+    "y_mm": 15.49552,
+    "value": 15.01344863061159,
+    "members": [
+      "2-004"
+    ]
+  },
+  {
+    "svg_id": "observation-38",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 50.5051,
+    "y_mm": 13.366,
+    "value": 15.58812762879641,
+    "members": [
+      "2-003"
+    ]
+  },
+  {
+    "svg_id": "observation-39",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 50.5051,
+    "y_mm": 7.8172,
+    "value": 17.08554321498466,
+    "members": [
+      "2-014"
+    ]
+  },
+  {
+    "svg_id": "observation-40",
+    "key": "Drug A",
+    "kind": "observations",
+    "x_mm": 51.98872,
+    "y_mm": 7.26087,
+    "value": 17.2356775101021,
+    "members": [
+      "2-011"
+    ]
+  },
+  {
+    "svg_id": "observation-41",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 75.01232,
+    "y_mm": 50.73913,
+    "value": 5.502502219331169,
+    "members": [
+      "3-019"
+    ]
+  },
+  {
+    "svg_id": "observation-42",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 76.49595,
+    "y_mm": 50.58055,
+    "value": 5.545295891510852,
+    "members": [
+      "3-001"
+    ]
+  },
+  {
+    "svg_id": "observation-43",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 77.97957,
+    "y_mm": 49.42764,
+    "value": 5.856425166245112,
+    "members": [
+      "3-016"
+    ]
+  },
+  {
+    "svg_id": "observation-44",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 75.01232,
+    "y_mm": 48.48616,
+    "value": 6.110496753878445,
+    "members": [
+      "3-004"
+    ]
+  },
+  {
+    "svg_id": "observation-45",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 76.49595,
+    "y_mm": 47.54848,
+    "value": 6.363539545219385,
+    "members": [
+      "3-012"
+    ]
+  },
+  {
+    "svg_id": "observation-46",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 75.01232,
+    "y_mm": 46.54795,
+    "value": 6.633546676438876,
+    "members": [
+      "3-002"
+    ]
+  },
+  {
+    "svg_id": "observation-47",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 76.49595,
+    "y_mm": 45.23666,
+    "value": 6.987416683371371,
+    "members": [
+      "3-008"
+    ]
+  },
+  {
+    "svg_id": "observation-48",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 77.97957,
+    "y_mm": 45.2007,
+    "value": 6.997119963065895,
+    "members": [
+      "3-014"
+    ]
+  },
+  {
+    "svg_id": "observation-49",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 75.01232,
+    "y_mm": 43.81081,
+    "value": 7.372201056066304,
+    "members": [
+      "3-020"
+    ]
+  },
+  {
+    "svg_id": "observation-50",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 75.01232,
+    "y_mm": 42.21274,
+    "value": 7.803460064295566,
+    "members": [
+      "3-005"
+    ]
+  },
+  {
+    "svg_id": "observation-51",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 76.49595,
+    "y_mm": 42.01837,
+    "value": 7.855912640545546,
+    "members": [
+      "3-003"
+    ]
+  },
+  {
+    "svg_id": "observation-52",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 77.97957,
+    "y_mm": 41.63314,
+    "value": 7.959873090769039,
+    "members": [
+      "3-018"
+    ]
+  },
+  {
+    "svg_id": "observation-53",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 79.4632,
+    "y_mm": 41.22071,
+    "value": 8.071172474110972,
+    "members": [
+      "3-007"
+    ]
+  },
+  {
+    "svg_id": "observation-54",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 80.94682,
+    "y_mm": 40.7768,
+    "value": 8.190966054938908,
+    "members": [
+      "3-006"
+    ]
+  },
+  {
+    "svg_id": "observation-55",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 75.01232,
+    "y_mm": 39.10658,
+    "value": 8.641696609133128,
+    "members": [
+      "3-011"
+    ]
+  },
+  {
+    "svg_id": "observation-56",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 75.01232,
+    "y_mm": 37.08408,
+    "value": 9.187496143571646,
+    "members": [
+      "3-009"
+    ]
+  },
+  {
+    "svg_id": "observation-57",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 76.49595,
+    "y_mm": 36.06205,
+    "value": 9.463304567570882,
+    "members": [
+      "3-013"
+    ]
+  },
+  {
+    "svg_id": "observation-58",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 75.01232,
+    "y_mm": 34.96884,
+    "value": 9.75832123657597,
+    "members": [
+      "3-015"
+    ]
+  },
+  {
+    "svg_id": "observation-59",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 77.97957,
+    "y_mm": 34.87986,
+    "value": 9.782333908564656,
+    "members": [
+      "3-010"
+    ]
+  },
+  {
+    "svg_id": "observation-60",
+    "key": "Drug B",
+    "kind": "observations",
+    "x_mm": 79.4632,
+    "y_mm": 34.70717,
+    "value": 9.828934406257563,
+    "members": [
+      "3-017"
+    ]
+  }
+]

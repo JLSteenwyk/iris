@@ -1,0 +1,4 @@
+interface:
+  display_name: "Illustration with evidence"
+  short_description: "Link each drawing to a measurement or a competing test"
+  default_prompt: "Use $integrate-evidence to align each receptor state with individual responses and competing predictions, including the missing outcome."

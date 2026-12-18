@@ -1,0 +1,4 @@
+interface:
+  display_name: "Show individual observations"
+  short_description: "Expose ties, missing records, pairings and nested samples"
+  default_prompt: "Use $show-individuals to show every flower, including flowers with the same recorded lengths, without moving the measured coordinates."

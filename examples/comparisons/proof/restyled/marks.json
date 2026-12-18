@@ -1,0 +1,535 @@
+[
+  {
+    "svg_id": "observation-1",
+    "key": "a",
+    "kind": "point",
+    "x_mm": 17.16541,
+    "y_mm": 25.84,
+    "value": 12.0,
+    "unit": "P1",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-2",
+    "key": "b",
+    "kind": "point",
+    "x_mm": 27.99139,
+    "y_mm": 25.84,
+    "value": 16.0,
+    "unit": "P1",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-3",
+    "key": "P1",
+    "kind": "cell mean",
+    "x_mm": 22.5784,
+    "y_mm": 27.97,
+    "value": 14.0,
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-4",
+    "key": "c",
+    "kind": "point",
+    "x_mm": 27.99139,
+    "y_mm": 31.07,
+    "value": 16.0,
+    "unit": "P1",
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-5",
+    "key": "d",
+    "kind": "point",
+    "x_mm": 33.40438,
+    "y_mm": 31.07,
+    "value": 18.0,
+    "unit": "P1",
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-6",
+    "key": "P1",
+    "kind": "cell mean",
+    "x_mm": 30.69789,
+    "y_mm": 33.2,
+    "value": 17.0,
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-7",
+    "key": "P1",
+    "kind": "paired change",
+    "x_mm": 70.88436,
+    "y_mm": 28.98,
+    "value": 3.0
+  },
+  {
+    "svg_id": "observation-8",
+    "key": "a",
+    "kind": "point",
+    "x_mm": 11.75242,
+    "y_mm": 36.6,
+    "value": 10.0,
+    "unit": "P2",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-9",
+    "key": "b",
+    "kind": "point",
+    "x_mm": 14.45892,
+    "y_mm": 36.6,
+    "value": 11.0,
+    "unit": "P2",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-10",
+    "key": "c",
+    "kind": "point",
+    "x_mm": 17.16541,
+    "y_mm": 36.6,
+    "value": 12.0,
+    "unit": "P2",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-11",
+    "key": "P2",
+    "kind": "cell mean",
+    "x_mm": 14.45892,
+    "y_mm": 38.73,
+    "value": 11.0,
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-12",
+    "key": "d",
+    "kind": "point",
+    "x_mm": 25.2849,
+    "y_mm": 41.83,
+    "value": 15.0,
+    "unit": "P2",
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-13",
+    "key": "e",
+    "kind": "point",
+    "x_mm": 25.2849,
+    "y_mm": 44.31,
+    "value": 15.0,
+    "unit": "P2",
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-14",
+    "key": "f",
+    "kind": "point",
+    "x_mm": 33.40438,
+    "y_mm": 41.83,
+    "value": 18.0,
+    "unit": "P2",
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-15",
+    "key": "P2",
+    "kind": "cell mean",
+    "x_mm": 27.99139,
+    "y_mm": 46.44,
+    "value": 16.0,
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-16",
+    "key": "P2",
+    "kind": "paired change",
+    "x_mm": 78.07057,
+    "y_mm": 40.98,
+    "value": 5.0
+  },
+  {
+    "svg_id": "observation-17",
+    "key": "a",
+    "kind": "point",
+    "x_mm": 19.87191,
+    "y_mm": 49.84,
+    "value": 13.0,
+    "unit": "P3",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-18",
+    "key": "b",
+    "kind": "point",
+    "x_mm": 30.69789,
+    "y_mm": 49.84,
+    "value": 17.0,
+    "unit": "P3",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-19",
+    "key": "P3",
+    "kind": "cell mean",
+    "x_mm": 25.2849,
+    "y_mm": 51.97,
+    "value": 15.0,
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-20",
+    "key": "c",
+    "kind": "point",
+    "x_mm": 19.87191,
+    "y_mm": 55.07,
+    "value": 13.0,
+    "unit": "P3",
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-21",
+    "key": "d",
+    "kind": "point",
+    "x_mm": 25.2849,
+    "y_mm": 55.07,
+    "value": 15.0,
+    "unit": "P3",
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-22",
+    "key": "P3",
+    "kind": "cell mean",
+    "x_mm": 22.5784,
+    "y_mm": 57.2,
+    "value": 14.0,
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-23",
+    "key": "P3",
+    "kind": "paired change",
+    "x_mm": 56.51194,
+    "y_mm": 52.98,
+    "value": -1.0
+  },
+  {
+    "svg_id": "observation-24",
+    "key": "a",
+    "kind": "point",
+    "x_mm": 27.99139,
+    "y_mm": 60.6,
+    "value": 16.0,
+    "unit": "P4",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-25",
+    "key": "b",
+    "kind": "point",
+    "x_mm": 22.5784,
+    "y_mm": 60.6,
+    "value": 14.0,
+    "unit": "P4",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-26",
+    "key": "P4",
+    "kind": "cell mean",
+    "x_mm": 25.2849,
+    "y_mm": 62.73,
+    "value": 15.0,
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-27",
+    "key": "c",
+    "kind": "point",
+    "x_mm": 30.69789,
+    "y_mm": 65.83,
+    "value": 17.0,
+    "unit": "P4",
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-28",
+    "key": "d",
+    "kind": "point",
+    "x_mm": 41.52387,
+    "y_mm": 65.83,
+    "value": 21.0,
+    "unit": "P4",
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-29",
+    "key": "P4",
+    "kind": "cell mean",
+    "x_mm": 36.11088,
+    "y_mm": 67.96,
+    "value": 19.0,
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-30",
+    "key": "P4",
+    "kind": "paired change",
+    "x_mm": 74.47747,
+    "y_mm": 63.74,
+    "value": 4.0
+  },
+  {
+    "svg_id": "observation-31",
+    "key": "a",
+    "kind": "point",
+    "x_mm": 11.75242,
+    "y_mm": 71.36,
+    "value": 10.0,
+    "unit": "P5",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-32",
+    "key": "b",
+    "kind": "point",
+    "x_mm": 22.5784,
+    "y_mm": 71.36,
+    "value": 14.0,
+    "unit": "P5",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-33",
+    "key": "P5",
+    "kind": "cell mean",
+    "x_mm": 17.16541,
+    "y_mm": 73.49,
+    "value": 12.0,
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-34",
+    "key": "c",
+    "kind": "point",
+    "x_mm": 14.45892,
+    "y_mm": 76.59,
+    "value": 11.0,
+    "unit": "P5",
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-35",
+    "key": "d",
+    "kind": "point",
+    "x_mm": 19.87191,
+    "y_mm": 76.59,
+    "value": 13.0,
+    "unit": "P5",
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-36",
+    "key": "P5",
+    "kind": "cell mean",
+    "x_mm": 17.16541,
+    "y_mm": 78.72,
+    "value": 12.0,
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-37",
+    "key": "P5",
+    "kind": "paired change",
+    "x_mm": 60.10504,
+    "y_mm": 74.5,
+    "value": 0.0
+  },
+  {
+    "svg_id": "observation-38",
+    "key": "a",
+    "kind": "point",
+    "x_mm": 11.75242,
+    "y_mm": 82.12,
+    "value": 10.0,
+    "unit": "P6",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-39",
+    "key": "b",
+    "kind": "point",
+    "x_mm": 22.5784,
+    "y_mm": 82.12,
+    "value": 14.0,
+    "unit": "P6",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-40",
+    "key": "c",
+    "kind": "point",
+    "x_mm": 27.99139,
+    "y_mm": 82.12,
+    "value": 16.0,
+    "unit": "P6",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-41",
+    "key": "P6",
+    "kind": "cell mean",
+    "x_mm": 20.77407,
+    "y_mm": 84.25,
+    "value": 13.333333333333334,
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-42",
+    "key": "d",
+    "kind": "point",
+    "x_mm": 33.40438,
+    "y_mm": 87.35,
+    "value": 18.0,
+    "unit": "P6",
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-43",
+    "key": "e",
+    "kind": "point",
+    "x_mm": 27.99139,
+    "y_mm": 87.35,
+    "value": 16.0,
+    "unit": "P6",
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-44",
+    "key": "P6",
+    "kind": "cell mean",
+    "x_mm": 30.69789,
+    "y_mm": 89.48,
+    "value": 17.0,
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-45",
+    "key": "P6",
+    "kind": "paired change",
+    "x_mm": 73.27976,
+    "y_mm": 85.26,
+    "value": 3.666666666666666
+  },
+  {
+    "svg_id": "observation-46",
+    "key": "a",
+    "kind": "point",
+    "x_mm": 22.5784,
+    "y_mm": 92.88,
+    "value": 14.0,
+    "unit": "P7",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-47",
+    "key": "b",
+    "kind": "point",
+    "x_mm": 25.2849,
+    "y_mm": 92.88,
+    "value": 15.0,
+    "unit": "P7",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-48",
+    "key": "P7",
+    "kind": "cell mean",
+    "x_mm": 23.93165,
+    "y_mm": 95.01,
+    "value": 14.5,
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-49",
+    "key": "a",
+    "kind": "point",
+    "x_mm": 22.5784,
+    "y_mm": 103.64,
+    "value": 14.0,
+    "unit": "P8",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-50",
+    "key": "b",
+    "kind": "point",
+    "x_mm": 27.99139,
+    "y_mm": 103.64,
+    "value": 16.0,
+    "unit": "P8",
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-51",
+    "key": "P8",
+    "kind": "cell mean",
+    "x_mm": 25.2849,
+    "y_mm": 105.77,
+    "value": 15.0,
+    "condition": "early"
+  },
+  {
+    "svg_id": "observation-52",
+    "key": "c",
+    "kind": "point",
+    "x_mm": 36.11088,
+    "y_mm": 108.87,
+    "value": 19.0,
+    "unit": "P8",
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-53",
+    "key": "d",
+    "kind": "point",
+    "x_mm": 41.52387,
+    "y_mm": 108.87,
+    "value": 21.0,
+    "unit": "P8",
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-54",
+    "key": "P8",
+    "kind": "cell mean",
+    "x_mm": 38.81737,
+    "y_mm": 111.0,
+    "value": 20.0,
+    "condition": "late"
+  },
+  {
+    "svg_id": "observation-55",
+    "key": "P8",
+    "kind": "paired change",
+    "x_mm": 78.07057,
+    "y_mm": 106.78,
+    "value": 5.0
+  },
+  {
+    "svg_id": "observation-56",
+    "key": "mean",
+    "kind": "estimate",
+    "x_mm": 70.19996,
+    "y_mm": 117.16,
+    "value": 2.8095238095238093,
+    "interval": [
+      1.0952380952380951,
+      4.333333333333333
+    ]
+  }
+]

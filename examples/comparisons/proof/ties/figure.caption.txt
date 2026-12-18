@@ -1,0 +1,1 @@
+Simulated example. Growth rate (per hour) by group. The boxes span the first and third quartiles with medians marked. Whiskers reach the most extreme values within 1.5 interquartile ranges. Horizontal offsets separate observations. Multipliers give counts at exactly equal values. The plot includes 60 of 60 observations after excluding missing values.

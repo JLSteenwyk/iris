@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Trace a printed value back to the counts that support it.">
+<meta name="theme-color" content="#f8f7f3">
+<meta property="og:title" content="Verify evidence · Scientific Visualization Skills">
+<meta property="og:description" content="Trace a printed value back to the counts that support it.">
+<title>Verify evidence · Scientific Visualization Skills</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top"><a class="brand" href="index.html"><img width="38" height="38" src="icon.png" alt="">Scientific Visualization</a>
+<nav aria-label="Main"><a href="index.html#skills">Skills</a><a href="index.html#install">Install</a>
+<a href="https://github.com/JLSteenwyk/scientific-visualization-skills">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main" class="wrap">
+<nav class="neighbors" aria-label="Skill pages"><a href="index.html#skills">← All skills</a>
+<span>12 / 16</span><div><a href="improve-figure.html" aria-label="Previous skill, Improve a figure">Previous</a>
+<a href="stress-test-figure.html" aria-label="Next skill, Stress-test a figure">Next →</a></div></nav>
+<div class="heading"><span class="eyebrow">Check &nbsp; / &nbsp; verify-evidence</span>
+<h1>Verify evidence</h1><p>Trace a printed value back to the counts that support it.</p></div>
+<section class="study" aria-label="Worked example">
+<div class="panel " data-panel>
+<div class="paneltop"><span class="eyebrow">Compare</span>
+<div class="switch" role="group" aria-label="Compare versions" hidden><button type="button" aria-pressed="false" aria-controls="view-0" data-view="0">Faulty draft</button><button type="button" aria-pressed="true" aria-controls="view-1" data-view="1">Corrected</button></div></div>
+<figure id="view-0" class="view" hidden>
+<span class="warning">Deliberate errors · Teaching example</span><a class="enlarge" aria-label="Enlarge Faulty draft" href="images/challenge3-draft-1640.webp" data-label="Verify evidence · Faulty draft"><img src="images/challenge3-draft-1640.webp" width="1640" height="1493" loading="lazy" decoding="async" alt="Deliberately flawed draft. It drops abstentions and normalizes by the predicted classes, reporting 80 percent for bedrock."><span aria-hidden="true">⤢</span></a>
+<figcaption><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/benchmark/challenge3/draft.pdf" data-local="../examples/scientific-plotting/benchmark/challenge3/draft.pdf">Original PDF</a><span>Shoreline map · Simulated</span></figcaption></figure><figure id="view-1" class="view wide" >
+<a class="enlarge" aria-label="Enlarge Corrected" href="images/matrix-1640.webp" data-label="Verify evidence · Corrected"><img src="images/matrix-1640.webp" width="1640" height="1008" fetchpriority="high" decoding="async" alt="The corrected matrix includes all 27 no calls. Sand and gravel reach the threshold. Bedrock recall is 24 of 44, or 54.5 percent."><span aria-hidden="true">⤢</span></a>
+<figcaption><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/benchmark/first-pass/shore/matrix.pdf" data-local="../examples/scientific-plotting/benchmark/first-pass/shore/matrix.pdf">Original PDF</a><span>Shoreline map · Simulated</span></figcaption></figure><noscript><p class="resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/benchmark/challenge3/draft.pdf" data-local="../examples/scientific-plotting/benchmark/challenge3/draft.pdf">Faulty draft</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/benchmark/first-pass/shore/matrix.pdf" data-local="../examples/scientific-plotting/benchmark/first-pass/shore/matrix.pdf">Corrected</a></p></noscript></div>
+<div class="reason"><span class="eyebrow">Shoreline map · Simulated</span>
+<h2>Did every class reach 80% recall?</h2><p>Only sand and gravel reached 80% recall. The draft divided by the number assigned to each class. Recall needs the number of actual reference cases, including no calls.</p>
+<h3>Check it yourself</h3><p>Compare bedrock. There are 24 correct results, 30 points called bedrock, and 44 reference cases. Precision is 24/30. Recall is 24/44, or 54.5%.</p>
+<div class="resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/benchmark/first-pass/shore/audit.md" data-local="../examples/scientific-plotting/benchmark/first-pass/shore/audit.md">Audit</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/benchmark/challenge3/point_tallies.csv" data-local="../examples/scientific-plotting/benchmark/challenge3/point_tallies.csv">Tallies</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/benchmark/first-pass/shore/matrix.csv" data-local="../examples/scientific-plotting/benchmark/first-pass/shore/matrix.csv">Corrected table</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/benchmark/solutions/shore.py" data-local="../examples/scientific-plotting/benchmark/solutions/shore.py">Code</a></div></div></section>
+<section class="try"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
+<p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
+<div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
+<button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
+<div data-skill="verify-evidence" data-command="Check the claim that every shoreline type reached 80% recall. Use held-out resolved references and retain abstentions. Recompute one cell from the source counts, show the denominators and rebuild the matrix if needed."><div class="copybox wide"><pre><code>Use $verify-evidence with my files. Check the claim that every shoreline type reached 80% recall. Use held-out resolved references and retain abstentions. Recompute one cell from the source counts, show the denominators and rebuild the matrix if needed.</code></pre>
+<button type="button" class="copy" aria-label="Copy example prompt" hidden>Copy</button></div></div>
+<div class="resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/skills/verify-evidence/SKILL.md" data-local="../skills/verify-evidence/SKILL.md">Read SKILL.md</a><a href="index.html#install">Installation</a></div></div></section>
+<nav class="following" aria-label="Continue"><a class="textlink" href="improve-figure.html">← Improve a figure</a><a class="textlink" href="stress-test-figure.html">Stress-test a figure →</a></nav></main>
+<footer class="wrap">
+<div><strong>Scientific Visualization Skills</strong><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
+<nav aria-label="Resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
+<a href="https://github.com/JLSteenwyk/scientific-visualization-skills/releases">Releases</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/LICENSE" data-local="../LICENSE">MIT</a></nav>
+</footer>
+<dialog aria-label="Enlarged proof" id="viewer">
+<div class="viewerbar"><strong id="proof-title">Figure</strong><div>
+<button type="button" data-size="fit">Fit</button>
+<button type="button" data-size="large">Zoom in</button>
+<button type="button" id="close">Close <span aria-hidden="true">×</span></button></div></div>
+<div class="scroll" tabindex="0" aria-label="Zoomed proof. Use arrow keys to pan."><img id="proof-image" alt=""></div>
+</dialog>
+<p id="status" role="status" class="sr"></p>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" width="252.283465pt" height="182.125984pt" viewBox="0 0 252.283465 182.125984" version="1.1" role="img" aria-describedby="figure-description">
+ <desc id="figure-description">Simulated example. Growth rate (per hour). Control has a median of 1 (n = 20). Drug A has a median of 1 (n = 20). Drug B has a median of 1 (n = 20).</desc><title>Growth rate (per hour) by group</title>
+ <metadata>
+  <rdf:RDF>
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+    <dc:title>Growth rate (per hour) by group</dc:title>
+    <dc:description>Simulated example. Growth rate (per hour). Control has a median of 1 (n = 20). Drug A has a median of 1 (n = 20). Drug B has a median of 1 (n = 20).</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>scientific-plotting</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 182.125984  L 252.283465 182.125984  L 252.283465 0  L 0 0  z " style="fill: #ffffff" />
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 34.124346 11.338583  L 34.124346 153.070866  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="line2d_2">
+    <path d="M 34.124346 153.070866  L 249.448819 153.070866  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="text_1">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; fill: #202020" transform="translate(10.598652 132.585037) rotate(-90)">Simulated growth rate (per hour)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="29.447181" y="141.158638" transform="rotate(-0 29.447181 141.158638)">0.6</text>
+   </g>
+   <g id="line2d_3">
+    <path d="M 31.289701 138.897638  L 34.124346 138.897638  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="text_3">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="29.447181" y="112.812181" transform="rotate(-0 29.447181 112.812181)">0.8</text>
+   </g>
+   <g id="line2d_4">
+    <path d="M 31.289701 110.551181  L 34.124346 110.551181  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="text_4">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="29.447181" y="84.504724" transform="rotate(-0 29.447181 84.504724)">1</text>
+   </g>
+   <g id="line2d_5">
+    <path d="M 31.289701 82.204724  L 34.124346 82.204724  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="text_5">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="29.447181" y="56.158268" transform="rotate(-0 29.447181 56.158268)">1.2</text>
+   </g>
+   <g id="line2d_6">
+    <path d="M 31.289701 53.858268  L 34.124346 53.858268  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="text_6">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="29.447181" y="27.811811" transform="rotate(-0 29.447181 27.811811)">1.4</text>
+   </g>
+   <g id="line2d_7">
+    <path d="M 31.289701 25.511811  L 34.124346 25.511811  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="line2d_8">
+    <path d="M 57.704672 82.204724  L 57.704672 82.204724  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="line2d_9">
+    <path d="M 54.303097 82.204724  L 61.106247 82.204724  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="line2d_10">
+    <path d="M 54.303097 82.204724  L 61.106247 82.204724  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="line2d_11">
+    <path d="M 51.326719 82.204724  L 64.082625 82.204724  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020" />
+   </g>
+   <g id="observation-1">
+    <path d="M 71.594436 78.179528  L 85.767664 78.179528  Q 87.610184 78.179528 87.610184 80.022047  L 87.610184 84.387402  Q 87.610184 86.229921 85.767664 86.229921  L 71.594436 86.229921  Q 69.751916 86.229921 69.751916 84.387402  L 69.751916 80.022047  Q 69.751916 78.179528 71.594436 78.179528  z " clip-path="url(#p5d689e6cfa)" style="fill: #d1e6f1; stroke: #0072b2; stroke-width: 0.55" />
+   </g>
+   <g id="text_7">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="78.68105" y="84.465724" transform="rotate(-0 78.68105 84.465724)">×20</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="69.964514" y="162.662715" transform="rotate(-0 69.964514 162.662715)">Control</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="69.964514" y="175.599583" transform="rotate(-0 69.964514 175.599583)">n = 20</text>
+   </g>
+   <g id="line2d_12">
+    <path d="M 129.385008 82.204724  L 129.385008 82.204724  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="line2d_13">
+    <path d="M 125.983433 82.204724  L 132.786583 82.204724  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="line2d_14">
+    <path d="M 125.983433 82.204724  L 132.786583 82.204724  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="line2d_15">
+    <path d="M 123.007055 82.204724  L 135.762961 82.204724  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020" />
+   </g>
+   <g id="observation-2">
+    <path d="M 143.274772 78.179528  L 157.448 78.179528  Q 159.29052 78.179528 159.29052 80.022047  L 159.29052 84.387402  Q 159.29052 86.229921 157.448 86.229921  L 143.274772 86.229921  Q 141.432252 86.229921 141.432252 84.387402  L 141.432252 80.022047  Q 141.432252 78.179528 143.274772 78.179528  z " clip-path="url(#p5d689e6cfa)" style="fill: #f7e2d1; stroke: #d55e00; stroke-width: 0.55" />
+   </g>
+   <g id="text_10">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="150.361386" y="84.465724" transform="rotate(-0 150.361386 84.465724)">×20</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="141.64485" y="161.926074" transform="rotate(-0 141.64485 161.926074)">Drug A</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="141.64485" y="175.599583" transform="rotate(-0 141.64485 175.599583)">n = 20</text>
+   </g>
+   <g id="line2d_16">
+    <path d="M 201.065344 82.204724  L 201.065344 82.204724  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="line2d_17">
+    <path d="M 197.663769 82.204724  L 204.466919 82.204724  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="line2d_18">
+    <path d="M 197.663769 82.204724  L 204.466919 82.204724  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="line2d_19">
+    <path d="M 194.687391 82.204724  L 207.443297 82.204724  " clip-path="url(#p5d689e6cfa)" style="fill: none; stroke: #202020" />
+   </g>
+   <g id="observation-3">
+    <path d="M 214.955108 78.179528  L 229.128336 78.179528  Q 230.970856 78.179528 230.970856 80.022047  L 230.970856 84.387402  Q 230.970856 86.229921 229.128336 86.229921  L 214.955108 86.229921  Q 213.112588 86.229921 213.112588 84.387402  L 213.112588 80.022047  Q 213.112588 78.179528 214.955108 78.179528  z " clip-path="url(#p5d689e6cfa)" style="fill: #d1eee6; stroke: #009e73; stroke-width: 0.55" />
+   </g>
+   <g id="text_13">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="222.041722" y="84.465724" transform="rotate(-0 222.041722 84.465724)">×20</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="213.325186" y="161.926074" transform="rotate(-0 213.325186 161.926074)">Drug B</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="213.325186" y="175.599583" transform="rotate(-0 213.325186 175.599583)">n = 20</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5d689e6cfa">
+   <rect x="0" y="0" width="252.283465" height="182.125984" />
+  </clipPath>
+ </defs>
+</svg>

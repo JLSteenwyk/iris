@@ -1,0 +1,4 @@
+interface:
+  display_name: "Verify visual evidence"
+  short_description: "Trace plotted claims back to the source and saved marks"
+  default_prompt: "Use $verify-evidence to recover the plotted values from this PDF and compare them with the source table and caption."

@@ -1,0 +1,1 @@
+Simulated example. Growth rate (per hour). Control has a median of 1 (n = 20). Drug A has a median of 1 (n = 20). Drug B has a median of 1 (n = 20).

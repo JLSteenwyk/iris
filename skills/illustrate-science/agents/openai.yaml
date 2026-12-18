@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific illustration"
+  short_description: "Draw original scientific artwork with checkable landmarks"
+  default_prompt: "Use $illustrate-science to illustrate an iris and label one petal and one sepal with leaders anchored to the correct organs."

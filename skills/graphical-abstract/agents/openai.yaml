@@ -1,0 +1,4 @@
+interface:
+  display_name: "Graphical abstract"
+  short_description: "Distill one finding into a compact, accurate visual"
+  default_prompt: "Use $graphical-abstract to summarize the main result in one image, with a quantitative anchor and the important qualification visible."

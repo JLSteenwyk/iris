@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120mm" height="68mm" viewBox="0 0 600 340">
+<desc>Measurements from ten objects across two trays. Diameter is larger on average in tray II.</desc>
+<rect x="0" y="0" width="600" height="340" fill="white"/>
+<g font-family="sans-serif" fill="#202a31" font-size="16">
+<text x="45" y="45" font-size="21" font-weight="bold">Object diameter by tray</text>
+<text x="565" y="44" text-anchor="end" font-size="12" font-weight="bold" fill="#9c3344">SIMULATED  /  FAULTY DRAFT</text>
+<text x="36" y="120">I</text><text x="36" y="210">II</text>
+<g fill="#004488" stroke="#fff" stroke-width="1">
+<circle id="I-01" cx="280" cy="115" r="8"/><circle id="I-02" cx="320" cy="115" r="8"/>
+<circle id="I-03" cx="380" cy="115" r="8"/><circle id="I-04" cx="400" cy="115" r="8"/>
+<circle id="I-05" cx="420" cy="115" r="8"/></g>
+<g fill="#BB5566" stroke="#fff" stroke-width="1">
+<circle id="II-01" cx="240" cy="205" r="8"/><circle id="II-02" cx="300" cy="205" r="8"/>
+<circle id="II-03" cx="300" cy="205" r="8"/><circle id="II-04" cx="480" cy="205" r="8"/></g>
+<text x="515" y="120">n = 5</text><text x="515" y="210">n = 5</text>
+<path stroke="#30383c" stroke-width="1.5" fill="none" d="M80 260 H480 M80 260 v5 M180 260 v5 M280 260 v5 M380 260 v5 M480 260 v5"/>
+<g text-anchor="middle"><text x="80" y="284">0</text><text x="180" y="284">5</text><text x="280" y="284">10</text><text x="380" y="284">15</text><text x="480" y="284">20</text><text x="280" y="319">Diameter (mm)</text></g></g></svg>

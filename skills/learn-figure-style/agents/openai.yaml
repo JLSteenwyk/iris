@@ -1,0 +1,4 @@
+interface:
+  display_name: "Learn a lab’s figure style"
+  short_description: "Record approved design decisions and their scope"
+  default_prompt: "Use $learn-figure-style to turn my approved changes into project-level figure conventions and list any decisions that remain figure-specific."

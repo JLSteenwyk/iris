@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fit a multipanel comparison to its real placement width.">
+<meta name="theme-color" content="#f8f7f3">
+<meta property="og:title" content="Compose a figure · Scientific Visualization Skills">
+<meta property="og:description" content="Fit a multipanel comparison to its real placement width.">
+<title>Compose a figure · Scientific Visualization Skills</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top"><a class="brand" href="index.html"><img width="38" height="38" src="icon.png" alt="">Scientific Visualization</a>
+<nav aria-label="Main"><a href="index.html#skills">Skills</a><a href="index.html#install">Install</a>
+<a href="https://github.com/JLSteenwyk/scientific-visualization-skills">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main id="main" class="wrap">
+<nav class="neighbors" aria-label="Skill pages"><a href="index.html#skills">← All skills</a>
+<span>05 / 16</span><div><a href="show-individuals.html" aria-label="Previous skill, Show individuals">Previous</a>
+<a href="prototype-figure.html" aria-label="Next skill, Prototype a figure">Next →</a></div></nav>
+<div class="heading"><span class="eyebrow">Arrange &nbsp; / &nbsp; compose-figure</span>
+<h1>Compose a figure</h1><p>Fit a multipanel comparison to its real placement width.</p></div>
+<section class="study" aria-label="Worked example">
+<div class="panel " data-panel>
+<div class="paneltop"><span class="eyebrow">Compare</span>
+<div class="switch" role="group" aria-label="Compare versions" hidden><button type="button" aria-pressed="false" aria-controls="view-0" data-view="0">183 mm</button><button type="button" aria-pressed="true" aria-controls="view-1" data-view="1">89 mm</button></div></div>
+<figure id="view-0" class="view wide" hidden>
+<a class="enlarge" aria-label="Enlarge 183 mm" href="images/time-183-1640.webp" data-label="Compose a figure · 183 mm"><img src="images/time-183-1640.webp" width="1640" height="982" loading="lazy" decoding="async" alt="Four plant trajectories sit beside a median curve. One observation is missing on day five."><span aria-hidden="true">⤢</span></a>
+<figcaption><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/atlas/proofs/time-183.pdf" data-local="../examples/scientific-plotting/atlas/proofs/time-183.pdf">Original PDF</a><span>Leaf growth · Simulated</span></figcaption></figure><figure id="view-1" class="view" >
+<a class="enlarge" aria-label="Enlarge 89 mm" href="images/time-89-1640.webp" data-label="Compose a figure · 89 mm"><img src="images/time-89-1640.webp" width="1166" height="2198" fetchpriority="high" decoding="async" alt="Individuals are below the median. Three plants contribute on day five. L3 declines after day seven."><span aria-hidden="true">⤢</span></a>
+<figcaption><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/atlas/proofs/time-89.pdf" data-local="../examples/scientific-plotting/atlas/proofs/time-89.pdf">Original PDF</a><span>Leaf growth · Simulated</span></figcaption></figure><noscript><p class="resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/atlas/proofs/time-183.pdf" data-local="../examples/scientific-plotting/atlas/proofs/time-183.pdf">183 mm</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/atlas/proofs/time-89.pdf" data-local="../examples/scientific-plotting/atlas/proofs/time-89.pdf">89 mm</a></p></noscript></div>
+<div class="reason"><span class="eyebrow">Leaf growth · Simulated</span>
+<h2>Can you still see the missing visit at 89 mm?</h2><p>The narrow version moves the trajectories below the median. The gap, sample count and label for each plant have room to stay distinct.</p>
+<h3>Check it yourself</h3><p>Check the gap for L2 on day five. Between days seven and ten L3 drops from 14 to 11 mm while the median rises. These previews fit your screen. Use the PDFs to compare placed sizes.</p>
+<div class="resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/examples/scientific-plotting/atlas/README.md" data-local="../examples/scientific-plotting/atlas/README.md">Study</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/skills/scientific-plotting/templates/plates/inputs/time.csv" data-local="../skills/scientific-plotting/templates/plates/inputs/time.csv">Time series</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/skills/scientific-plotting/templates/plates/inputs/time.json" data-local="../skills/scientific-plotting/templates/plates/inputs/time.json">Settings</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/skills/scientific-plotting/templates/plates/timeline.py" data-local="../skills/scientific-plotting/templates/plates/timeline.py">Renderer</a></div></div></section>
+<section class="try"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
+<p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
+<div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
+<button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
+<div data-skill="compose-figure" data-command="Recompose this 183 mm time series for 89 mm. Preserve the gap in L2, the late decline in L3 and the observed sample count at each visit. Inspect the narrow PDF at its actual size."><div class="copybox wide"><pre><code>Use $compose-figure with my files. Recompose this 183 mm time series for 89 mm. Preserve the gap in L2, the late decline in L3 and the observed sample count at each visit. Inspect the narrow PDF at its actual size.</code></pre>
+<button type="button" class="copy" aria-label="Copy example prompt" hidden>Copy</button></div></div>
+<div class="resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/skills/compose-figure/SKILL.md" data-local="../skills/compose-figure/SKILL.md">Read SKILL.md</a><a href="index.html#install">Installation</a></div></div></section>
+<nav class="following" aria-label="Continue"><a class="textlink" href="show-individuals.html">← Show individuals</a><a class="textlink" href="prototype-figure.html">Prototype a figure →</a></nav></main>
+<footer class="wrap">
+<div><strong>Scientific Visualization Skills</strong><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
+<nav aria-label="Resources"><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
+<a href="https://github.com/JLSteenwyk/scientific-visualization-skills/releases">Releases</a><a href="https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/LICENSE" data-local="../LICENSE">MIT</a></nav>
+</footer>
+<dialog aria-label="Enlarged proof" id="viewer">
+<div class="viewerbar"><strong id="proof-title">Figure</strong><div>
+<button type="button" data-size="fit">Fit</button>
+<button type="button" data-size="large">Zoom in</button>
+<button type="button" id="close">Close <span aria-hidden="true">×</span></button></div></div>
+<div class="scroll" tabindex="0" aria-label="Zoomed proof. Use arrow keys to pan."><img id="proof-image" alt=""></div>
+</dialog>
+<p id="status" role="status" class="sr"></p>
+</body>
+</html>

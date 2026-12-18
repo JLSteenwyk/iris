@@ -1,0 +1,24 @@
+# Sources, licensing and authorship
+
+[MIT](LICENSE) covers the original code and skill instructions by Jacob L. Steenwyk. Data, reprinted materials and software dependencies retain their own terms. Keep the relevant attribution with adapted examples and downloaded figures. Nothing here implies endorsement by a data provider, journal or the authors of a cited study.
+
+## Data and drawings
+
+| Material | Source and terms | Changes |
+|---|---|---|
+| Palmer penguins | Kristen Gorman and Palmer Station LTER, [palmerpenguins](https://allisonhorst.github.io/palmerpenguins/) under [CC0](https://creativecommons.org/publicdomain/zero/1.0/). [Gorman, Williams and Fraser (2014)](https://doi.org/10.1371/journal.pone.0090081). | Six-column extract with all 344 records. The [project](skills/scientific-plotting/references/palmer-study.md) explains omissions, labels and extraction. The [species portraits](examples/graphical-abstract/) are original schematics. |
+| Iris | R. Fisher (1936), [UCI Iris](https://doi.org/10.24432/C56C76), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). | Reformatted the corrected table, assigned row IDs and standardized names. [Source selection and botanical references](examples/scientific-plotting/iris/). |
+| Leaf | P. Silva and A. Marçal (2013), [UCI Leaf](https://doi.org/10.24432/C53C78), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). | Selected six classes. Retained the 70 binary masks with shorter names. Added labels and checksums, derived outlines and recomputed hull measurements. [Methods and differences](examples/scientific-plotting/leaves/). |
+| Maize heights | Charles Darwin (1876), [The Effects of Cross and Self Fertilisation in the Vegetable Kingdom](https://darwin-online.org.uk/converted/pdf/1876_Fertilisation_F1249.pdf#page=251), Table XCVII, p. 234. | Transcribed 15 pairs in eighths of an inch, converted to cm and illustrated a pair. [Methods](examples/scientific-plotting/benchmark/botany/). The scan is not redistributed. |
+| Venus | [NASA/JPL Solar System Dynamics, Planetary Physical Parameters](https://ssd.jpl.nasa.gov/planets/phys_par.html). | Two numerical periods. Computed a mean solar day and drew a new [geometric model](examples/infographic/). No NASA logo, photograph or rendering is included. |
+| Teaching fixtures | [Illustrated atlas](examples/scientific-plotting/atlas/), [benchmarks](examples/scientific-plotting/benchmark/) and [design comparisons](examples/comparisons/). | The example trees, simulated observations, synthetic validation cases and deliberately faulty drafts are teaching material. Historical maize is identified separately. |
+
+The UCI sources also apply to their appearances in the three-study composition, example comparisons and gallery previews. [Additional software and data citations](skills/scientific-plotting/references.bib) are available in BibTeX. Retain DOIs, data licenses and changes in a caption or accompanying notes.
+
+## Design and software
+
+The plotting core and research examples originated in [science-skills](https://github.com/JLSteenwyk/science-skills/tree/7c85b404b90856a88b720db7fe705d4550b6e433). The illustrated case layout draws on the visual reading tasks in [Yoon et al., bioRxiv v1](https://www.biorxiv.org/content/10.64898/2026.12.17.774882v1.full.pdf). The [reference notes](skills/scientific-plotting/references/illustrated-series.md) identify those choices. The composition, source files and artwork here are independent. [Emil Kowalski’s skills collection](https://github.com/emilkowalski/skills) inspired the task-based organization and worked skill pages.
+
+Default palettes and themes come from [ggpubfigs](https://github.com/JLSteenwyk/ggpubfigs) and [pypubfigs](https://github.com/JLSteenwyk/pypubfigs). Cite [Steenwyk and Rokas (2021)](https://doi.org/10.1128/MRA.00871-21) when using them, alongside the plotting libraries and datasets actually used. The new illustrated examples use Python 3.12.9, Matplotlib 3.11.2 and pypubfigs 1.2.0. The R starters use ggplot2 and ggpubfigs. Gallery previews are lossless WebP renders of the saved PDF or SVG files. The interactive iris SVG retains its original embedded credit.
+
+OpenAI Codex assisted with skill authoring, implementation, vector illustration, scientific calculations, layout and evaluation. The exercises and software tests do not establish human comprehension, peer review, physical print quality, or eligibility at any journal. For a new study, verify the data, artwork, accessibility, permissions and current venue rules. Disclose the actual assistance used on that study.

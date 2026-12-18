@@ -1,0 +1,1 @@
+Simulated example. Leaf span (mm). Both conditions were observed in 7 of 8 units. The mean change from First visit to Return visit is +2.81 mm. By unit, 5 increased, 1 (P5) unchanged, 1 (P3) decreased, 1 (P7) incomplete. 95% bootstrap CI  +1.1 to +4.33.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prototype a figure"
+  short_description: "Compare alternate compositions using identical evidence"
+  default_prompt: "Use $prototype-figure to compare three layouts of this experiment, using exactly the same observations and predictions."

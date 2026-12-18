@@ -1,0 +1,259 @@
+"""Validate skill metadata, local resources, pages and project archives offline."""
+
+import io
+import json
+import re
+import zipfile
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path, PurePosixPath
+from urllib.parse import unquote, urlparse
+
+import yaml
+from cases import CASES
+from markdown_it import MarkdownIt
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILLS = ROOT / "skills"
+DOCS = ROOT / "docs"
+REPO = "JLSteenwyk/scientific-visualization-skills"
+DOMAINS = ("jlsteenwyk.com", "www.jlsteenwyk.com", "jlsteenwyk.github.io")
+PARSER = MarkdownIt("commonmark").enable("table")
+PROBLEMS = []
+TOTAL = Counter()
+
+
+def check(condition, message):
+    if not condition:
+        PROBLEMS.append(str(message))
+
+
+def metadata():
+    names = {p.parent.name for p in SKILLS.glob("*/SKILL.md")}
+    index = (ROOT / "README.md").read_text(encoding="utf-8")
+    router = (SKILLS / "ask-viz/SKILL.md").read_text(encoding="utf-8")
+    check(
+        len(CASES) == len(names) and names == {c.slug for c in CASES}, "case and skill list differ"
+    )
+    for key in sorted(names):
+        folder = SKILLS / key
+        text = (folder / "SKILL.md").read_text(encoding="utf-8")
+        check(text.startswith("---\n"), f"{key} needs YAML front matter")
+        _, raw, body = text.split("---", 2)
+        fields = yaml.safe_load(raw)
+        check(
+            fields["name"] == key
+            and re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", key)
+            and len(key) <= 64,
+            f"{key} name",
+        )
+        check(
+            0 < len(fields["description"]) <= 1024
+            and not re.search(r"[<>]", fields["description"]),
+            f"{key} trigger",
+        )
+        check(
+            body.strip().startswith("# ") and len(body.splitlines()) < 500,
+            f"Review {key} length or heading",
+        )
+        ui = yaml.safe_load((folder / "agents/openai.yaml").read_text(encoding="utf8"))["interface"]
+        check(
+            25 <= len(ui["short_description"]) <= 64 and ui["display_name"], f"{key} UI description"
+        )
+        check("$" + key in ui["default_prompt"], f"{key} invocation")
+        check(key == "ask-viz" or f"`{key}`" in router, f"{key} absent from router")
+        check(f"skills/{key}/SKILL.md" in index, f"{key} absent from README")
+        check((DOCS / f"{key}.html").is_file(), f"{key} has no page")
+        TOTAL["skills"] += 1
+    folder = ROOT / ".claude-plugin"
+    plugin = json.loads((folder / "plugin.json").read_text())
+    market = json.loads((folder / "marketplace.json").read_text())
+    citation = yaml.safe_load((ROOT / "CITATION.cff").read_text())
+    check(
+        plugin["repository"] == citation["repository-code"] == f"https://github.com/{REPO}",
+        "repository metadata mismatch",
+    )
+    check(
+        plugin["version"] == citation["version"]
+        and citation["license"] == plugin["license"] == "MIT",
+        "version or license mismatch",
+    )
+    check((ROOT / "LICENSE").read_text().startswith("MIT License"), "MIT license missing")
+    check(
+        market["plugins"][0]["name"] == plugin["name"] == "sciviz"
+        and market["plugins"][0]["source"] == "./",
+        "plugin or marketplace mismatch",
+    )
+    with Image.open(folder / "icon.png") as icon:
+        check(
+            512 <= icon.width == icon.height <= 2048 and icon.format == "PNG",
+            "plugin icon dimensions",
+        )
+        icon.verify()
+    for c in CASES:
+        check(len(c.views) >= 2 and len(c.resources) >= 2, f"Incomplete case {c.slug}")
+        page = (DOCS / (c.slug + ".html")).read_text(encoding="utf-8")
+        check(
+            c.slug in page and f'data-view="{len(c.views) - 1}"' in page, f"{c.slug} page outdated"
+        )
+        for v in c.views:
+            check((ROOT / v.file).is_file() and v.alt.strip(), f"Missing {v.file} or description")
+
+
+class Resources(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.ids = []
+        self.views = []
+        self.selected = []
+        self.buttons = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            self.ids.append(attrs["id"])
+        if "data-view" in attrs:
+            self.buttons.append(attrs.get("aria-controls"))
+            if attrs.get("aria-pressed") == "true":
+                self.selected.append(attrs["aria-controls"])
+        if tag == "figure" and "hidden" not in attrs:
+            self.views.append(attrs.get("id"))
+        for key in ("href", "src", "data-local"):
+            if attrs.get(key):
+                self.links.append(attrs[key])
+        if tag == "img":
+            check("alt" in attrs, f"Missing alt text for {attrs.get('src')}")
+
+
+def tokens(items):
+    for token in items:
+        yield token
+        if token.children:
+            yield from tokens(token.children)
+
+
+def markdown(file):
+    doc = PARSER.parse(file.read_text(encoding="utf-8"))
+    refs = Resources()
+    for i, item in enumerate(doc):
+        if item.type == "heading_open":
+            heading = "".join(
+                t.content for t in doc[i + 1].children if t.type in ("text", "code_inline")
+            )
+            refs.ids.append(re.sub(r"[^\w\s-]", "", heading.lower()).replace(" ", "-"))
+    for t in tokens(doc):
+        if t.type == "image":
+            refs.links.append(t.attrGet("src"))
+        if t.type == "link_open":
+            refs.links.append(t.attrGet("href"))
+        if t.type in ("html_inline", "html_block"):
+            refs.feed(t.content)
+    return refs
+
+
+def links():
+    pages = {}
+    md = []
+    for folder in (ROOT / "skills", ROOT / "examples", ROOT / "tests"):
+        md.extend(folder.rglob("*.md"))
+    md.extend(ROOT.glob("*.md"))
+    for path in md:
+        pages[path] = markdown(path)
+    for path in DOCS.glob("*.html"):
+        page = Resources()
+        page.feed(path.read_text(encoding="utf-8"))
+        check(len(page.ids) == len(set(page.ids)), f"Duplicate IDs on {path.name}")
+        check(
+            page.selected == page.views
+            and len(page.views) == 1
+            and set(page.buttons) <= set(page.ids),
+            f"{path.name} comparison switch",
+        )
+        pages[path] = page
+    TOTAL["documents"] = len(pages)
+    for path, info in pages.items():
+        for ref in info.links:
+            url = urlparse(ref)
+            link = unquote(url.path)
+            anchor = unquote(url.fragment)
+            if url.netloc in DOMAINS and link.startswith("/scientific-visualization-skills/"):
+                target = DOCS / (link.split("/", 2)[2] or "index.html")
+            elif url.netloc == "github.com" and link.startswith(f"/{REPO}/"):
+                local = re.fullmatch(f"/{REPO}/(?:blob|tree|raw)/(?:refs/heads/)?main/(.+)", link)
+                if not local:
+                    continue
+                target = ROOT / local[1]
+            elif url.netloc or url.scheme:
+                check(
+                    url.scheme in ("http", "https", "mailto"),
+                    f"Unexpected URL in {path.name}: {ref}",
+                )
+                continue
+            else:
+                target = path.parent / link if link else path
+            target = target.resolve()
+            origin = path.relative_to(ROOT)
+            if not target.is_relative_to(ROOT):
+                check(False, f"Outside the repository in {origin}: {ref}")
+                continue
+            check(target.exists(), f"Missing in {origin}: {ref}")
+            if target.is_dir():
+                target = target / "README.md"
+            if anchor and target in pages:
+                check(anchor in pages[target].ids, f"Unknown anchor in {origin}: {ref}")
+            TOTAL["local links"] += 1
+
+
+def archives():
+    files = [
+        ROOT / "examples/scientific-plotting/atlas/editable-projects.zip",
+        SKILLS / "scientific-plotting/templates/leaf-series/input/masks.zip",
+    ]
+    for archive in files:
+        with zipfile.ZipFile(archive) as z:
+            names = z.namelist()
+            check(
+                z.testzip() is None and len(set(names)) == len(names), f"Corrupt zip {archive.name}"
+            )
+            for key in names:
+                part = PurePosixPath(key)
+                check(
+                    not part.is_absolute() and ".." not in part.parts and "\\" not in key,
+                    f"Bad zip member {key}",
+                )
+                if key.endswith((".txt", ".json", ".csv")):
+                    check(
+                        b"/Users/" not in z.read(key) and b".scivis-work" not in z.read(key),
+                        f"Local path in {key}",
+                    )
+            if archive.name == "masks.zip":
+                check(
+                    "CREDIT.txt" in names and sum(f.endswith(".tiff") for f in names) == 70,
+                    "Mask contents",
+                )
+            else:
+                starts = [k for k in names if k.endswith("/START-HERE.txt")]
+                check(len(starts) == 22, "Expected 22 starter projects")
+                for guide in starts:
+                    directory = guide.rsplit("/", 1)[0]
+                    if not directory.startswith("library-"):
+                        check(REPO in z.read(guide).decode("utf-8"), f"Old instructions in {guide}")
+                        paper = json.load(io.BytesIO(z.read(directory + "/paper.json")))
+                        for f in paper["figures"]:
+                            for key in ("settings", "data"):
+                                check(
+                                    f"{directory}/{f[key]}" in names,
+                                    f"Missing project {key} in {guide}",
+                                )
+                TOTAL["projects"] = len(starts)
+
+
+if __name__ == "__main__":
+    metadata()
+    links()
+    archives()
+    if PROBLEMS:
+        raise SystemExit("\n".join(PROBLEMS))
+    print("Verified " + ", ".join(f"{v} {k}" for k, v in TOTAL.items()) + ".")

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific infographic"
+  short_description: "Explain a quantitative idea to a broader audience"
+  default_prompt: "Use $infographic to explain the difference between a day and a rotation on Venus for a museum audience."
