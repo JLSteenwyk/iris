@@ -2,11 +2,11 @@
 
 Pick a question, open a proof and follow one observation. Every example on this page is simulated or schematic. For real observations, see [three studies on one page](../three-studies/), the [six-species leaf study](../leaves/), [interactive iris example](../iris/), [Darwin maize pairs](../benchmark/botany/) and [Palmer penguin study](../journals/).
 
-**[Download all 22 editable atlas projects](https://github.com/JLSteenwyk/scientific-visualization-skills/raw/refs/heads/main/examples/scientific-plotting/atlas/editable-projects.zip)** · [View the archive in this checkout](editable-projects.zip)
+**[Download all 22 editable atlas projects](https://github.com/JLSteenwyk/iris/raw/refs/heads/main/examples/scientific-plotting/atlas/editable-projects.zip)** · [View the archive in this checkout](editable-projects.zip)
 
 The ZIP contains 11 practice layouts at 89 and 183 mm. Unzip it, pick a folder and open `START-HERE.txt`. Each project includes a `style.json` file with the colors and symbols used in the preview. The time, paired and trait examples use `ink_pine_teal`. The other examples use `deep_three` for their main categories. Both sizes of each design use the same assignments. The real-data studies and the alternative protein example below have their own inputs.
 
-**[First proof and input formats](../../../skills/scientific-plotting/references/figure-starters.md)** · **[Editable drawings](../../../skills/scientific-plotting/references/drawing-components.md)** · **[Shared manuscript styles](../../../skills/scientific-plotting/references/manuscripts.md)** · **[Compare designs](../../../skills/scientific-plotting/references/art-direction.md)**
+**[First proof and input formats](../../../skills/iris/references/figure-starters.md)** · **[Editable drawings](../../../skills/iris/references/drawing-components.md)** · **[Shared manuscript styles](../../../skills/iris/references/manuscripts.md)** · **[Compare designs](../../../skills/iris/references/art-direction.md)**
 
 ![Leaf development beside four simulated trajectories. Only three plants have day-five measurements and one plant declines after day seven.](proofs/time-183.png)
 
@@ -19,11 +19,11 @@ From the root of a checkout, use Python 3.12 or newer. The figure script works w
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install -r skills/scientific-plotting/requirements.txt
-python skills/scientific-plotting/scripts/figures.py time --journal nature --width-mm 89 --out first-proof
+python -m pip install -r skills/iris/requirements.txt
+python skills/iris/scripts/figures.py time --journal nature --width-mm 89 --out first-proof
 ```
 
-Open `first-proof/figure.pdf`. Compare `times.csv` and `gaps.csv` against the [input](../../../skills/scientific-plotting/templates/plates/inputs/time.csv). Edit a copy of the [settings](../../../skills/scientific-plotting/templates/plates/inputs/time.json) to work on your own study. Use `--data` and `--settings` together. The [R interface](../../../skills/scientific-plotting/scripts/figures.R) can send an R data frame or a table path to the same renderer.
+Open `first-proof/figure.pdf`. Compare `times.csv` and `gaps.csv` against the [input](../../../skills/iris/templates/plates/inputs/time.csv). Edit a copy of the [settings](../../../skills/iris/templates/plates/inputs/time.json) to work on your own study. Use `--data` and `--settings` together. The [R interface](../../../skills/iris/scripts/figures.R) can send an R data frame or a table path to the same renderer.
 
 The prebuilt figures can be opened directly. To regenerate the atlas, keep the repository’s [50 source trees](../../phylogenomic-data/gene_trees/) and [partition definitions](../../concatenation-phylogeny/output/partitions.nex) in place. The atlas checks each split against path lengths in the source tree and each alignment length against the partition file. A single example built with `figures.py` needs only the installed skill.
 
@@ -33,17 +33,17 @@ Choose **Download editable project** for the current layout and width or **Get a
 
 > Rebuild this example from paper.json. Show me how to trace one exception from the table to the PDF, then explain which columns, measurement assumptions and labels I need to change to adapt it to my study.
 
-The simulated records, the manuscript recipe and the displayed version must stay consistent. Keep the example intact and work on a copy. Use [Replace the example](../../../skills/scientific-plotting/references/figure-starters.md#replace-the-example) before drawing study conclusions.
+The simulated records, the manuscript recipe and the displayed version must stay consistent. Keep the example intact and work on a copy. Use [Replace the example](../../../skills/iris/references/figure-starters.md#replace-the-example) before drawing study conclusions.
 
 ## Build the offline starter kit
 
-From a Git checkout with [the renderer dependencies](../../../skills/scientific-plotting/requirements.txt) installed, run
+From a Git checkout with [the renderer dependencies](../../../skills/iris/requirements.txt) installed, run
 
 ```sh
-python examples/scientific-plotting/atlas/package_studio.py Scientific-visualization-skills.zip
+python examples/scientific-plotting/atlas/package_studio.py Iris.zip
 ```
 
-Unzip the archive and open `Scientific-visualization-skills/Start-here.html`. The kit includes the gallery, a three-figure manuscript, a composition comparison, the simulation sources, all 16 visualization skills, a searchable field guide and the benchmark cases. The HTML previews work without a server. Rendering new figures requires the Python dependencies. Use a new filename on each build.
+Unzip the archive and open `Iris/Start-here.html`. The kit includes the gallery, a three-figure manuscript, a composition comparison, the simulation sources, all 16 visualization skills, a searchable field guide and the benchmark cases. The HTML previews work without a server. Rendering new figures requires the Python dependencies. Use a new filename on each build.
 
 The builder uses the committed skills, examples, plugin, site, tests, tools, readme, contribution notes, citation and license files. It omits uncommitted edits and local study directories. Inspect the contents of a modified fork before distributing it. The builder checks the downloadable projects, manuscript files and source keys before creating the ZIP. It also verifies the iris and leaf figures linked from the start page.
 
@@ -51,12 +51,12 @@ The builder uses the committed skills, examples, plugin, site, tests, tools, rea
 
 | Question | Working examples | Editable inputs |
 |---|---|---|
-| Which trees or taxa agree? | [50 gene trees](proofs/quartet-183.pdf) · [Tip-aligned traits](proofs/traits-183.pdf) | [Quartets](../../../skills/scientific-plotting/templates/plates/inputs/quartet.csv) · [Traits](../../../skills/scientific-plotting/templates/plates/inputs/traits.csv) |
-| Where do structural changes and measurements coincide? | [Directional blocks and signal](proofs/genome-183.pdf) · [Protein domains](#one-locus-two-coordinate-systems) | [Genomic tracks](../../../skills/scientific-plotting/templates/plates/inputs/genome.csv) · [Alternate domain example](../../../skills/scientific-plotting/templates/plates/inputs/protein.csv) |
-| What changed within an independent unit? | [Nested measurements and changes](proofs/paired-89.pdf) | [Paired observations](../../../skills/scientific-plotting/templates/plates/inputs/paired.csv) |
-| Which observations distinguish two models? | [Proposed states and individual outcomes](#which-model-fits-the-control) | [Predictions and data](../../../skills/scientific-plotting/templates/plates/inputs/mechanism.csv) |
-| Which image regions contributed to the measurements? | [Calibrated field, crop and regions](proofs/spatial-89.pdf) | [Pixel centers](../../../skills/scientific-plotting/templates/plates/inputs/spatial.csv) · [Calibration](../../../skills/scientific-plotting/templates/plates/inputs/spatial.json) |
-| What does the summary hide over time? | [Stages, medians and individual trajectories](proofs/time-183.pdf) | [Timed observations](../../../skills/scientific-plotting/templates/plates/inputs/time.csv) |
+| Which trees or taxa agree? | [50 gene trees](proofs/quartet-183.pdf) · [Tip-aligned traits](proofs/traits-183.pdf) | [Quartets](../../../skills/iris/templates/plates/inputs/quartet.csv) · [Traits](../../../skills/iris/templates/plates/inputs/traits.csv) |
+| Where do structural changes and measurements coincide? | [Directional blocks and signal](proofs/genome-183.pdf) · [Protein domains](#one-locus-two-coordinate-systems) | [Genomic tracks](../../../skills/iris/templates/plates/inputs/genome.csv) · [Alternate domain example](../../../skills/iris/templates/plates/inputs/protein.csv) |
+| What changed within an independent unit? | [Nested measurements and changes](proofs/paired-89.pdf) | [Paired observations](../../../skills/iris/templates/plates/inputs/paired.csv) |
+| Which observations distinguish two models? | [Proposed states and individual outcomes](#which-model-fits-the-control) | [Predictions and data](../../../skills/iris/templates/plates/inputs/mechanism.csv) |
+| Which image regions contributed to the measurements? | [Calibrated field, crop and regions](proofs/spatial-89.pdf) | [Pixel centers](../../../skills/iris/templates/plates/inputs/spatial.csv) · [Calibration](../../../skills/iris/templates/plates/inputs/spatial.json) |
+| What does the summary hide over time? | [Stages, medians and individual trajectories](proofs/time-183.pdf) | [Timed observations](../../../skills/iris/templates/plates/inputs/time.csv) |
 
 ### Which model fits the control?
 
@@ -64,10 +64,10 @@ The builder uses the committed skills, examples, plugin, site, tests, tools, rea
 
 **Simulated example.** With no ligand or an open site, the models agree. The capped site separates them. The seven observations average 16.86%, closer to the docking prediction of 10% than to the exposure prediction of 80%. Record S24 is missing. Agreement with a prediction alone cannot establish occupancy or mechanism.
 
-[183 mm PDF](proofs/mechanism-integrated-183.pdf) · [89 mm PDF](proofs/mechanism-integrated-89.pdf) · [Editable SVG](proofs/mechanism-integrated-183.svg) · [Data](../../../skills/scientific-plotting/templates/plates/inputs/mechanism.csv) · [Settings](../../../skills/scientific-plotting/templates/plates/inputs/mechanism.json) · [Caption](proofs/mechanism-integrated-183.caption.txt) · [Alt text](proofs/mechanism-integrated-183.alt.txt)
+[183 mm PDF](proofs/mechanism-integrated-183.pdf) · [89 mm PDF](proofs/mechanism-integrated-89.pdf) · [Editable SVG](proofs/mechanism-integrated-183.svg) · [Data](../../../skills/iris/templates/plates/inputs/mechanism.csv) · [Settings](../../../skills/iris/templates/plates/inputs/mechanism.json) · [Caption](proofs/mechanism-integrated-183.caption.txt) · [Alt text](proofs/mechanism-integrated-183.alt.txt)
 
 ```sh
-python skills/scientific-plotting/scripts/figures.py mechanism --design integrated \
+python skills/iris/scripts/figures.py mechanism --design integrated \
   --journal nature --width-mm 183 --out receptor-example
 ```
 
@@ -77,11 +77,11 @@ python skills/scientific-plotting/scripts/figures.py mechanism --design integrat
 
 **Simulated example.** Follow the gold interval from exon 2 down to the peak at 460 bp. The signal there is 18 arbitrary units. The next measurement at 520 is at the **excluded** end of the interval `[430, 520)`. At 639, **NA** means unmeasured. Isoform X contains T2 and isoform Y lacks it. The protein rulers use amino acids. The example supplies no mapping from exon 2 to T2.
 
-[183 mm PDF](proofs/protein-183.pdf) · [Editable SVG](proofs/protein-183.svg) · [Data](../../../skills/scientific-plotting/templates/plates/inputs/protein.csv) · [Settings](../../../skills/scientific-plotting/templates/plates/inputs/protein.json) · [Caption](proofs/protein-183.caption.txt) · [Alt text](proofs/protein-183.alt.txt)
+[183 mm PDF](proofs/protein-183.pdf) · [Editable SVG](proofs/protein-183.svg) · [Data](../../../skills/iris/templates/plates/inputs/protein.csv) · [Settings](../../../skills/iris/templates/plates/inputs/protein.json) · [Caption](proofs/protein-183.caption.txt) · [Alt text](proofs/protein-183.alt.txt)
 
 ```sh
-P=skills/scientific-plotting/templates/plates/inputs
-python skills/scientific-plotting/scripts/figures.py genome \
+P=skills/iris/templates/plates/inputs
+python skills/iris/scripts/figures.py genome \
   --data "$P/protein.csv" --settings "$P/protein.json" --style "$P/protein-style.json" \
   --journal nature --width-mm 183 --out protein-example
 ```
@@ -107,26 +107,26 @@ For the spatial example, the field is a deterministic numerical test target. The
 |---|---|---|
 | ![Receptor drawings sit above corresponding groups of observations.](proofs/mechanism-mechanism-89.png) | ![Individual outcomes and rival predictions precede the drawing key.](proofs/mechanism-evidence-89.png) | ![Each state and its measurements share a row.](proofs/mechanism-integrated-89.png) |
 
-The example asks which condition separates the predictions. Both models predict the same response in the first two states. They differ by 70 percentage points in the capped state. The integrated view keeps the capped receptor, 7/8 count and predictions in one row. For a different question, such as explaining the proposed binding arrangements, another composition may work better. [Read the design decision](../../../skills/scientific-plotting/references/art-direction.md) or create an independent reading exercise.
+The example asks which condition separates the predictions. Both models predict the same response in the first two states. They differ by 70 percentage points in the capped state. The integrated view keeps the capped receptor, 7/8 count and predictions in one row. For a different question, such as explaining the proposed binding arrangements, another composition may work better. [Read the design decision](../../../skills/iris/references/art-direction.md) or create an independent reading exercise.
 
 ```sh
-python skills/scientific-plotting/scripts/compose.py --journal nature --width-mm 89 --readers --out design-review
+python skills/iris/scripts/compose.py --journal nature --width-mm 89 --readers --out design-review
 ```
 
 ### Reuse landmarks
 
 ![Cell and organelle, surface binding, developing leaves, gills and pores, chromosome and domain views, and topology alternatives.](proofs/library-183.png)
 
-[Editable SVG](proofs/library-183.svg) · [Print PDF](proofs/library-183.pdf) · [Drawing functions](../../../skills/scientific-plotting/templates/plates/art.py) · [Leaf measurement SVG](proofs/blade.svg) · [Runnable landmark example](../../../skills/scientific-plotting/templates/plates/landmarks.py)
+[Editable SVG](proofs/library-183.svg) · [Print PDF](proofs/library-183.pdf) · [Drawing functions](../../../skills/iris/templates/plates/art.py) · [Leaf measurement SVG](proofs/blade.svg) · [Runnable landmark example](../../../skills/iris/templates/plates/landmarks.py)
 
 An illustration can define a measured chord, explain a state or identify a location. Keep the landmarks that contribute to the interpretation. For a different organism, redraw the distinguishing anatomy from appropriate references.
 
 ## Make a consistent set
 
 ```sh
-python skills/scientific-plotting/scripts/paper.py init study
-python skills/scientific-plotting/scripts/paper.py build study/paper.json --out review
-python skills/scientific-plotting/scripts/paper.py audit review --project study/paper.json
+python skills/iris/scripts/paper.py init study
+python skills/iris/scripts/paper.py build study/paper.json --out review
+python skills/iris/scripts/paper.py audit review --project study/paper.json
 ```
 
 The starter coordinates names and measurement ranges across three examples. The manuscript reviewer reads associated files from the proof folder. Keep that folder together. For private studies, check disclosure and permissions before sharing any records or provenance.
@@ -147,4 +147,4 @@ The full run covers 11 layouts at 11 placements, including two general widths. T
 
 The project check extracts the 22 individual downloads, compares them with the combined archive, rebuilds every project on the same system and checks the marks, caption, accessible text and rendered PDF pixels. Use the default font for this comparison.
 
-A clean build does not establish biological accuracy, reader comprehension, artwork permission or journal acceptance. See [independent evaluation](../../../skills/scientific-plotting/references/independent-evaluation.md) and [journal checks](../../../skills/scientific-plotting/references/journals.md). The figures use [ggpubfigs and pypubfigs](https://doi.org/10.1128/MRA.00871-21). The template code, reference drawings and tests were developed with OpenAI Codex assistance. See the [citations](../../../skills/scientific-plotting/references.bib) and record the actual tools and contributions for a study.
+A clean build does not establish biological accuracy, reader comprehension, artwork permission or journal acceptance. See [independent evaluation](../../../skills/iris/references/independent-evaluation.md) and [journal checks](../../../skills/iris/references/journals.md). The figures use [ggpubfigs and pypubfigs](https://doi.org/10.1128/MRA.00871-21). The template code, reference drawings and tests were developed with OpenAI Codex assistance. See the [citations](../../../skills/iris/references.bib) and record the actual tools and contributions for a study.

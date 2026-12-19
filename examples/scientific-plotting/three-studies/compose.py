@@ -7,7 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 EXAMPLES = HERE.parent
-SKILL = EXAMPLES.parents[1] / "skills/scientific-plotting"
+SKILL = EXAMPLES.parents[1] / "skills/iris"
 LEAVES = SKILL / "templates/leaf-series"
 MAIZE = EXAMPLES / "benchmark/botany"
 for location in (SKILL / "scripts", LEAVES, EXAMPLES, EXAMPLES / "iris", MAIZE.parent):

@@ -21,7 +21,7 @@ At the native 183 mm width, the iris outlines use 3 mm per centimetre in both di
 Use a checkout of the repository with Python 3.12 or later. All source records and drawings are included.
 
 ```sh
-python -m pip install -r skills/scientific-plotting/requirements.txt
+python -m pip install -r skills/iris/requirements.txt
 T=examples/scientific-plotting/three-studies
 python "$T/compose.py" --out three-studies
 python "$T/check.py" three-studies
@@ -33,10 +33,10 @@ The [record table](proof/records.csv) has one row per observation per comparison
 
 ## Use this arrangement for another question
 
-The composition follows [Figure 5 of Yoon et al., bioRxiv v1](https://www.biorxiv.org/content/10.64898/2026.12.17.774882v1.full.pdf#page=18). Each of the three columns here corresponds to one case in a row. Use [`Box.split` and `case_header`](../../../skills/scientific-plotting/templates/plates/series.py) to share alignment and typography while giving each question its own drawing and evidence. Keep one identifier and one measure in common with each detailed figure. See the [guide to illustrated series](../../../skills/scientific-plotting/references/illustrated-series.md).
+The composition follows [Figure 5 of Yoon et al., bioRxiv v1](https://www.biorxiv.org/content/10.64898/2026.12.17.774882v1.full.pdf#page=18). Each of the three columns here corresponds to one case in a row. Use [`Box.split` and `case_header`](../../../skills/iris/templates/plates/series.py) to share alignment and typography while giving each question its own drawing and evidence. Keep one identifier and one measure in common with each detailed figure. See the [guide to illustrated series](../../../skills/iris/references/illustrated-series.md).
 
-The [flowers](../iris/iris.csv) come from Fisher's [UCI Iris](https://doi.org/10.24432/C56C76) corrected table. The [maize records](../benchmark/botany/brief/maize.csv) transcribe [Darwin (1876), Table XCVII](https://darwin-online.org.uk/converted/pdf/1876_Fertilisation_F1249.pdf#page=251). The [masks and table](../../../skills/scientific-plotting/templates/leaf-series/input/) come from Silva and Marçal's [UCI Leaf](https://doi.org/10.24432/C53C78), class 05, *Quercus robur*. Both UCI sources use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The supporting studies above describe the selections, transformations and drawing sources. These are descriptive examples.
+The [flowers](../iris/iris.csv) come from Fisher's [UCI Iris](https://doi.org/10.24432/C56C76) corrected table. The [maize records](../benchmark/botany/brief/maize.csv) transcribe [Darwin (1876), Table XCVII](https://darwin-online.org.uk/converted/pdf/1876_Fertilisation_F1249.pdf#page=251). The [masks and table](../../../skills/iris/templates/leaf-series/input/) come from Silva and Marçal's [UCI Leaf](https://doi.org/10.24432/C53C78), class 05, *Quercus robur*. Both UCI sources use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The supporting studies above describe the selections, transformations and drawing sources. These are descriptive examples.
 
-The figure uses the `deep_three` and `ink_pine_teal` palettes with pypubfigs 1.2.0, Matplotlib 3.11.2 and Python 3.12.9. See the [citations](../../../skills/scientific-plotting/references.bib). OpenAI Codex assisted with the drawings, code and review. Check the [destination journal’s artwork policy](../../../skills/scientific-plotting/references/journals.md) and test legibility with readers before reuse.
+The figure uses the `deep_three` and `ink_pine_teal` palettes with pypubfigs 1.2.0, Matplotlib 3.11.2 and Python 3.12.9. See the [citations](../../../skills/iris/references.bib). OpenAI Codex assisted with the drawings, code and review. Check the [destination journal’s artwork policy](../../../skills/iris/references/journals.md) and test legibility with readers before reuse.
 
 [Browse all examples](../)

@@ -14,7 +14,7 @@ I = E + "iris/"
 L = E + "leaves/"
 G = "examples/graphical-abstract/"
 V = "examples/infographic/"
-S = "skills/scientific-plotting/"
+S = "skills/iris/"
 INPUT = S + "templates/plates/inputs/"
 
 
@@ -42,7 +42,7 @@ class Case:
 
 CASES = [
     Case(
-        "scientific-plotting",
+        "iris",
         "Draw",
         "Scientific plotting",
         "Turn a data table into a figure someone can check.",

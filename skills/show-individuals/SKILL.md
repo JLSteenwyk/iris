@@ -11,7 +11,7 @@ Identify the independent unit before choosing marks. Record the keys for each le
 
 For a joint plot preserve every ID at each occupied position and at each marginal bin. Count complete rows in both margins. Distinguish zero, missing and excluded records. Carry a selected **set** of IDs through a second pair of measurements. Recompute where they coincide, including unrelated rows sharing a second position. Never transfer pixel coordinates between variables.
 
-Offer a readable row index alongside any interactive view. A point should reveal its members, a bar should reveal all rows at that value and a row should recover its marks. Provide an alternative to hover. In the full collection run `python templates/joint/plate.py --out trial` inside `scientific-plotting`. In `trial/index.html` select 102. Changing from lengths to widths separates 115 while 143 remains tied to 102.
+Offer a readable row index alongside any interactive view. A point should reveal its members, a bar should reveal all rows at that value and a row should recover its marks. Provide an alternative to hover. In the full collection run `python templates/joint/plate.py --out trial` inside `iris`. In `trial/index.html` select 102. Changing from lengths to widths separates 115 while 143 remains tied to 102.
 
 ## Resolve the specific source of crowding
 
@@ -23,4 +23,4 @@ Offer a readable row index alongside any interactive view. A point should reveal
 
 Reconcile the displayed multiplicities with source counts, including missing, filtered and censored data. Inspect visible interiors on a raster of the final export. Check that the marks survive a grayscale proof and that no tooltip is necessary to understand a printed result. Provide the key-to-mark table when possible.
 
-A useful test is a pair of different species sharing coordinates. One opaque symbol hides the second species. Split shapes, repeat the identities in a detail view, and retain the common center. The full collection's `../scientific-plotting/references/observations.md` and `templates/plates/distribution.py` in that skill cover these choices and a lane planner.
+A useful test is a pair of different species sharing coordinates. One opaque symbol hides the second species. Split shapes, repeat the identities in a detail view, and retain the common center. The full collection's `../iris/references/observations.md` and `templates/plates/distribution.py` in that skill cover these choices and a lane planner.

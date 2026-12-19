@@ -12,7 +12,7 @@ import pymupdf
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
-LEAVES = BASE.parents[1] / "skills/scientific-plotting/templates/leaf-series"
+LEAVES = BASE.parents[1] / "skills/iris/templates/leaf-series"
 sys.path.insert(0, str(LEAVES))
 from verify import MM, records, vectors
 

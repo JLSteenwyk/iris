@@ -3,13 +3,13 @@
 # Optional first argument sets the output directory. SKIP_R=1 renders Python only.
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-templates="$(cd "$here/../../skills/scientific-plotting/templates" && pwd)"
+templates="$(cd "$here/../../skills/iris/templates" && pwd)"
 mkdir -p "${1:-$here}"
 out="$(cd "${1:-$here}" && pwd)"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
-echo "== scientific-plotting"
+echo "== iris"
 render_plots() {
   local runner=$1 extension=$2 language=$3 script stem
   for script in plot_template evidence_template rows_template spores/plate; do

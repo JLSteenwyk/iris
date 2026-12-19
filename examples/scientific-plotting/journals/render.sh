@@ -2,7 +2,7 @@
 # Regenerate the curated gallery. Checks and intermediate previews stay in scratch.
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-skill="$(cd "$here/../../../skills/scientific-plotting" && pwd)"
+skill="$(cd "$here/../../../skills/iris" && pwd)"
 mkdir -p "${1:-$here}"
 out="$(cd "${1:-$here}" && pwd)"
 work=$(mktemp -d)

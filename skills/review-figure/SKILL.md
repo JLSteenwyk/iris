@@ -18,4 +18,4 @@ Report issues in consequence order. For each give **location → plausible false
 
 Example. A mean interval can appear to cross zero even if its numerical endpoint is slightly above it. Check the source and printed stroke footprint. Recommend a local exact bound or an enlargement. Never propose moving the mark away from zero.
 
-When two alternatives need an actual reader test, the optional `../scientific-plotting/scripts/reader_test.py` prepares matched, locally stored review materials. Describe a model or automated check as such. Never report it as a human study.
+When two alternatives need an actual reader test, the optional `../iris/scripts/reader_test.py` prepares matched, locally stored review materials. Describe a model or automated check as such. Never report it as a human study.

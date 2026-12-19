@@ -11,7 +11,7 @@ import pymupdf as pdf
 from matplotlib import font_manager
 from matplotlib.figure import Figure
 
-SKILL = Path(__file__).resolve().parents[3] / "skills/scientific-plotting"
+SKILL = Path(__file__).resolve().parents[3] / "skills/iris"
 CHECK = SKILL / "scripts" / "preflight.py"
 
 

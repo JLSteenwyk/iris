@@ -9,7 +9,7 @@ from pathlib import Path
 import pymupdf
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[2] / "skills/scientific-plotting/scripts"))
+sys.path.insert(0, str(HERE.parents[2] / "skills/iris/scripts"))
 import figures as fg
 import gallery
 
@@ -39,7 +39,7 @@ def render(root, all_profiles=False, font=None):
             "The atlas checks gene trees against two other example folders. "
             "Keep examples/concatenation-phylogeny/output/partitions.nex and "
             "examples/phylogenomic-data/gene_trees from the checkout alongside this example. "
-            "To draw a single example without these checks, use skills/scientific-plotting/scripts/figures.py."
+            "To draw a single example without these checks, use skills/iris/scripts/figures.py."
         )
     cards = {}
     count = 0
@@ -70,7 +70,7 @@ def render(root, all_profiles=False, font=None):
                 cards[k] = manifest
             print(k, "ok", flush=True)
             count += 1
-    gallery.write(root, "Scientific plotting examples", cards, "examples")
+    gallery.write(root, "Illustrated figure atlas", cards, "examples")
     for tool in ("read_quartets.py", "read_proofs.py"):
         subprocess.run([sys.executable, str(HERE / tool), str(root)], check=True)
     print(count, "proofs reviewed. Check the figures visually too.")

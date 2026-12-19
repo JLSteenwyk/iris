@@ -21,8 +21,8 @@ async function cover() {
       .top, .actions, .plate-tools, .plate-key, .skip, #skills, .spotlight, #install, footer {display:none;}
       .wrap {width:100%;}
       .hero {height:630px; padding:0 35px 0 68px;grid-template-columns:46fr 54fr;}
-      .intro h1 {font-size:96px; margin:28px 0 20px;}
-      .intro p {font-size:19px; max-width:38ch;}
+      .intro h1 {font-size:178px; margin:34px 0 0;}
+      .intro p:not(.tagline) {font-size:19px; max-width:38ch;}
       .intro .kicker {font-size:14px;}
       .intro .kicker::before {display:none;}
       .botanical {width:100%;}

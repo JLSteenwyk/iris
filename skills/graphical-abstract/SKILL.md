@@ -19,10 +19,10 @@ Check the target's current dimensions, allowable text, background, artwork polic
 
 ## An example with a sign reversal
 
-[Run the example](scripts/abstract.py) with Python, Matplotlib, NumPy and pypubfigs. With the complete collection the Palmer data are available automatically. For a single-skill installation pass `--data /path/to/measurements.csv` from the [Palmer example](https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/skills/scientific-plotting/templates/bills/measurements.csv). Choose a new output folder.
+[Run the example](scripts/abstract.py) with Python, Matplotlib, NumPy and pypubfigs. With the complete collection the Palmer data are available automatically. For a single-skill installation pass `--data /path/to/measurements.csv` from the [Palmer example](https://github.com/JLSteenwyk/iris/blob/main/skills/iris/templates/bills/measurements.csv). Choose a new output folder.
 
 ```sh
 python scripts/abstract.py --out /path/to/bills
 ```
 
-The example contrasts a pooled association with three within-species associations. A pooled trend alone would give the wrong impression about every species. Three portraits identify the groups. The [full plotting example](https://github.com/JLSteenwyk/scientific-visualization-skills/blob/main/skills/scientific-plotting/references/palmer-study.md) adds a measurement schematic, resolves coincident points, and checks the signs by season. The example is specific to this study. Check the grouping and redraft the biological view before transferring it.
+The example contrasts a pooled association with three within-species associations. A pooled trend alone would give the wrong impression about every species. Three portraits identify the groups. The [full plotting example](https://github.com/JLSteenwyk/iris/blob/main/skills/iris/references/palmer-study.md) adds a measurement schematic, resolves coincident points, and checks the signs by season. The example is specific to this study. Check the grouping and redraft the biological view before transferring it.

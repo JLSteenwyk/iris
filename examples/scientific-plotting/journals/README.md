@@ -1,6 +1,6 @@
 # One study at different journal widths
 
-> /scientific-plotting Show how penguin bill dimensions relate within species and across species. Explain the measurements, keep each adult visible, and check whether pooling the seasons changes the story.
+> /iris Show how penguin bill dimensions relate within species and across species. Explain the measurements, keep each adult visible, and check whether pooling the seasons changes the story.
 
 **Bill length and depth correlate positively within each species and negatively when pooled.** Among 342 complete records the pooled Pearson correlation is −0.24. Within Adélie, Chinstrap and Gentoo penguins it is +0.39, +0.65 and +0.64, respectively. Each of the three breeding seasons shows this same sign pattern. The data include both members of some pairs. These numbers describe the observed records.
 
@@ -29,7 +29,7 @@ Fitted lines are drawn behind observations. The 89 mm detail keeps the measureme
 
 Shrinking the wide Nature PDF to 89 mm makes its smallest text 3.1 pt. The recomposed file keeps body text at 6.3–7 pt. The SVGs group the lettering, anatomy, observations, fits and estimates for further editing. Recheck after any font substitution or manual edit.
 
-These are worked examples. OpenAI Codex (GPT-6) assisted with the analysis, code, schematic, layout and text. The Science example omits the schematic. Check [artwork eligibility, required disclosures and current journal guidance](../../../skills/scientific-plotting/references/journals.md) before submission. Cell’s specific sizing still needs confirmation. The examples carry no editorial approval.
+These are worked examples. OpenAI Codex (GPT-6) assisted with the analysis, code, schematic, layout and text. The Science example omits the schematic. Check [artwork eligibility, required disclosures and current journal guidance](../../../skills/iris/references/journals.md) before submission. Cell’s specific sizing still needs confirmation. The examples carry no editorial approval.
 
 ## Build and verify
 
@@ -42,16 +42,16 @@ python "$gallery/test_preflight.py"
 python "$gallery/test_proof.py"
 ```
 
-[render.sh](render.sh) rebuilds the table above and runs the [PDF preflight](../../../skills/scientific-plotting/scripts/preflight.py). Without a destination it refreshes the gallery in place. For color vision proofs install `colorspacious` and run the [preflight command](../../../skills/scientific-plotting/references/journals.md#preflight-the-actual-pdf) with `--vision`. Inspect the result at final size.
+[render.sh](render.sh) rebuilds the table above and runs the [PDF preflight](../../../skills/iris/scripts/preflight.py). Without a destination it refreshes the gallery in place. For color vision proofs install `colorspacious` and run the [preflight command](../../../skills/iris/references/journals.md#preflight-the-actual-pdf) with `--vision`. Inspect the result at final size.
 
-- [verify.py](verify.py) runs [the independent reader installed with the skill](../../../skills/scientific-plotting/templates/bills/check_proof.py). It matches every position and ID to the [input CSV](../../../skills/scientific-plotting/templates/bills/measurements.csv), checks rendered mark visibility, species keys, anatomical guides and fit endpoints, and reads correlation markers, stems, counts, season headings and printed values. It checks selected caption, alt text and SVG claims. Its rules depend on this study and layout.
+- [verify.py](verify.py) runs [the independent reader installed with the skill](../../../skills/iris/templates/bills/check_proof.py). It matches every position and ID to the [input CSV](../../../skills/iris/templates/bills/measurements.csv), checks rendered mark visibility, species keys, anatomical guides and fit endpoints, and reads correlation markers, stems, counts, season headings and printed values. It checks selected caption, alt text and SVG claims. Its rules depend on this study and layout.
 - [test_proof.py](test_proof.py) introduces 23 edits on disposable copies, one at a time. They include covered marks, swapped headings, a reversed correlation, a duplicated fit, wrong units, an incomplete SVG tooltip and changes to prose alone. The checks were developed using these cases. They provide regression coverage for this example.
 - [verify.R](verify.R) checks the exported ledger against the input and recomputes counts, correlations and regression coefficients using base R. [test_preflight.py](test_preflight.py) exercises the general PDF checker with intentionally flawed exports.
 
-For another design, try the [controlled comparison of two fish figures](../reader-study/). To inspect a later revision of any figure, use the [local comparison report](../../../skills/scientific-plotting/references/proof-review.md#review-a-revision).
+For another design, try the [controlled comparison of two fish figures](../reader-study/). To inspect a later revision of any figure, use the [local comparison report](../../../skills/iris/references/proof-review.md#review-a-revision).
 
 ## Sources
 
-[Figure code](../../../skills/scientific-plotting/templates/bills/figure.py) · [Drawing](../../../skills/scientific-plotting/templates/bills/anatomy.py) · [Analysis](../../../skills/scientific-plotting/templates/bills/measurements.py) · [Provenance and pinned input](../../../skills/scientific-plotting/references/palmer-study.md)
+[Figure code](../../../skills/iris/templates/bills/figure.py) · [Drawing](../../../skills/iris/templates/bills/anatomy.py) · [Analysis](../../../skills/iris/templates/bills/measurements.py) · [Provenance and pinned input](../../../skills/iris/references/palmer-study.md)
 
 CC0 measurements from Kristen Gorman and Palmer Station LTER, via [Horst, Hill and Gorman (2020)](https://doi.org/10.5281/zenodo.3960218). See [Gorman, Williams and Fraser (2014)](https://doi.org/10.1371/journal.pone.0090081) for the study. The schematic uses [published measurement definitions](https://allisonhorst.github.io/palmerpenguins/) and the [Australian Museum species description](https://australian.museum/learn/animals/birds/adelie-penguin/). Colors and theme use pypubfigs, [Steenwyk and Rokas (2021)](https://doi.org/10.1128/MRA.00871-21), with [Matplotlib](https://doi.org/10.1109/MCSE.2007.55).

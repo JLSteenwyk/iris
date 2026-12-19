@@ -17,11 +17,11 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
-REPO = "JLSteenwyk/scientific-visualization-skills"
+REPO = "JLSteenwyk/iris"
 GIT = f"https://github.com/{REPO}"
 RELEASE = f"{GIT}/releases/latest"
 COMMAND = f"npx skills@latest add {REPO}"
-CLAUDE = f"/plugin marketplace add {REPO}\n/plugin install sciviz@scientific-visualization-skills"
+CLAUDE = f"/plugin marketplace add {REPO}\n/plugin install iris@iris"
 BY_NAME = {c.slug: c for c in CASES}
 SECTIONS = ("Draw", "Arrange", "Explain", "Check", "Guide")
 IRIS = "examples/scientific-plotting/iris/proof/figure.svg"
@@ -95,10 +95,10 @@ def shell(title, description, content):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://jlsteenwyk.com/scientific-visualization-skills/images/cover.png">
+<meta property="og:image" content="https://jlsteenwyk.com/iris/images/cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Scientific Visualization Skills. A blue iris beside a plot of petal and sepal lengths.">
+<meta property="og:image:alt" content="Iris. A blue iris beside a plot of petal and sepal lengths.">
 <meta name="twitter:card" content="summary_large_image">
 <title>{esc(title)}</title>
 <link rel="apple-touch-icon" sizes="192x192" href="icon.png">
@@ -109,13 +109,13 @@ def shell(title, description, content):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top"><a class="brand" href="index.html">{EMBLEM}Scientific Visualization</a>
+<header class="wrap top"><a class="brand" href="index.html">{EMBLEM}Iris</a>
 <nav aria-label="Main"><a class="nav-library" href="index.html#skills">Skills</a><a class="nav-study" href="index.html#study">Case study</a>
 <a class="nav-source" href="{GIT}" aria-label="GitHub">{GITHUB}<span>GitHub</span></a>
 <a class="nav-install" href="index.html#install">Install {ARROW}</a></nav></header>
 <main id="main" class="wrap">{content}</main>
 <footer class="wrap">
-<div><a class="brand" href="index.html">{EMBLEM}Scientific Visualization Skills</a><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
+<div><a class="brand" href="index.html">{EMBLEM}Iris</a><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
 <nav aria-label="Resources">{source("CREDITS.md", "Data & credits")}{source("tests/README.md", "Checks")}
 <a href="{GIT}/releases">Releases</a>{source("LICENSE", "MIT")}</nav>
 </footer>
@@ -139,18 +139,18 @@ def copybox(code, desc, kind=""):
 
 def install():
     return f"""<section id="install" class="install">
-<div><span class="eyebrow kicker">Get started</span><h2>Install the skills</h2>
-<p>Choose the skills you need or install all {len(CASES)}. Already use the plotting skill from science-skills? Keep one active copy per assistant.</p>
+<div><span class="eyebrow kicker">Get started</span><h2>Install Iris</h2>
+<p>Choose the skills you need or install all {len(CASES)}. For direct installs, start with <code>/iris</code> in Claude Code or <code>$iris</code> in Codex.</p>
 <a class="textlink" href="{RELEASE}">Get the offline kit {ARROW}</a></div>
 <div class="setup">
 <h3>Skills CLI</h3>
 {copybox(COMMAND, "Skills CLI command")}
 <h3>Claude Code plugin</h3>
 {copybox(CLAUDE, "Claude Code plugin commands")}
-<p>Run the two slash commands in Claude Code. Try <code>/sciviz:ask-viz</code> or, in Codex, <code>$ask-viz</code>.</p>
+<p>Run the two slash commands in Claude Code. Start with <code>/iris:iris</code> or ask <code>/iris:ask-viz</code> which skill to use.</p>
 <details><summary>Rebuild figures with Python or R</summary><p>Install the rendering packages separately in your project. From a checkout with Python 3.12 or later, use a fresh virtual environment and run</p>
-{copybox("python -m pip install -r skills/scientific-plotting/requirements.txt", "Python dependencies")}
-<p>For the R starters, use <code>ggplot2</code> and <code>ggpubfigs</code>. {source("skills/scientific-plotting/references/style.md", "See the setup guide")}.</p></details></div></section>"""
+{copybox("python -m pip install -r skills/iris/requirements.txt", "Python dependencies")}
+<p>For the R starters, use <code>ggplot2</code> and <code>ggpubfigs</code>. {source("skills/iris/references/style.md", "See the setup guide")}.</p></details></div></section>"""
 
 
 def card(case, i):
@@ -196,19 +196,20 @@ def index():
     )
     cards = "".join(card(item, i) for i, item in enumerate(CASES))
     return shell(
-        "Scientific Visualization Skills",
+        "Iris · The art of scientific visualization",
         "Agent skills for scientific plotting, illustration, graphical abstracts and infographics. Explore worked comparisons and trace figures to their data.",
         f"""
 <section class="hero" aria-labelledby="title">
 <div class="intro">
 <span class="eyebrow kicker">For Codex &amp; Claude Code</span>
-<h1 id="title"><span>Scientific</span> <em>visualization</em> <span>skills</span></h1>
-<p>Create scientific figures, illustrations and graphical abstracts with {len(CASES)} open-source AI skills.</p>
+<h1 id="title"><span>Iris</span></h1>
+<p class="tagline">The art of <em>scientific visualization.</em></p>
+<p>Turn data into figures, illustrations and graphical abstracts with {len(CASES)} open-source AI skills.</p>
 <div class="actions"><a class="primary" href="#skills">Explore skills {ARROW}</a><a class="textlink" href="#install">How to install {ARROW}</a></div>
 </div>
 <div class="botanical">
 {plate()}
-<div class="plate-key"><span class="eyebrow">Fig. 01</span><a href="show-individuals.html" aria-label="See the iris data and flower measurements"><i>Iris</i> {ARROW}</a></div>
+<div class="plate-key"><span class="eyebrow">Fig. 01</span><a href="show-individuals.html" aria-label="See the iris data and flower measurements"><i>Iris anatomy</i> {ARROW}</a></div>
 <div class="plate-tools">
 <button hidden class="magnify" type="button" aria-label="Magnify illustration" aria-describedby="lens-keys" title="Magnify illustration" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="10" cy="10" r="6.9"/><path d="M15 15l6 6M6.5 10h7M10 6.5v7"/></svg></button>
 <button hidden class="replay" type="button" aria-label="Replay illustration" title="Replay illustration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="18" height="18" stroke-width="1.6" aria-hidden="true"><path d="M4.5 9A8 8 0 1 1 5 16M4 3v6.5h6.5"/></svg></button>
@@ -236,7 +237,7 @@ def index():
 def record_explorer():
     """Extract public sample keys and actual rendered centers from the proof SVGs."""
     folder = ROOT / "examples/graphical-abstract"
-    samples = "skills/scientific-plotting/templates/bills/measurements.csv"
+    samples = "skills/iris/templates/bills/measurements.csv"
     with (ROOT / samples).open(encoding="utf-8", newline="") as fp:
         rows = list(csv.DictReader(fp))
     views = {}
@@ -306,7 +307,7 @@ def detail(case, i):
         else ""
     )
     return shell(
-        case.title + " · Scientific Visualization Skills",
+        case.title + " · Iris",
         case.brief,
         f"""
 <nav class="neighbors" aria-label="Skill pages"><a href="index.html#skills">← All skills</a>
@@ -323,7 +324,7 @@ def detail(case, i):
 <section class="try"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
 <p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
 <div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
-<button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
+<button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plugin" aria-pressed="false">Claude plugin</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
 <div data-skill="{case.slug}" data-command="{esc(case.prompt)}">{copybox(code, "example prompt", "wide")}</div>
 <div class="resources">{source(raw, "Read SKILL.md")}<a href="index.html#install">Installation</a></div></div></section>
 <nav class="following" aria-label="Continue"><a class="textlink" href="{prev.slug}.html">← {esc(prev.title)}</a><a class="textlink" href="{nxt.slug}.html">{esc(nxt.title)} →</a></nav>""",

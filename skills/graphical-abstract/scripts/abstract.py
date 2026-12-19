@@ -17,7 +17,7 @@ from portraits import portrait
 from pypubfigs import theme_simple
 
 HERE = Path(__file__).resolve().parent
-DEFAULT = HERE.parents[1] / "scientific-plotting/templates/bills/measurements.csv"
+DEFAULT = HERE.parents[1] / "iris/templates/bills/measurements.csv"
 SPECIES = ("Adelie", "Chinstrap", "Gentoo")
 NAMES = ("Adélie", "Chinstrap", "Gentoo")
 SYMBOLS = ("o", "s", "^")
@@ -294,7 +294,7 @@ def figures(groups, stats, total, out, view):
             (caption if kind == "caption" else alt) + "\n", encoding="utf-8"
         )
     for ext in ("pdf", "svg", "png"):
-        meta = {"Creator": "Scientific Visualization Skills", "Title": title}
+        meta = {"Creator": "Iris", "Title": title}
         if ext == "pdf":
             meta.update(Subject=alt, CreationDate=None)
         elif ext == "svg":

@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(
-    0, str(Path(__file__).resolve().parents[3] / "skills/scientific-plotting/templates/plates")
+    0, str(Path(__file__).resolve().parents[3] / "skills/iris/templates/plates")
 )
 import distribution as d
 from canvas import PT, Style

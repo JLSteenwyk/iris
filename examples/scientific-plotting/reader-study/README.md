@@ -1,6 +1,6 @@
 # Does the drawing help readers find the measurement?
 
-> /scientific-plotting Show how two observers measured the same ten fish. Make it possible to find a disagreement and a missing reading. Test whether a drawing clarifies the endpoints without changing the data.
+> /iris Show how two observers measured the same ten fish. Make it possible to find a disagreement and a missing reading. Test whether a drawing clarifies the endpoints without changing the data.
 
 These [simulated measurements](simulated.csv) are a teaching example. Compare the [illustrated proof](illustrated.pdf) with the [text-only explanation](text.pdf). Both have an identical definition, the same 178 × 82 mm page, caption and data panels. Only the measurement panel changes. Its open space in the text version preserves the scale of the experiment. The drawing depicts no particular fish or species.
 
@@ -20,7 +20,7 @@ python "$study/test_review.py"
 
 [render.sh](render.sh) builds both versions from [plot.py](plot.py) and the [fish drawing](fish.py). It checks the artwork and text, then prepares two standalone reader sheets. The files run locally. Keep `readers/key.txt` and the answers below separate from `readers/A.html` and `readers/B.html`.
 
-Use [the reading procedure](../../../skills/scientific-plotting/references/proof-review.md#does-the-drawing-help). Decide ahead of time which error matters. Here a reader could measure to the longest tail tip, miss a tie or count an unmatched observation. Give each unfamiliar reader just one version. Compare the endpoints they name, the comparison they recover and the exceptions they can trace before and after the caption. Record each cue they found confusing. A reader who correctly identifies the limits of the data has answered a scientific question.
+Use [the reading procedure](../../../skills/iris/references/proof-review.md#does-the-drawing-help). Decide ahead of time which error matters. Here a reader could measure to the longest tail tip, miss a tie or count an unmatched observation. Give each unfamiliar reader just one version. Compare the endpoints they name, the comparison they recover and the exceptions they can trace before and after the caption. Record each cue they found confusing. A reader who correctly identifies the limits of the data has answered a scientific question.
 
 This exercise supplies a test design and materials. No human comprehension advantage has been established.
 
@@ -37,7 +37,7 @@ This exercise supplies a test design and materials. No human comprehension advan
 
 ## Check the graphics independently
 
-[evidence.py](evidence.py) reads the CSV and printed tick positions without importing the plotter. It verifies that the two data panels are identical at 300 ppi, then writes a source-derived JSON key for [preflight.py](../../../skills/scientific-plotting/scripts/preflight.py). The key tests visible color at expected marks, absent marks, signed labels, denominators, exceptions and selected wording. Adapt the key and its tolerances for new evidence. Correct colors alone cannot verify the shape or meaning of a mark.
+[evidence.py](evidence.py) reads the CSV and printed tick positions without importing the plotter. It verifies that the two data panels are identical at 300 ppi, then writes a source-derived JSON key for [preflight.py](../../../skills/iris/scripts/preflight.py). The key tests visible color at expected marks, absent marks, signed labels, denominators, exceptions and selected wording. Adapt the key and its tolerances for new evidence. Correct colors alone cannot verify the shape or meaning of a mark.
 
 [test_review.py](test_review.py) covers a concealed pair, changed typography and geometry, missing or altered companion files, metadata-only revisions and reader sheet generation. The deliberately altered copies live in temporary storage.
 

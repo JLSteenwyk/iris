@@ -1,9 +1,9 @@
 {
-  "name": "sciviz",
-  "version": "1.2.0",
+  "name": "iris",
+  "version": "2.0.0",
   "description": "Build, illustrate and verify scientific figures, infographics and graphical abstracts.",
   "author": {"name": "Jacob L. Steenwyk"},
-  "repository": "https://github.com/JLSteenwyk/scientific-visualization-skills",
+  "repository": "https://github.com/JLSteenwyk/iris",
   "license": "MIT",
   "keywords": ["scientific-visualization", "illustration", "infographics", "scientific-plotting"]
 }

@@ -11,7 +11,7 @@ import pymupdf as pdf
 from evidence import checks
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[2] / "skills/scientific-plotting/scripts"))
+sys.path.insert(0, str(HERE.parents[2] / "skills/iris/scripts"))
 import compare_proofs as compare  # noqa: E402
 import preflight  # noqa: E402
 import reader_test  # noqa: E402

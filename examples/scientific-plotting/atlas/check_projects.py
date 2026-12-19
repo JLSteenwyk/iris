@@ -13,7 +13,7 @@ from pathlib import Path
 import pymupdf
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[2] / "skills/scientific-plotting/scripts"))
+sys.path.insert(0, str(HERE.parents[2] / "skills/iris/scripts"))
 import figures as fg
 import paper
 

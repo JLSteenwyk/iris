@@ -12,11 +12,11 @@ Crossed plants were taller in 13 of 15 pairs and on average in three of the four
 
 The leaf-tip guides in panel a use 1 mm on paper per centimetre of plant height. The shared baseline, pot, pairing and marked endpoint explain where the two numbers in row I–02 come from. The plant outlines, leaf shapes, posture, number of leaves and pot shape are schematic. The drawing simplifies one shared pot to one pair. Panels b and c use a common row for each pair, with four shaded pot summaries. Panel d changes only the weighting. Values on paper are rounded independently. The calculations use the unrounded measurements.
 
-Three sketch layouts used the same records. The [row arrangement](sketches/sketch-1.png) retained room for both measurements, the sign of the difference and a clear link to the plant pair. The [stacked views](sketches/sketch-2.png) required looking across the labels. [Small multiples](sketches/sketch-3.png) made exact comparisons across pots harder. See the [decision table](sketches/decision.csv). The thumbnails are design studies. The image above shows the [original proof](proof/figure.pdf) with larger type. The first two links use a [Nature size profile](../../../../skills/scientific-plotting/references/journals.md) at the same 183 × 143 mm placement.
+Three sketch layouts used the same records. The [row arrangement](sketches/sketch-1.png) retained room for both measurements, the sign of the difference and a clear link to the plant pair. The [stacked views](sketches/sketch-2.png) required looking across the labels. [Small multiples](sketches/sketch-3.png) made exact comparisons across pots harder. See the [decision table](sketches/decision.csv). The thumbnails are design studies. The image above shows the [original proof](proof/figure.pdf) with larger type. The first two links use a [Nature size profile](../../../../skills/iris/references/journals.md) at the same 183 × 143 mm placement.
 
 ## Rebuild and check
 
-Use the [renderer environment](../../../../skills/scientific-plotting/references/figure-starters.md). From this directory, run the following in Python 3.12 or newer. Each output directory must be new.
+Use the [renderer environment](../../../../skills/iris/references/figure-starters.md). From this directory, run the following in Python 3.12 or newer. Each output directory must be new.
 
 ```sh
 python answers/check.py proof/differences.csv
@@ -30,7 +30,7 @@ python figure.py --journal nature --data-only --out measurements
 The first command verifies both the transcribed input and the exported table against a separate decimal transcription. The verifier uses exact fractions and recovers the two scales, the position of all 30 observations, 15 differences, four pot means and both tip-to-soil dimensions directly from the illustrated PDF. It also checks the labels, SVG groups, preview dimensions and text. The numerical test assumes this study and this physical layout.
 
 ```sh
-S=../../../../skills/scientific-plotting
+S=../../../../skills/iris
 python "$S/scripts/preflight.py" illustrated/figure.pdf --journal nature --panels abcd \
   --at-width-mm 183 --checks checks.json --alt illustrated/figure.alt.txt \
   --caption illustrated/figure.caption.txt --out print-review --vision
@@ -43,12 +43,12 @@ python "$S/scripts/preflight.py" illustrated/figure.pdf --journal nature --panel
 Use the same [neutral caption](reader-caption.txt) and [questions](reader-questions.txt) for the two placement versions. The questions ask readers to identify endpoints, trace one pair, interpret the pot summary, explain the weighting and distinguish measured features from schematic context.
 
 ```sh
-python ../../../../skills/scientific-plotting/scripts/reader_test.py \
+python ../../../../skills/iris/scripts/reader_test.py \
   placement/maize.pdf placement/measurements.pdf --caption reader-caption.txt \
   --questions reader-questions.txt --out private-readers
 ```
 
-The tool assigns anonymous codes locally. Keep `key.txt` private. With permission, give each reader one HTML file and collect the first answer before revealing the caption. Score each task separately against the source and record zoom or uncertainty. Both forms of panel a explain the measurement. Their local annotations also differ, so interpret the result as a comparison of two complete explanations. Human readers have yet to be tested. See the [evaluation protocol](../../../../skills/scientific-plotting/references/independent-evaluation.md).
+The tool assigns anonymous codes locally. Keep `key.txt` private. With permission, give each reader one HTML file and collect the first answer before revealing the caption. Score each task separately against the source and record zoom or uncertainty. Both forms of panel a explain the measurement. Their local annotations also differ, so interpret the result as a comparison of two complete explanations. Human readers have yet to be tested. See the [evaluation protocol](../../../../skills/iris/references/independent-evaluation.md).
 
 ## Where the numbers came from
 

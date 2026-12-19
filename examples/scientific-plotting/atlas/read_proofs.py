@@ -15,7 +15,7 @@ import pymupdf as pdf
 from PIL import Image
 
 A = Path(sys.argv[1])
-B = Path(__file__).resolve().parents[3] / "skills/scientific-plotting/templates/plates/inputs"
+B = Path(__file__).resolve().parents[3] / "skills/iris/templates/plates/inputs"
 MM = 25.4 / 72
 
 

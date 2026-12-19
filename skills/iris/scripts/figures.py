@@ -289,7 +289,7 @@ def save(result, out):
     )
     desc = alt
     for ext in ("pdf", "svg", "png"):
-        meta = {"Title": title, "Creator": "scientific-plotting"}
+        meta = {"Title": title, "Creator": "Iris"}
         if ext == "svg":
             meta.update({"Description": desc, "Date": None})
         if ext == "pdf":

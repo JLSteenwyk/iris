@@ -18,4 +18,4 @@ Use source code and original measurements if available. For an editable vector, 
 
 Compare the old and new exports, using both a visual difference and a record-level reconciliation. A changed page size can move every pixel without changing a value. A one-character minus sign can reverse a result. For each difference decide whether it was requested, a necessary consequence, or unintended. Fix unintended differences.
 
-If installed, use `python ../scientific-plotting/scripts/compare_proofs.py old.pdf revised.pdf --out changes.html` from this skill's directory, passing absolute input and output paths. Follow up on missing or unaligned text manually. Deliver the revised proof, editable source, the change list and any unresolved limits.
+If installed, use `python ../iris/scripts/compare_proofs.py old.pdf revised.pdf --out changes.html` from this skill's directory, passing absolute input and output paths. Follow up on missing or unaligned text manually. Deliver the revised proof, editable source, the change list and any unresolved limits.

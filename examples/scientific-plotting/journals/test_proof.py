@@ -9,7 +9,7 @@ from pathlib import Path
 import pymupdf as pdf
 from matplotlib.patches import Rectangle
 
-SKILL = Path(__file__).resolve().parents[3] / "skills/scientific-plotting"
+SKILL = Path(__file__).resolve().parents[3] / "skills/iris"
 sys.path[:0] = [str(SKILL / "templates/bills"), str(SKILL / "scripts")]
 
 import check_proof  # noqa: E402

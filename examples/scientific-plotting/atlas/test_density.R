@@ -2,7 +2,7 @@
 # Independent geometry checks on the native R planner.
 file <- sub("^--file=", "", grep("^--file=", commandArgs(), value=TRUE)[1])
 base <- normalizePath(file.path(dirname(file),"../../.."))
-source(file.path(base,"skills/scientific-plotting/templates/plot_template.R"))
+source(file.path(base,"skills/iris/templates/plot_template.R"))
 inspect <- function(d, n) {
   z <- pack_points(d,72,range(d$value)+c(-1,1)*diff(range(d$value))*.075,1.28,146)
   stopifnot(sum(z$width)<=72.0001, nrow(z$marks)==3*n, all(z$marks$count==1),

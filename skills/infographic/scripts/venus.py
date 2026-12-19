@@ -269,7 +269,7 @@ def draw(out, periods_days, positions, simple):
     for kind, value in (("caption", caption), ("alt", alt)):
         (out / f"{name}.{kind}.txt").write_text(value + "\n", encoding="utf-8")
     for ext in ("pdf", "svg", "png"):
-        meta = {"Creator": "Scientific Visualization Skills", "Title": title}
+        meta = {"Creator": "Iris", "Title": title}
         if ext == "pdf":
             meta.update(Subject=alt, CreationDate=None)
         elif ext == "svg":

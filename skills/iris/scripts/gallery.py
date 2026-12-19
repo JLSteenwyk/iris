@@ -85,23 +85,23 @@ def starter(folder, m, label):
 {GUIDE[family]}
 
 With a coding assistant
-Open this folder with the scientific-plotting skill available. Try this request.
+Open this folder with the Iris skill available. Try this request.
 
-Use scientific-plotting to rebuild paper.json in a new review folder. Check the exported
+Use Iris to rebuild paper.json in a new review folder. Check the exported
 figure against its sources. Explain what is schematic, what can be changed, and which
 details need scientific review before I adapt it. Keep my source files unchanged.
 
 With Python 3.12 or newer
-Get the scientific-plotting directory from https://github.com/JLSteenwyk/scientific-visualization-skills/tree/main/skills/scientific-plotting
+Get the iris directory from https://github.com/JLSteenwyk/iris/tree/main/skills/iris
 and place it beside paper.json. From this folder in a virtual environment run
 
-python -m pip install -r scientific-plotting/requirements.txt
-python scientific-plotting/scripts/paper.py build paper.json --out review
-python scientific-plotting/scripts/paper.py audit review --project paper.json
+python -m pip install -r iris/requirements.txt
+python iris/scripts/paper.py build paper.json --out review
+python iris/scripts/paper.py audit review --project paper.json
 
 Open review/index.html and review/fig1/figure.pdf. Use a new output name on each run.
 The gallery used {m["style"]["font"]}. Font selection follows your platform by default.
-Use style.json for shared choices. See scientific-plotting/references/manuscripts.md.
+Use style.json for shared choices. See iris/references/manuscripts.md.
 Check local sharing permissions before including study data in a proof or a message.
 
 {m["credits"]}

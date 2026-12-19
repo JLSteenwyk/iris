@@ -129,7 +129,7 @@ def build(out, args):
                 base / f"figure.{ext}",
                 metadata={
                     "Title": "Paired measurements and marginal counts",
-                    "Creator": "scientific-plotting",
+                    "Creator": "Iris",
                     ("Subject" if ext == "pdf" else "Description"): alt + " " + cfg["credit"],
                     ("CreationDate" if ext == "pdf" else "Date"): None,
                 },

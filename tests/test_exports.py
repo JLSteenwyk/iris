@@ -17,8 +17,8 @@ import pymupdf
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-FIGURES = Path(os.environ.get("SCIVIZ_EXAMPLES", ROOT / "examples"))
-BILLS = ROOT / "skills/scientific-plotting/templates/bills/measurements.csv"
+FIGURES = Path(os.environ.get("IRIS_EXAMPLES", os.environ.get("SCIVIZ_EXAMPLES", ROOT / "examples")))
+BILLS = ROOT / "skills/iris/templates/bills/measurements.csv"
 VENUS = ROOT / "skills/infographic/assets/venus.csv"
 MM = 25.4 / 72
 NUMBER = re.compile(r"[-+]?(?:\d*\.)?\d+(?:[eE][-+]?\d+)?")

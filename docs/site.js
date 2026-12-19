@@ -83,7 +83,8 @@ if (promptBox) {
   const modes = all('[data-mode]');
   const variants = {
     codex: 'Use $' + skill + ' with my files. ' + command,
-    claude: '/sciviz:' + skill + ' ' + command,
+    claude: '/' + skill + ' ' + command,
+    plugin: '/iris:' + skill + ' ' + command,
     plain: command,
   };
   for (const button of modes) {

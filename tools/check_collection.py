@@ -17,7 +17,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 DOCS = ROOT / "docs"
-REPO = "JLSteenwyk/scientific-visualization-skills"
+REPO = "JLSteenwyk/iris"
 DOMAINS = ("jlsteenwyk.com", "www.jlsteenwyk.com", "jlsteenwyk.github.io")
 PARSER = MarkdownIt("commonmark").enable("table")
 PROBLEMS = []
@@ -89,7 +89,9 @@ def metadata():
     )
     check((ROOT / "LICENSE").read_text().startswith("MIT License"), "MIT license missing")
     check(
-        market["plugins"][0]["name"] == plugin["name"] == "sciviz"
+        market["name"] == market["plugins"][0]["name"] == plugin["name"] == "iris"
+        and citation["title"] == "Iris"
+        and "iris" in names
         and market["plugins"][0]["source"] == "./",
         "plugin or marketplace mismatch",
     )
@@ -216,7 +218,7 @@ def links():
             url = urlparse(ref)
             link = unquote(url.path)
             anchor = unquote(url.fragment)
-            if url.netloc in DOMAINS and link.startswith("/scientific-visualization-skills/"):
+            if url.netloc in DOMAINS and link.startswith("/iris/"):
                 target = DOCS / (link.split("/", 2)[2] or "index.html")
             elif url.netloc == "github.com" and link.startswith(f"/{REPO}/"):
                 local = re.fullmatch(f"/{REPO}/(?:blob|tree|raw)/(?:refs/heads/)?main/(.+)", link)
@@ -247,7 +249,7 @@ def links():
 def archives():
     files = [
         ROOT / "examples/scientific-plotting/atlas/editable-projects.zip",
-        SKILLS / "scientific-plotting/templates/leaf-series/input/masks.zip",
+        SKILLS / "iris/templates/leaf-series/input/masks.zip",
     ]
     for archive in files:
         with zipfile.ZipFile(archive) as z:

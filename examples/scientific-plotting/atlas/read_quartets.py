@@ -11,7 +11,7 @@ import pymupdf as pdf
 
 base = Path(sys.argv[1])
 root = Path(__file__).resolve().parents[2]
-input_dir = root.parent / "skills/scientific-plotting/templates/plates/inputs"
+input_dir = root.parent / "skills/iris/templates/plates/inputs"
 
 
 # For each quartet compute the three sums of within-pair path lengths

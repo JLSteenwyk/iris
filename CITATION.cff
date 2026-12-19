@@ -1,12 +1,13 @@
 cff-version: 1.2.0
 message: "Please cite the collection, its release version and the specific software and data used for your figure."
 type: software
-title: Scientific Visualization Skills
-version: 1.2.0
+title: Iris
+version: 2.0.0
 authors:
   - family-names: Steenwyk
     given-names: Jacob L.
-repository-code: "https://github.com/JLSteenwyk/scientific-visualization-skills"
+repository-code: "https://github.com/JLSteenwyk/iris"
+url: "https://jlsteenwyk.com/iris/"
 license: MIT
 keywords:
   - scientific visualization

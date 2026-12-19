@@ -24,7 +24,7 @@ Sketch at the final width. Try the strongest comparison first, a common overview
 
 ### Combine different tests in one row
 
-In the [three-study example](https://github.com/JLSteenwyk/scientific-visualization-skills/tree/main/examples/scientific-plotting/three-studies) the flower column ends with counts, maize with paired differences, and oak with rank connections. Readers can compare the structure of the questions. The values have different units. Avoid a common axis, a shared numeric legend or rules running between unrelated axes. Give each case its own baseline, unit and sample size.
+In the [three-study example](https://github.com/JLSteenwyk/iris/tree/main/examples/scientific-plotting/three-studies) the flower column ends with counts, maize with paired differences, and oak with rank connections. Readers can compare the structure of the questions. The values have different units. Avoid a common axis, a shared numeric legend or rules running between unrelated axes. Give each case its own baseline, unit and sample size.
 
 1. Divide the available rectangle with [`Box.split`](../templates/plates/series.py). At 183 mm, 1.5 mm outside margins and two 6 mm gaps leave three 56 mm columns. Reserve more width for a dense assay or longer taxon names. At 89 mm stack whole cases.
 2. Use `case_header(canvas, box, subject, count, cue)`. The optional illustration function receives a canvas and a square in millimetres. Simplify its internal features at that size. The helper returns the remaining box. Show a larger view below whenever the relationship matters more than recognition.

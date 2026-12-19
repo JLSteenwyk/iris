@@ -1,10 +1,10 @@
 # Scientific plotting and illustration
 
-Browse the finished figures here. Open a study for the inputs, editable artwork and commands to rebuild it. [Use the skill](../../skills/scientific-plotting/SKILL.md) · [Browse the illustrated atlas](atlas/) · [Download 22 practice projects](https://github.com/JLSteenwyk/scientific-visualization-skills/raw/refs/heads/main/examples/scientific-plotting/atlas/editable-projects.zip)
+Browse the finished figures here. Open a study for the inputs, editable artwork and commands to rebuild it. [Use the skill](../../skills/iris/SKILL.md) · [Browse the illustrated atlas](atlas/) · [Download 22 practice projects](https://github.com/JLSteenwyk/iris/raw/refs/heads/main/examples/scientific-plotting/atlas/editable-projects.zip)
 
 ## How to read the colors
 
-In the [iris study](iris/), navy circles, berry diamonds and ochre squares distinguish three species. The [penguin plots](journals/) reuse the same `deep_three` palette, with a triangle for Chinstrap. In the [leaf study](leaves/), teal marks the measured pixels and pale gold fills the rest of the convex hull. See the [color guide](../../skills/scientific-plotting/references/style.md) for the palette definitions and checks at print size.
+In the [iris study](iris/), navy circles, berry diamonds and ochre squares distinguish three species. The [penguin plots](journals/) reuse the same `deep_three` palette, with a triangle for Chinstrap. In the [leaf study](leaves/), teal marks the measured pixels and pale gold fills the rest of the convex hull. See the [color guide](../../skills/iris/references/style.md) for the palette definitions and checks at print size.
 
 ## Three studies on one page
 
@@ -16,7 +16,7 @@ Read down a column, then check the original observations. Follow [flowers 073 an
 
 [![Six species with actual specimen outlines, gold convex hulls and points for 70 leaves.](leaves/proof/cases/figure.png)](leaves/)
 
-**Find 06-08 in panel b.** Its teal area fills 81.14% of its convex hull. The [companion figure](leaves/proof/companion/figure.pdf) compares that result with the source table, shows each leaf in a matrix and labels the ten leaves that change rank. [Open the study](leaves/) · [Main PDF](leaves/proof/cases/figure.pdf) · [Data](leaves/proof/measurements.csv) · [Code](../../skills/scientific-plotting/templates/leaf-series/plate.py)
+**Find 06-08 in panel b.** Its teal area fills 81.14% of its convex hull. The [companion figure](leaves/proof/companion/figure.pdf) compares that result with the source table, shows each leaf in a matrix and labels the ten leaves that change rank. [Open the study](leaves/) · [Main PDF](leaves/proof/cases/figure.pdf) · [Data](leaves/proof/measurements.csv) · [Code](../../skills/iris/templates/leaf-series/plate.py)
 
 ## See two flowers at the same point
 
@@ -31,7 +31,7 @@ Two flowers from different species share both lengths. Download the [interactive
 | [![Three hypothetical receptor states align with observed responses and rival model predictions.](atlas/proofs/mechanism-integrated-183.png)](atlas/proofs/mechanism-integrated-183.pdf) | [![Two exon structures and measured signal share a base-pair axis. Two proteins use a separate amino-acid scale.](atlas/proofs/protein-183.png)](atlas/proofs/protein-183.pdf) |
 | Seven of eight outcomes are present for the capped site. The predictions differ by 70 percentage points. [PDF](atlas/proofs/mechanism-integrated-183.pdf) · [SVG](atlas/proofs/mechanism-integrated-183.svg) | Exon 2 overlaps the maximum signal. The missing observation is marked separately. [PDF](atlas/proofs/protein-183.pdf) · [SVG](atlas/proofs/protein-183.svg) |
 
-Both examples in the table are **simulated**. For the commands and source files, follow the question above each figure. For a different dataset, see the [guide to illustrated figures and supplements](../../skills/scientific-plotting/references/illustrated-series.md).
+Both examples in the table are **simulated**. For the commands and source files, follow the question above each figure. For a different dataset, see the [guide to illustrated figures and supplements](../../skills/iris/references/illustrated-series.md).
 
 ## More examples and tools
 
@@ -53,7 +53,7 @@ This [historical case](benchmark/botany/) uses the height of an actual pair for 
 
 ## From mushroom anatomy to individual spores
 
-> /scientific-plotting Illustrate the two cap surfaces, show how the spore measurements are defined and let me compare every spore within and across fruiting bodies.
+> /iris Illustrate the two cap surfaces, show how the spore measurements are defined and let me compare every spore within and across fruiting bodies.
 
 ![Two schematic mushroom undersides with gills or pores above a matrix of spore shapes and numbered dots. Ratios overlap between groups. The highlighted G3 spore 2 measures 9.6 by 4.8 µm and has a ratio of 2.00.](spores_python.png)
 
@@ -63,16 +63,16 @@ This [historical case](benchmark/botany/) uses the height of an actual pair for 
 
 | Language | Source | Output |
 |---|---|---|
-| R | [plate.R](../../skills/scientific-plotting/templates/spores/plate.R) · [mushrooms.R](../../skills/scientific-plotting/templates/spores/mushrooms.R) | [PDF](spores_r.pdf) · [PNG](spores_r.png) |
-| Python | [plate.py](../../skills/scientific-plotting/templates/spores/plate.py) · [mushrooms.py](../../skills/scientific-plotting/templates/spores/mushrooms.py) | [PDF](spores_python.pdf) · [PNG](spores_python.png) · [SVG](spores_python.svg) |
+| R | [plate.R](../../skills/iris/templates/spores/plate.R) · [mushrooms.R](../../skills/iris/templates/spores/mushrooms.R) | [PDF](spores_r.pdf) · [PNG](spores_r.png) |
+| Python | [plate.py](../../skills/iris/templates/spores/plate.py) · [mushrooms.py](../../skills/iris/templates/spores/mushrooms.py) | [PDF](spores_python.pdf) · [PNG](spores_python.png) · [SVG](spores_python.svg) |
 
-Both versions read [simulated.csv](../../skills/scientific-plotting/templates/spores/simulated.csv). Keep the plate script, the drawing helper in the same language and the CSV together. For another study, adapt the body IDs, group labels, column count, measurement limits and highlighted record together.
+Both versions read [simulated.csv](../../skills/iris/templates/spores/simulated.csv). Keep the plate script, the drawing helper in the same language and the CSV together. For another study, adapt the body IDs, group labels, column count, measurement limits and highlighted record together.
 
-**Read the dimensions back from the drawings.** Run `python ../../skills/scientific-plotting/templates/spores/check_plate.py spores_r.pdf spores_python.pdf` here with PyMuPDF installed. The [reader](../../skills/scientific-plotting/templates/spores/check_plate.py) measures each ellipse against the printed scale and matches each point to the source. [Seven deliberate edits](test_plate.py) test the scale, an individual shape, the inset, a highlight, a ratio, a median and the handling of a missing width.
+**Read the dimensions back from the drawings.** Run `python ../../skills/iris/templates/spores/check_plate.py spores_r.pdf spores_python.pdf` here with PyMuPDF installed. The [reader](../../skills/iris/templates/spores/check_plate.py) measures each ellipse against the printed scale and matches each point to the source. [Seven deliberate edits](test_plate.py) test the scale, an individual shape, the inset, a highlight, a ratio, a median and the handling of a missing width.
 
 ## From a tissue sample to a proposed protein
 
-> /scientific-plotting Show where root and leaf samples came from, explain exon 2 inclusion, and keep the individual plants and their read counts visible. Protein products have not been measured.
+> /iris Show where root and leaf samples came from, explain exon 2 inclusion, and keep the individual plants and their read counts visible. Protein products have not been measured.
 
 ![A plant with two marked tissues alongside the RNA forms and possible protein products. The pooled counts and six pairs show greater inclusion in leaves in five plants. P6 reverses the trend.](evidence_python.png)
 
@@ -82,12 +82,12 @@ The plant drawing uses the basic root and shoot organization described in [OpenS
 
 | Language | Source | Output |
 |---|---|---|
-| R | [evidence_template.R](../../skills/scientific-plotting/templates/evidence_template.R) | [PDF](evidence_r.pdf) · [PNG](evidence_r.png) |
-| Python | [evidence_template.py](../../skills/scientific-plotting/templates/evidence_template.py) | [PDF](evidence_python.pdf) · [PNG](evidence_python.png) |
+| R | [evidence_template.R](../../skills/iris/templates/evidence_template.R) | [PDF](evidence_r.pdf) · [PNG](evidence_r.png) |
+| Python | [evidence_template.py](../../skills/iris/templates/evidence_template.py) | [PDF](evidence_python.pdf) · [PNG](evidence_python.png) |
 
 ## A sketch beside each observation group
 
-> /scientific-plotting Fit the coating sketches and the fraction of worn specimens into a single column.
+> /iris Fit the coating sketches and the fraction of worn specimens into a single column.
 
 <img src="rows_r.png" width="470" alt="Cross-sections of continuous and broken coatings aligned with 11% and 58% visible wear.">
 
@@ -95,19 +95,19 @@ The plant drawing uses the basic root and shoot organization described in [OpenS
 
 | Language | Source | Output |
 |---|---|---|
-| R | [rows_template.R](../../skills/scientific-plotting/templates/rows_template.R) | [PDF](rows_r.pdf) · [PNG](rows_r.png) |
-| Python | [rows_template.py](../../skills/scientific-plotting/templates/rows_template.py) | [PDF](rows_python.pdf) · [PNG](rows_python.png) |
+| R | [rows_template.R](../../skills/iris/templates/rows_template.R) | [PDF](rows_r.pdf) · [PNG](rows_r.png) |
+| Python | [rows_template.py](../../skills/iris/templates/rows_template.py) | [PDF](rows_python.pdf) · [PNG](rows_python.png) |
 
 ## A distribution without a cartoon
 
-> /scientific-plotting Plot growth rate by treatment and show the observations.
+> /iris Plot growth rate by treatment and show the observations.
 
-These previews use the general defaults. For a journal-sized distribution, run either script with `--journal nature`, `--journal science`, `--journal science-art` or `--journal cell`. See [profile choices and PDF checks](../../skills/scientific-plotting/references/journals.md). The Cell profile is provisional.
+These previews use the general defaults. For a journal-sized distribution, run either script with `--journal nature`, `--journal science`, `--journal science-art` or `--journal cell`. See [profile choices and PDF checks](../../skills/iris/references/journals.md). The Cell profile is provisional.
 
 | R | Python |
 |---|---|
 | ![R growth rates by treatment](figure_r.png) | ![Python growth rates by treatment](figure_python.png) |
-| [plot_template.R](../../skills/scientific-plotting/templates/plot_template.R) · [PDF](figure_r.pdf) | [plot_template.py](../../skills/scientific-plotting/templates/plot_template.py) · [PDF](figure_python.pdf) |
+| [plot_template.R](../../skills/iris/templates/plot_template.R) · [PDF](figure_r.pdf) | [plot_template.py](../../skills/iris/templates/plot_template.py) · [PDF](figure_python.pdf) |
 
 **Simulated growth rates.** Each group has 20 individual observations. Close points stack beside the box, retaining their measured vertical positions. Boxes span the first and third quartiles with the median marked inside. Whiskers extend to the most extreme observations within 1.5 interquartile ranges of the box. Both demonstrations use `deep_three`. The random draws differ between languages. The native R PDF device rounds the page to a whole point. Use the reported intended width in the final document.
 
@@ -116,8 +116,8 @@ These previews use the general defaults. For a journal-sized distribution, run e
 To generate a single example, run one of these commands from a scratch directory. The two languages use the same output filenames, so use different directories to keep both.
 
 ```bash
-python /path/to/scientific-plotting/templates/spores/plate.py
-Rscript /path/to/scientific-plotting/templates/evidence_template.R
+python /path/to/iris/templates/spores/plate.py
+Rscript /path/to/iris/templates/evidence_template.R
 ```
 
 Run [render.sh](render.sh) from the repository root to generate the four simulated layouts. A destination argument keeps the results separate. Without a destination it updates the gallery in place. Set `SKIP_R=1` to render only the Python versions.
@@ -126,4 +126,4 @@ Run [render.sh](render.sh) from the repository root to generate the four simulat
 bash examples/scientific-plotting/render.sh /path/to/output
 ```
 
-For all R examples use ggplot2, ggpubfigs and base R's grid graphics. The spore insets need a device with clipping paths, such as a current Cairo device. For the Python examples use the [renderer dependencies](../../skills/scientific-plotting/requirements.txt), including PyMuPDF for print checks. See [installation and palette choices](../../skills/scientific-plotting/references/style.md). Cite [Steenwyk and Rokas (2021)](https://doi.org/10.1128/MRA.00871-21) for the palettes and themes in either language and the [plotting libraries](../../skills/scientific-plotting/references.bib) used.
+For all R examples use ggplot2, ggpubfigs and base R's grid graphics. The spore insets need a device with clipping paths, such as a current Cairo device. For the Python examples use the [renderer dependencies](../../skills/iris/requirements.txt), including PyMuPDF for print checks. See [installation and palette choices](../../skills/iris/references/style.md). Cite [Steenwyk and Rokas (2021)](https://doi.org/10.1128/MRA.00871-21) for the palettes and themes in either language and the [plotting libraries](../../skills/iris/references.bib) used.

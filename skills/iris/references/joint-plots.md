@@ -4,7 +4,7 @@ Use this layout when a joint position hides multiple records, or when the reader
 
 ## Try the complete example
 
-Run from the scientific-plotting directory after installing [the full renderer dependencies](../requirements.txt) with `python -m pip install -r requirements.txt`. Each render needs a fresh output folder.
+Run from the iris directory after installing [the full renderer dependencies](../requirements.txt) with `python -m pip install -r requirements.txt`. Each render needs a fresh output folder.
 
 ```sh
 python templates/joint/plate.py --out iris-proof

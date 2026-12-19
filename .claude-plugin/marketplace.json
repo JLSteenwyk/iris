@@ -1,12 +1,12 @@
 {
-  "name": "scientific-visualization-skills",
+  "name": "iris",
   "owner": {"name": "Jacob L. Steenwyk"},
   "metadata": {"description": "Scientific plotting, illustration, visual storytelling and review."},
   "plugins": [
     {
-      "name": "sciviz",
+      "name": "iris",
       "source": "./",
-      "description": "Scientific visualization skills for publication figures, visual explanations and evidence checks."
+      "description": "Iris creates, illustrates and verifies scientific figures, graphical abstracts and infographics."
     }
   ]
 }

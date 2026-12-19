@@ -8,8 +8,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = "JLSteenwyk/scientific-visualization-skills"
-PREFIX = "Scientific-visualization-skills/"
+REPO = "JLSteenwyk/iris"
+PREFIX = "Iris/"
 FILES = (
     "brand",
     "skills",
@@ -29,7 +29,7 @@ def build(path):
     if path.suffix.lower() != ".zip" or path.is_symlink() or path.exists():
         raise ValueError("Choose an unused .zip output path.")
     if git("rev-parse", "--show-prefix").strip():
-        raise ValueError("Build from the scientific-visualization-skills checkout.")
+        raise ValueError("Build from the Iris checkout.")
     commit = git("rev-parse", "--verify", "HEAD").decode().strip()
     source = io.BytesIO(git("archive", "--format=zip", commit, "--", *FILES))
     result = io.BytesIO()

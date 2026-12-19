@@ -2,7 +2,7 @@
 # Run in a fresh, private directory. Author materials and reader sheets stay separate.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
-scripts="$here/../../../skills/scientific-plotting/scripts"
+scripts="$here/../../../skills/iris/scripts"
 out="${1:?Choose a new directory for the two proofs, checks and reader sheets}"
 mkdir "$out"
 python3 "$here/plot.py" --out "$out"

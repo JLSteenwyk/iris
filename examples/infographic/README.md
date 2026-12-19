@@ -24,7 +24,7 @@ The negative sign records the backward rotation. Bar lengths show positive durat
 Run from the repository root with Python 3.12 or later and an unused destination.
 
 ```sh
-python -m pip install -r skills/scientific-plotting/requirements.txt
+python -m pip install -r skills/iris/requirements.txt
 python skills/infographic/scripts/venus.py --out venus-poster
 ```
 

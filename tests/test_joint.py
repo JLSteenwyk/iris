@@ -11,7 +11,7 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 IRIS = ROOT / "examples/scientific-plotting/iris"
-JOINT = ROOT / "skills/scientific-plotting/templates/joint"
+JOINT = ROOT / "skills/iris/templates/joint"
 sys.path.insert(0, str(JOINT))
 import plate
 import verify

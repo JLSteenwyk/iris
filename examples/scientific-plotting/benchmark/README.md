@@ -24,7 +24,7 @@ In the original environment, 13 generated files from the first three runs and si
 
 ## Check the evidence yourself
 
-Start with Python 3.12 or newer and the [renderer dependencies](../../../skills/scientific-plotting/requirements.txt). Run the commands from this directory without Python optimization. Use a fresh output destination.
+Start with Python 3.12 or newer and the [renderer dependencies](../../../skills/iris/requirements.txt). Run the commands from this directory without Python optimization. Use a fresh output destination.
 
 ```sh
 python author/seal.py
@@ -46,4 +46,4 @@ For a different solution, use the [output checker and review instructions](autho
 
 The frozen `scientific-plotting` Git tree was `f01d546e6b6f56ef45bd3a0652e84dd0da06f4e5`. The SHA-256 of [the three-case manifest](author/challenges.sha256) is `74509370d9bf91953d5e9fd9c3d30af4ed5eec6cdbc4b075e65a0f7187585d36`. It covers the briefs and input bytes only. The original manifest does not authenticate the private key, rubric or submissions. The [separate botanical manifest](botany/sealed.sha256) covers its brief, transcription, independent calculation and criteria. Its SHA-256 is `a658a6e0019e24f315f74e450b020dcf573eebea6ce2581e4fdc8eb520e33975`.
 
-The [synthetic fixture generator](author/build_fixture.py) and [independent calculations](author/derive.py) are separate. Use `derive.py` in a scratch copy because it writes the reference tables. The original draft in case 3 is intentionally incorrect and should always travel with its brief. The figures and cases were created and reviewed with AI assistance. They use [pypubfigs](https://doi.org/10.1128/MRA.00871-21) and [Matplotlib](https://doi.org/10.1109/MCSE.2007.55). For a study, confirm source permissions, scientific interpretation and artwork policy separately. See [independent evaluation](../../../skills/scientific-plotting/references/independent-evaluation.md).
+The [synthetic fixture generator](author/build_fixture.py) and [independent calculations](author/derive.py) are separate. Use `derive.py` in a scratch copy because it writes the reference tables. The original draft in case 3 is intentionally incorrect and should always travel with its brief. The figures and cases were created and reviewed with AI assistance. They use [pypubfigs](https://doi.org/10.1128/MRA.00871-21) and [Matplotlib](https://doi.org/10.1109/MCSE.2007.55). For a study, confirm source permissions, scientific interpretation and artwork policy separately. See [independent evaluation](../../../skills/iris/references/independent-evaluation.md).

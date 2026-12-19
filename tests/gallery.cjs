@@ -135,6 +135,11 @@ async function catalog(page) {
   await page.goto(base + 'index.html');
   await settle(page);
   await opening(page);
+  assert.equal(await page.locator('.top .brand').textContent(), 'Iris');
+  assert.equal(await page.locator('.intro h1').textContent(), 'Iris');
+  const installs = await page.locator('#install .copybox code').allTextContents();
+  assert.equal(installs[0], 'npx skills@latest add JLSteenwyk/iris');
+  assert.equal(installs[1], '/plugin marketplace add JLSteenwyk/iris\n/plugin install iris@iris');
   const links = await page.locator('a.case-link').evaluateAll((els) => els.map((a) => a.href));
   assert.deepEqual(links.slice().sort(), slugs.map((s) => base + s + '.html').sort());
   await page.locator('[data-filter=Check]').click();
@@ -154,7 +159,7 @@ async function catalog(page) {
   if (!offline)
     assert.match(
       await page.evaluate(() => navigator.clipboard.readText()),
-      /^npx skills@latest add JLSteenwyk/,
+      /^npx skills@latest add JLSteenwyk\/iris$/,
     );
 }
 
@@ -180,7 +185,7 @@ async function explorer(page) {
   await page.locator('#trace-link').click();
   await visibleTogether(page);
   const raw = fs.readFileSync(
-    path.join(project, 'skills/scientific-plotting/templates/bills/measurements.csv'),
+    path.join(project, 'skills/iris/templates/bills/measurements.csv'),
     'utf8',
   );
   const rows = raw
@@ -282,14 +287,16 @@ async function casePage(page, slug, audit) {
   await page.locator('#viewer').waitFor({ state: 'hidden' });
   await page.locator('[data-mode=claude]').click();
   const code = page.locator('.prompt code');
-  assert((await code.textContent()).startsWith('/sciviz:' + slug + ' '));
+  assert((await code.textContent()).startsWith('/' + slug + ' '));
+  await page.locator('[data-mode=plugin]').click();
+  assert((await code.textContent()).startsWith('/iris:' + slug + ' '));
   const copy = page.locator('.prompt .copy');
   await copy.click();
   await copy.filter({ hasText: /Copied|Selected/ }).waitFor();
   if (!offline)
     assert.equal(await code.textContent(), await page.evaluate(() => navigator.clipboard.readText()));
   await page.locator('[data-mode=plain]').click();
-  assert(!(await code.textContent()).startsWith('/sciviz:'));
+  assert(!(await code.textContent()).startsWith('/iris:'));
   await page.locator('[data-mode=codex]').click();
   assert((await code.textContent()).startsWith('Use $' + slug));
   return n;

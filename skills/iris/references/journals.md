@@ -30,7 +30,7 @@ If eligibility is unclear, preserve the measurement-only alternative. Identify t
 
 ## Preflight the actual PDF
 
-For a simple distribution run `Rscript /path/to/scientific-plotting/templates/plot_template.R --journal nature` or `python /path/to/scientific-plotting/templates/plot_template.py --journal nature` in a scratch directory. Each writes `figure.pdf` and `figure.png`. All four named profiles are available. The starters select the narrowest width ≥85 mm and use 7 pt labels. Adapt the simulated data, literal labels, group widths and point spacing together. Measure again after editing.
+For a simple distribution run `Rscript /path/to/iris/templates/plot_template.R --journal nature` or `python /path/to/iris/templates/plot_template.py --journal nature` in a scratch directory. Each writes `figure.pdf` and `figure.png`. All four named profiles are available. The starters select the narrowest width ≥85 mm and use 7 pt labels. Adapt the simulated data, literal labels, group widths and point spacing together. Measure again after editing.
 
 From the skill directory, use Python with `pymupdf>=1.25.3` to inspect an R, Python or other one-page PDF. For the optional `--vision` proofs also install `colorspacious`. Keep each set of proofs in its own working directory.
 

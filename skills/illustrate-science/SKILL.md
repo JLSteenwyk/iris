@@ -19,7 +19,7 @@ Start with the view a reader needs. A face-on drawing can expose the positions o
 
 Draw the whole subject to establish orientation. Extract the relevant part in a view that exposes its landmarks. For an axis or row key redraw only the identifying contour and one diagnostic detail. Carry attachment, tip, opposite margins and direction through one transform. Derive a measurement bracket from those returned coordinates. Verify both ends after rotating the key with its axis. Label any schematic change of view. Keep a calibrated crop linked to its exact bounds.
 
-Cover the words, inspect the smallest print proof in gray and find the same feature in the larger drawing. If it cannot be recognized, keep the full label or enlarge the key. The optional `scientific-plotting/templates/joint/keys.py` shows how an iris changes across three sizes.
+Cover the words, inspect the smallest print proof in gray and find the same feature in the larger drawing. If it cannot be recognized, keep the full label or enlarge the key. The optional `iris/templates/joint/keys.py` shows how an iris changes across three sizes.
 
 ## Finish the artwork
 
@@ -27,4 +27,4 @@ Use the requested medium. For editable schematics prefer named SVG groups or a v
 
 Inspect the saved artifact at intended size and in monochrome. Follow every leader from the text to its visible endpoint. Confirm silhouette recognition without the label, closed fills, overlap order, number and placement of parts, and any calibrated distances. Distinguish the reference, the reconstruction and the unmeasured conventions in the caption. Include source credits and editable artwork. For publication check the venue's illustration and AI rules before producing final art.
 
-With the full collection consult `../scientific-plotting/references/illustration.md` and `../scientific-plotting/templates/plates/art.py` for drawing primitives and landmark examples. The iris example uses one set of anchors for the frontal view and separate scaled outlines for the two measured widths.
+With the full collection consult `../iris/references/illustration.md` and `../iris/templates/plates/art.py` for drawing primitives and landmark examples. The iris example uses one set of anchors for the frontal view and separate scaled outlines for the two measured widths.

@@ -9,7 +9,7 @@ Find what the reader must be able to do. Identify the object the user has now, t
 
 | Need | Start here |
 |---|---|
-| Plot a data table, restyle code, choose axes or draw a straightforward chart | `scientific-plotting` |
+| Plot a data table, restyle code, choose axes or draw a straightforward chart | `iris` |
 | Build anatomical, process or mechanism artwork from references | `illustrate-science` |
 | Connect a measured feature or proposed mechanism directly to its test | `integrate-evidence` |
 | Reveal ties, pairs, nesting, missing observations or uncertainty hidden by summaries | `show-individuals` |

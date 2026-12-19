@@ -1,9 +1,9 @@
 ---
-name: scientific-plotting
-description: Draw scientific plots, distributions and publication figures from measurements using R or Python with ggpubfigs or pypubfigs. Use for a chart, plotting code, palette choice or rendering a research figure from data. Includes the shared renderer, templates and verification tools for the scientific visualization collection.
+name: iris
+description: Draw scientific plots, distributions and publication figures from measurements using R or Python with ggpubfigs or pypubfigs. Use for a chart, plotting code, palette choice or rendering a research figure from data. Includes the shared renderer, templates and verification tools for Iris.
 ---
 
-# Scientific plotting and illustration
+# Iris
 
 Work as both a scientific illustrator and a data analyst. Make it possible to see **what was measured, on which individual, and how that supports the finding**. Follow the user's medium, language, journal, and project conventions. For critique, locate the most consequential reading error first. For a restyle, preserve data, group identities, units, and uncertainty.
 

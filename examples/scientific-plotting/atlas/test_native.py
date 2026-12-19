@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pymupdf
 
-S = Path(__file__).resolve().parents[3] / "skills/scientific-plotting"
+S = Path(__file__).resolve().parents[3] / "skills/iris"
 sys.path.insert(0, str(S / "scripts"))
 import preflight
 

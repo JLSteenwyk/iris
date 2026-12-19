@@ -1,4 +1,4 @@
-"""Rebuild the Iris plate. Run from a scientific-visualization-skills checkout with --out NEW_FOLDER."""
+"""Rebuild the Iris plate. Run from an Iris checkout with --out NEW_FOLDER."""
 
 import argparse
 import csv
@@ -10,7 +10,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[2] / "skills/scientific-plotting" / "scripts"))
+sys.path.insert(0, str(HERE.parents[2] / "skills/iris" / "scripts"))
 import figures as fg
 from art import component
 from canvas import INK, MID, PT, RULE, Canvas, Style, palette, require, shade, tint
@@ -354,7 +354,7 @@ def build(out):
     for ext in ("png", "pdf", "svg"):
         meta = {
             "Title": "Petal and sepal dimensions of 150 iris flowers",
-            "Creator": "scientific-plotting",
+            "Creator": "Iris",
         }
         if ext == "png":
             meta.update({"Description": alt + " " + credit})

@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Scientific Visualization Skills · Offline kit</title>
+<title>Iris · Offline kit</title>
 <link rel="icon" type="image/svg+xml" href="docs/emblem.svg">
 <style>
 *{box-sizing:border-box}html{color-scheme:light}
@@ -42,7 +42,7 @@ footer{border-top:1px solid #c5d4dc;margin-top:25px}
 @media(max-width:850px){.lead,.grid{grid-template-columns:1fr;gap:12px}h1{font-size:44px}main,footer{width:91%}h2{font-size:28px}header{padding:13px 0}.lead p{max-width:60ch}article,details{padding:16px}figure{padding:5px}}
 </style>
 <main>
-<header><div class="eyebrow"><a href="docs/index.html"><img src="docs/iris-logo.svg" width="36" height="36" alt="">Scientific Visualization Skills</a> &nbsp; / &nbsp; Practice kit</div><span>6 figure families &nbsp; · &nbsp; 11 layouts &nbsp; · &nbsp; 2 print widths</span></header>
+<header><div class="eyebrow"><a href="docs/index.html"><img src="docs/iris-logo.svg" width="36" height="36" alt="">Iris</a> &nbsp; / &nbsp; Practice kit</div><span>6 figure families &nbsp; · &nbsp; 11 layouts &nbsp; · &nbsp; 2 print widths</span></header>
 <section class="lead">
 <div>
 <h1>From a measurement to a figure</h1>
@@ -74,19 +74,19 @@ footer{border-top:1px solid #c5d4dc;margin-top:25px}
 </div></section>
 <section id="make"><h2>Make your own</h2>
 <details open><summary>Work with a coding assistant</summary>
-<p>Open the extracted folder as a workspace. Use the included <a href="skills/scientific-plotting/SKILL.md">scientific-plotting skill</a> or install that folder in your assistant’s skills directory. For a first pass, try this request.</p>
-<blockquote>Use skills/scientific-plotting/SKILL.md to rebuild study/paper.json. Show me the missing observation in the time series and one individual moving against the median. Explain how to adapt this project to my data. Keep all source files intact.</blockquote>
+<p>Open the extracted folder as a workspace. Use the included <a href="skills/iris/SKILL.md">Iris skill</a> or install that folder in your assistant’s skills directory. For a first pass, try this request.</p>
+<blockquote>Use skills/iris/SKILL.md to rebuild study/paper.json. Show me the missing observation in the time series and one individual moving against the median. Explain how to adapt this project to my data. Keep all source files intact.</blockquote>
 <p>For a study, provide the actual observations, figure question, units, biological references and intended print width. Use approved storage and review permissions before sharing any source data.</p></details>
 <details><summary>Rebuild from a terminal</summary><p>From this extracted folder, use a Python 3.12 or newer virtual environment. Installing dependencies can require internet access. The included proofs and gallery work offline.</p>
-<pre><code>python -m pip install -r skills/scientific-plotting/requirements.txt
-python skills/scientific-plotting/scripts/paper.py build study/paper.json --out review-1
-python skills/scientific-plotting/scripts/paper.py audit review-1 --project study/paper.json</code></pre>
-<p>Open <code>review-1/index.html</code>. Use a new output name on each revision. For R, point <code>FIGURE_PYTHON</code> to your virtual environment’s Python and use <a href="skills/scientific-plotting/scripts/figures.R">figures.R</a>. For native R examples, see <a href="skills/scientific-plotting/templates/spores/plate.R">the spore study</a>.</p>
-<p><a href="skills/scientific-plotting/references/figure-starters.md">Input formats</a> · <a href="skills/scientific-plotting/references/drawing-components.md">Drawing components</a> · <a href="skills/scientific-plotting/references/manuscripts.md">Manuscript settings</a></p></details>
+<pre><code>python -m pip install -r skills/iris/requirements.txt
+python skills/iris/scripts/paper.py build study/paper.json --out review-1
+python skills/iris/scripts/paper.py audit review-1 --project study/paper.json</code></pre>
+<p>Open <code>review-1/index.html</code>. Use a new output name on each revision. For R, point <code>FIGURE_PYTHON</code> to your virtual environment’s Python and use <a href="skills/iris/scripts/figures.R">figures.R</a>. For native R examples, see <a href="skills/iris/templates/spores/plate.R">the spore study</a>.</p>
+<p><a href="skills/iris/references/figure-starters.md">Input formats</a> · <a href="skills/iris/references/drawing-components.md">Drawing components</a> · <a href="skills/iris/references/manuscripts.md">Manuscript settings</a></p></details>
 <details><summary>Inspect the evidence and publication limits</summary>
 <p>Follow the <a href="examples/scientific-plotting/benchmark/botany/brief/maize.csv">printed-table transcription</a> into the <a href="examples/scientific-plotting/benchmark/botany/proof/differences.csv">full-precision differences</a>. Check the <a href="examples/scientific-plotting/benchmark/botany/README.md">source notes and calculation</a> and the <a href="examples/scientific-plotting/benchmark/README.md">four benchmark cases</a>.</p>
 <p>The illustrations and reviews were AI-assisted. No human comprehension study or physical print test is claimed. Confirm measurement assumptions, journal specifications and artwork policies before submission. The Cell profile is provisional. Keep research records separate from practice examples.</p></details>
 </section>
 </main>
-<footer>Scientific plotting and illustration · ggpubfigs and pypubfigs <a href="CREDITS.md">Data and credits</a> · <a href="skills/scientific-plotting/references.bib">Citations</a> · <a href="LICENSE">License</a></footer>
+<footer>Iris · ggpubfigs and pypubfigs <a href="CREDITS.md">Data and credits</a> · <a href="skills/iris/references.bib">Citations</a> · <a href="LICENSE">License</a></footer>
 </html>

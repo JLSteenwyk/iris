@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Rebuild Darwin's maize plate from the supplied eighth-inch transcription.
-Use the scientific-plotting requirements and run python figure.py --out rebuilt
+Use the iris requirements and run python figure.py --out rebuilt
 """
 
 from __future__ import annotations

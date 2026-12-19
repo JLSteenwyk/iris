@@ -17,7 +17,7 @@ Write one sentence per figure. State the minimum evidence a reader needs to eval
 
 Build figures from the same source tables. Read both directions. Trace a typical item from a main panel to the supporting evidence and recover an exception from the supplement. Compare groups, units, scales and numerators after filtering. Inspect the compiled manuscript for relabeling, changed page widths and unexplained reuse. Rebuild after a controlled change on copies to catch stale captions and sample IDs.
 
-In the full collection set `S` to the `scientific-plotting` directory. For a three-example simulated project use
+In the full collection set `S` to the `iris` directory. For a three-example simulated project use
 
 ```sh
 python "$S/scripts/paper.py" init study

@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 ATLAS = Path("examples/scientific-plotting/atlas")
-SCRIPTS = Path("skills/scientific-plotting/scripts")
+SCRIPTS = Path("skills/iris/scripts")
 SOURCES = (
     "brand",
     "skills",
@@ -42,12 +42,12 @@ def build(dest):
     # Package only the named repository trees at a specific revision. Never collect
     # a workspace recursively or include untracked studies, local caches or .git.
     if git("rev-parse", "--show-prefix").strip():
-        raise ValueError("Run from a checkout of the scientific-visualization-skills repository.")
+        raise ValueError("Run from a checkout of the Iris repository.")
     commit = git("rev-parse", "--verify", "HEAD").decode("ascii").strip()
     print("Building from committed files at", commit, flush=True)
     with tempfile.TemporaryDirectory(dir=dest.parent, prefix=".studio-") as temp:
         tmp = Path(temp)
-        kit = tmp / "Scientific-visualization-skills"
+        kit = tmp / "Iris"
         with zipfile.ZipFile(
             io.BytesIO(git("archive", "--format=zip", commit, "--", *SOURCES))
         ) as source:
@@ -89,7 +89,7 @@ def build(dest):
             if not (kit / url).is_file():
                 raise ValueError(f"Missing startup file {url}.")
         (kit / "REVISION.txt").write_text(
-            f"JLSteenwyk/scientific-visualization-skills\n{commit}\n", encoding="utf-8"
+            f"JLSteenwyk/iris\n{commit}\n", encoding="utf-8"
         )
         packed = tmp / "ready.zip"
         with zipfile.ZipFile(packed, "w", compression=zipfile.ZIP_DEFLATED) as z:
@@ -101,7 +101,7 @@ def build(dest):
                 raise ValueError("Archive validation failed.")
         with dest.open("xb") as file, packed.open("rb") as data:
             shutil.copyfileobj(data, file)
-    print("Unzip", dest, "and open Scientific-visualization-skills/Start-here.html.")
+    print("Unzip", dest, "and open Iris/Start-here.html.")
 
 
 if __name__ == "__main__":

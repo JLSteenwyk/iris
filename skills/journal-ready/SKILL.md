@@ -16,7 +16,7 @@ Before producing new artwork, distinguish measured data graphics, primary images
 - Rasterize the saved output at final scale. Inspect grayscale, color-vision differences, clipped labels, stroke overlaps, crowded keys, scale bars, tick signs and any element near a threshold. Recheck a representative observation and the stated sample size.
 - Check the caption and alt text against the final panel order and interpretation. Include biological and technical units, summary definitions, interval level, calibration, missing values, schematic status and appropriate credits.
 
-The full collection includes `../scientific-plotting/references/journals.md` with dated profiles and an example preflight. From a checkout run the following in the project directory with `S` pointing to the installed `scientific-plotting` folder.
+The full collection includes `../iris/references/journals.md` with dated profiles and an example preflight. From a checkout run the following in the project directory with `S` pointing to the installed `iris` folder.
 
 ```sh
 python "$S/scripts/preflight.py" Figure2.pdf --journal nature --at-width-mm 89 \

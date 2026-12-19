@@ -18,7 +18,7 @@ from pypubfigs import theme_simple
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent / "scientific-plotting"
-SKILL = HERE.parents[1] / "skills/scientific-plotting"
+SKILL = HERE.parents[1] / "skills/iris"
 sys.path.insert(0, str(SKILL / "scripts"))
 import figures as fg
 from canvas import palette
@@ -33,7 +33,7 @@ def read(path):
 
 
 def save(fig, path):
-    fig.savefig(path, metadata={"CreationDate": None, "Creator": "Scientific Visualization Skills"})
+    fig.savefig(path, metadata={"CreationDate": None, "Creator": "Iris"})
     plt.close(fig)
 
 

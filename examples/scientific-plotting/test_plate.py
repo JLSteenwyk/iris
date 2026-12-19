@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TEMPLATE = HERE.parents[1] / "skills/scientific-plotting/templates/spores"
+TEMPLATE = HERE.parents[1] / "skills/iris/templates/spores"
 sys.path.insert(0, str(TEMPLATE))
 
 import plate  # noqa: E402

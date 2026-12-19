@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Scientific figure review</title>
+<title>Iris · Figure review</title>
 <style>
 :root{color-scheme:light;--blue:#004488;--ink:#132b3d;--muted:#435968;--line:#c7d2d8;--bg:#eff3f4}
 *{box-sizing:border-box}body{margin:0 auto;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif}
@@ -35,7 +35,7 @@ li{margin:7px 0}ul{padding-left:17px;margin:10px 0 0}.critical{color:#962943;fon
 @media (max-width:940px){#nav{display:none}#mobile{display:flex}main{grid-template-columns:1fr}.bar{align-items:flex-start}header .wrap{padding:15px 3%}figure{padding:9px}.stage{max-height:none}.small{font-size:12px}}
 @media print{body{background:white}main{display:block;padding:0}article{border:0}header,nav,aside,#ring,.bar{display:none}.stage{width:var(--print) !important;max-width:none !important}figure{padding:0}.caption{padding:8mm 0;border:0}}
 </style>
-<header><div class="wrap"><div><p class="kicker">Scientific plotting &nbsp; / &nbsp; Figure review</p><h1 id="title"></h1></div><div><div class="small" id="total"></div><div class="stamp">Offline proof &nbsp; · &nbsp; Check the final PDF at placement</div></div></div></header>
+<header><div class="wrap"><div><p class="kicker">Iris &nbsp; / &nbsp; Figure review</p><h1 id="title"></h1></div><div><div class="small" id="total"></div><div class="stamp">Offline proof &nbsp; · &nbsp; Check the final PDF at placement</div></div></div></header>
 <nav aria-label="Choose a proof" id="nav"></nav>
 <nav id="mobile"><select id="small-nav" aria-label="Choose a proof"></select></nav>
 <main>
@@ -54,7 +54,7 @@ li{margin:7px 0}ul{padding-left:17px;margin:10px 0 0}.critical{color:#962943;fon
 <select id="choose" aria-label="Choose a mark"></select>
 <div id="focus" aria-live="polite"></div>
 </section>
-<section id="adapt" hidden><h3>Use this example</h3><p class="small" id="tip"></p><a id="starter" download>Download editable project</a><p id="contents" class="small"></p><a id="collection" download="scientific-plotting-projects.zip">Get all editable projects</a></section>
+<section id="adapt" hidden><h3>Use this example</h3><p class="small" id="tip"></p><a id="starter" download>Download editable project</a><p id="contents" class="small"></p><a id="collection" download="iris-projects.zip">Get all editable projects</a></section>
 <section><h3>Files</h3><div id="links"></div></section>
 <details open><summary>Review before use</summary><p id="status"></p><ul class="small" id="notes"></ul></details>
 <details><summary>Shared style and scales</summary><div id="facts"></div></details>
@@ -67,7 +67,7 @@ li{margin:7px 0}ul{padding-left:17px;margin:10px 0 0}.critical{color:#962943;fon
 const el=id=>document.getElementById(id), render=(id,t)=>el(id).textContent=t;
 const doc=JSON.parse(el("report").textContent);
 const make=(tag,t)=>{let e=document.createElement(tag);e.textContent=t;return e};
-render("title",doc.title); document.title=doc.title+" · Figure review";render("total",doc.mode==="examples"?doc.cards.length/2+" layouts at two widths":doc.cards.length+" "+(doc.mode==="compare"?"compositions":doc.cards.length===1?"figure":"figures"));
+render("title",doc.title); document.title=doc.title+" · Iris";render("total",doc.mode==="examples"?doc.cards.length/2+" layouts at two widths":doc.cards.length+" "+(doc.mode==="compare"?"compositions":doc.cards.length===1?"figure":"figures"));
 let curr=null;
 const widths=[...new Set(doc.cards.map(c=>c.width))].sort((a,b)=>b-a);
 if(doc.collection)el("collection").href="data:application/zip;base64,"+doc.collection;
