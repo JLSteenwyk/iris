@@ -7,6 +7,12 @@ description: "Reveal the individual observations behind scientific summaries. Us
 
 Identify the independent unit before choosing marks. Record the keys for each level, such as animal, section and cell. Compare the number of units, rows, complete measurements and observations actually used. A large technical sample does not supply additional subjects.
 
+## Trace both coordinates
+
+For a joint plot preserve every ID at each occupied position and at each marginal bin. Count complete rows in both margins. Distinguish zero, missing and excluded records. Carry a selected **set** of IDs through a second pair of measurements. Recompute where they coincide, including unrelated rows sharing a second position. Never transfer pixel coordinates between variables.
+
+Offer a readable row index alongside any interactive view. A point should reveal its members, a bar should reveal all rows at that value and a row should recover its marks. Provide an alternative to hover. In the full collection run `python templates/joint/plate.py --out trial` inside `scientific-plotting`. In `trial/index.html` select 102. Changing from lengths to widths separates 115 while 143 remains tied to 102.
+
 ## Resolve the specific source of crowding
 
 - **One quantitative coordinate.** Keep the coordinate exact. Sort by physical position with a deterministic tie breaker. Assign each point to the first free perpendicular lane whose previous mark clears its full diameter plus a gap. Center lanes in the group. Widen, split or label a counted stack when the lanes overflow.

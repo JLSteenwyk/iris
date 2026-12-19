@@ -7,6 +7,10 @@ description: "Assemble or reflow one multipanel research figure at its actual pr
 
 Define the reading order in verbs. A reader might locate a site, compare its distributions, then check the exception. Assign each action to a panel or a local drawing. Lead with the decisive comparison unless a definition is needed to read it.
 
+## Let the margins explain the axes
+
+For two distinct measurements, reserve the top strip for the x distribution and the right strip for y. Share the exact data rectangle, transforms and bin boundaries with each axis. Add an abbreviated part or bracket beside the label only when it clarifies the physical dimension. Count the same complete pairs in both margins. State the denominator and exclusions. For a narrow page, stack entire plot-and-margin units. Verify one bar against all its source IDs after reflow.
+
 ## Reserve physical space before scaling
 
 Start in millimetres for print and pixels for a fixed screen. Deduct side margins, gutters, leaders, keys and the widest tick labels before dividing the space left for marks. Allow unequal widths when one comparison has many more observations. Measure live text with the actual font. An illustration that explains a single tick should seldom occupy more space than the entire result.

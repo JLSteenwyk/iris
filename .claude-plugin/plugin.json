@@ -1,6 +1,6 @@
 {
   "name": "sciviz",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Build, illustrate and verify scientific figures, infographics and graphical abstracts.",
   "author": {"name": "Jacob L. Steenwyk"},
   "repository": "https://github.com/JLSteenwyk/scientific-visualization-skills",

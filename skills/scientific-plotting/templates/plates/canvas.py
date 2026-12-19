@@ -98,6 +98,11 @@ def shade(c, f=0.65):
 
 @lru_cache(maxsize=32)
 def palette(name="contrast_three"):
+    # Local roles are deliberately distinct from the upstream palette names.
+    if name == "deep_three":
+        return ("#041840", "#993052", "#bd820e")
+    if name == "ink_pine_teal":
+        return tuple(palette("glasbey_twelve")[i] for i in (3, 5, 11))
     try:
         result = friendly_pal(name)
         require(
@@ -105,7 +110,7 @@ def palette(name="contrast_three"):
         )
         return tuple(colors.to_hex(c) for c in result)
     except (KeyError, ValueError, TypeError, AttributeError, IndexError):
-        raise ValueError(f"Choose a pypubfigs palette, got {name!r}.") from None
+        raise ValueError(f"Choose a pypubfigs palette, deep_three or ink_pine_teal, got {name!r}.") from None
 
 
 @lru_cache(maxsize=1024)

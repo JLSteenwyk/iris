@@ -13,9 +13,19 @@ Find the ring in **b**. A conventional scatterplot would put two species at exac
 
 **Explore the measurements.** Download the SVG and open it directly in a browser. Hover over a symbol or use **Tab** and **Shift+Tab** to read each flower's length × width in centimetres. Try the three *I. setosa* flowers at petal length 1.5 and sepal length 5.1. Their IDs are 020, 022 and 040. GitHub's image preview is static.
 
-## How the figure works
+## Trace a flower across two plots
 
-- The [botanical drawing](flower.py) is a schematic of a typical iris. The petal and sepal labels land on named parts of the vector drawing. Form, pose, veins and colour are illustrative.
+[Try the interactive reader](https://jlsteenwyk.com/scientific-visualization-skills/joint.html) · [Standalone HTML](joint/index.html) · [183 mm PDF](joint/183/figure.pdf) · [89 mm PDF](joint/89/figure.pdf) · [Color proof](color-proof.pdf)
+
+Start with **102**. It shares both lengths with 115 and 143. Switch to widths. Now 112 joins 102 and 143, while 115 moves away. Only 102 and 143 agree on all four measurements. Click a marginal bar to list every flower at that value, or select the corresponding field in the menu.
+
+This second design uses a single symbol per occupied position and a piece per species present. The bars count flowers. The full drawing, isolated organs and small brackets on the axes explain the measurements. The contours are schematic. Compare the same marks in gray and simulated color vision views with the palette controls.
+
+Run `python skills/scientific-plotting/templates/joint/plate.py --out iris-proof` from the repository root with a fresh output path. Open `iris-proof/index.html` offline. The [template guide](../../../skills/scientific-plotting/references/joint-plots.md) covers configuration, scales, missing values and verification.
+
+## How the original figure works
+
+- The [botanical drawing](../../../skills/scientific-plotting/templates/plates/iris_art.py) is a schematic of a typical iris. The petal and sepal labels land on named parts of the vector drawing. Form, pose, veins and colour are illustrative.
 - The scatterplot shows 99 singletons, 21 pairs and three triples at 123 distinct positions. One piece represents one flower. The enclosing symbol stays at the measured coordinates. Splits record counts, not proportions of a flower.
 - Panel **c** uses 5 mm on the page for 1 cm in the table, in both directions, at the native 183 mm width. Only the length and maximum width are measured. The contours are illustrative. The width guides end on the measured limits.
 - The two widths help distinguish this pair. The figure does not test how well widths identify species in new data.

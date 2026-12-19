@@ -103,9 +103,8 @@ def iris(out):
 
 def anatomy(out):
     """Draw selected construction lines and the botanical key at identical scale."""
-    sys.path.insert(0, str(BASE / "iris"))
     from canvas import Canvas, Style
-    from flower import iris
+    from iris_art import iris
 
     for draft in (True, False):
         p = Canvas(Style("general", 112, {"font": "DejaVu Sans"}), 116)

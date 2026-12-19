@@ -284,6 +284,64 @@ async function casePage(page, slug, audit) {
   return n;
 }
 
+async function joint(page, audit) {
+  await page.goto(base + 'joint.html');
+  await layout(page, audit);
+  const keys = () => page.locator('tbody button').allTextContents();
+  assert.deepEqual(await keys(), ['102', '115', '143']);
+  await page.locator('#mode').selectOption('1');
+  assert.deepEqual(await keys(), ['102', '112', '143']);
+  await page.locator('tbody button').last().press('Enter');
+  assert.deepEqual(await keys(), ['143']);
+  await page.locator('#mode').selectOption('0');
+  await page.locator('#record').selectOption('073');
+  assert.deepEqual(await keys(), ['073', '124']);
+  await page.locator('#focus').check();
+  const coords = () =>
+    page.locator('.ring').evaluateAll((rs) => rs.map((r) => [r.cx.baseVal.value, r.cy.baseVal.value]));
+  const original = await coords();
+  assert.equal(original.length, 3);
+  await page.locator('#palette').selectOption('contrast_three');
+  await page.locator('#vision').selectOption('gray');
+  assert.deepEqual(await coords(), original);
+  await page.locator('#next').press('Enter');
+  assert(!(await keys()).includes('073'));
+  if (!audit) return;
+  const csv = fs
+    .readFileSync(path.join(project, 'examples/scientific-plotting/iris/iris.csv'), 'utf8')
+    .trim()
+    .split(/\r?\n/)
+    .slice(1)
+    .map((r) => r.split(','));
+  const result = await page.evaluate((rows) => {
+    const ids = () => [...document.querySelectorAll('tbody button')].map((b) => b.textContent);
+    const equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    const table = new Map(rows.map((r) => [r[0], r]));
+    for (const [id, row] of table) {
+      document.querySelector('#record').value = id;
+      document.querySelector('#record').dispatchEvent(new Event('change'));
+      const match = rows.filter((r) => r[2] === row[2] && r[4] === row[4]).map((r) => r[0]);
+      if (!equal(match, ids())) throw Error('Mismatched tie ' + id);
+    }
+    let clicks = 0;
+    for (const node of document.querySelectorAll('[id^="bar-"] path,[id^="site-"] path')) {
+      node.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      const key = document.querySelector('#record').value;
+      const columns = [[4, 2], [5, 3], [4], [2], [5], [3]][
+        Number(document.querySelector('#mode').value)
+      ];
+      const match = rows
+        .filter((r) => columns.every((j) => r[j] === table.get(key)[j]))
+        .map((r) => r[0]);
+      if (!equal(match, ids())) throw Error('Click membership ' + key);
+      clicks++;
+    }
+    return [table.size, clicks];
+  }, csv);
+  assert.equal(result[0], 150);
+  assert(result[1] >= 344);
+}
+
 async function run() {
   const browser = await chromium.launch({ headless: true });
   try {
@@ -328,6 +386,7 @@ async function run() {
       await page.locator('.pin').first().waitFor({ state: 'detached' });
       await page.locator('#record-viewer summary').press('Enter');
       await visibleTogether(page);
+      await joint(page, audit);
       await page.goto(base + 'iris.svg');
       assert.equal(await page.locator('[tabindex="0"]').count(), 123);
       await page.keyboard.press('Tab');
@@ -339,7 +398,7 @@ async function run() {
           slugs.length +
           ' cases, ' +
           views +
-          ' views, 344 penguin records and 123 iris targets.',
+          ' views, 344 penguin records, 123 iris targets and paired plots.',
       );
       await context.close();
     }

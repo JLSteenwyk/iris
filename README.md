@@ -56,7 +56,7 @@ The main skill works on its own. Use a specialist when a particular step needs m
 
 [![Three studies. Two iris flowers share lengths, an exceptional maize pair changes a pot mean, and two oak leaves change rank. Each drawing sits beside its quantitative test.](examples/scientific-plotting/three-studies/proof/figure.png)](examples/scientific-plotting/three-studies/)
 
-[Three studies on one page](examples/scientific-plotting/three-studies/) · [Interactive iris](https://jlsteenwyk.com/scientific-visualization-skills/iris.svg) · [Main and supplementary leaf figures](examples/scientific-plotting/leaves/) · [Simulated illustrated atlas](examples/scientific-plotting/atlas/) · [Design comparisons](examples/comparisons/)
+[Three studies on one page](examples/scientific-plotting/three-studies/) · [Trace both iris plots](https://jlsteenwyk.com/scientific-visualization-skills/joint.html) · [Interactive iris](https://jlsteenwyk.com/scientific-visualization-skills/iris.svg) · [Main and supplementary leaf figures](examples/scientific-plotting/leaves/) · [Simulated illustrated atlas](examples/scientific-plotting/atlas/) · [Design comparisons](examples/comparisons/)
 
 | [Scientific illustration](examples/comparisons/proof/flower.svg) | [Scientific infographic](examples/infographic/) |
 |---|---|

@@ -76,9 +76,12 @@ def build(dest):
             ATLAS.parent / "benchmark/botany/proof",
         )
         run(ATLAS.parent / "iris/verify.py")
+        for width in ("89", "183"):
+            run(SCRIPTS.parent / "templates/joint/verify.py", ATLAS.parent / "iris/joint" / width)
         run(SCRIPTS.parent / "templates/leaf-series/verify.py", ATLAS.parent / "leaves/proof")
         run(ATLAS.parent / "three-studies/check.py")
         run(Path("tests/test_exports.py"))
+        run(Path("tests/test_joint.py"))
         landing = kit / "Start-here.html"
         shutil.copyfile(kit / ATLAS / "start.html.in", landing)
         for url in re.findall(r'(?:href|src)="([^"]+)"', landing.read_text(encoding="utf-8")):

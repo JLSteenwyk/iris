@@ -24,9 +24,51 @@ For the adaptive figure families, use [the renderer dependencies](../requirement
 
 Check the project environment first. Tell the user before installing packages. Use only the packages needed for this figure.
 
+## Choose color for the mark
+
+Keep an established mapping unless the user requests a change. For a new figure name the visual task first. Compare proofs on the actual background with the same shape, position, opacity, size and data. Choose the least color needed to answer the question.
+
+| Task | Start here | Review at final size |
+|---|---|---|
+| Locate one group or record | One accent with neutral context. Preserve the other shapes and IDs. | Can a reader still see controls and conflicting observations? |
+| Distinguish two or three categories on white | For small solid points or thin lines, try `deep_three` with circle, diamond and square. For broad outlined areas try `contrast_three`. | Check the lightest mark against its neighbors. The original gold has 2.13 to 1 contrast on white, so give it a dark boundary where needed. |
+| Identify an anatomical part | Keep quiet fill and an identifiable contour. Repeat the part's label or shape in the abbreviated view. | Remove texture at small sizes and check the attachment and tip. Avoid using the same accent for an unrelated quantity. |
+| Read ordered or signed values | Use a sequential luminance scale or a diverging scale with a meaningful center. | Show units and limits and keep the same normalization where magnitude is compared. Distinguish missing values. |
+| Read text | Use neutral ink against the actual background. | Recheck any colored text, especially on tints. Even the deeper ochre is too light for normal text on white. |
+
+### Make a physical color proof
+
+```sh
+python scripts/color_proof.py --use point --size-pt 2.2 --out small-points
+python scripts/color_proof.py --use line --size-pt 0.6 --background '#F8F6EF' --alpha 0.8 --out thin-lines
+python scripts/color_proof.py --use fill --size-pt 12 --keep contrast_three --out existing
+python scripts/color_proof.py --use text --size-pt 8 --out text-proof
+```
+
+Inspect `proof.pdf` at placement size. Read `colors.json` for hex values, each contrast ratio to the background, the closest pairwise distance in each view and any review flag. This is a three-category screen. It compares the first three colors of each candidate. `--keep` locks a named choice even when it needs review. When no candidate qualifies, change the boundary, opacity, size, background or encoding. Never silently remap an existing figure.
+
+The proof composites opacity in sRGB, then uses relative luminance for gray and [Machado et al.](https://doi.org/10.1109/TVCG.2009.113) matrices at severity 100 in linear RGB for protan, deutan and tritan previews. Contrast and 100 × Euclidean [Oklab distance](https://www.w3.org/TR/css-color-4/#color-difference-OK) use clipped 8-bit results. The smallest gap across views helps compare alternatives. There is no universal passing gap. Screen all five views against the [3 to 1 graphic cue](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) and [4.5 to 1 normal text](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) references as a precaution. These checks cannot predict anti-aliasing, nearby hues, print or human performance. Inspect the actual exported figure too.
+
+The tool favors `deep_three` when eligible for points or fills up to 4 pt and lines up to 1.2 pt. Otherwise it tries `contrast_three` and falls back to the eligible candidate with the largest minimum gap. These size cutoffs are working defaults. Ink, pine and teal score well in gray but may suggest an ordered relationship. Keep a second visual cue.
+
+### Use the two project palettes
+
+The shared renderer accepts `deep_three` and `ink_pine_teal` wherever a role takes a palette name. These names are local to this collection. Native R and Python callers can define them explicitly. Upstream package names and old manuscript roles stay unchanged.
+
+```r
+deep_three <- c("#041840", "#993052", "#BD820E")
+ink_pine_teal <- ggpubfigs::friendly_pal("glasbey_twelve")[c(4, 6, 12)]
+```
+
+```python
+from pypubfigs import friendly_pal
+deep_three = ["#041840", "#993052", "#BD820E"]
+ink_pine_teal = [friendly_pal("glasbey_twelve")[i] for i in (3, 5, 11)]
+```
+
 ## Palettes
 
-Both packages provide the same palettes under the same names. Each name gives the number of colors (for example, `ito_seven` has 7).
+The table lists palettes provided by both upstream packages. For fine marks also test the [project palettes](#use-the-two-project-palettes) above. Each name gives the number of colors (for example, `ito_seven` has 7).
 
 | Number of groups | Recommended palette | Alternatives |
 |---|---|---|

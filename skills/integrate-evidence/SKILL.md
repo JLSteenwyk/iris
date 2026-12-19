@@ -12,6 +12,7 @@ Write down the correspondence before drawing. For each case identify the entity 
 | Relationship | Composition | Guardrail |
 |---|---|---|
 | Anatomy to measurement | Bracket the actual landmarks, repeat the measurement name and unit on the plot, label the example mark | Derive the bracket and numeric label from the same record. Specify which parts are schematic. |
+| Two measured parts | Give each axis its own small part and bracket. Put its distribution on the matching margin. | Preserve orientation, units, bins and membership. Trace a tied point to both margins and every row. |
 | Rival explanations | One row per state with a shared quantitative axis, observations and both predictions | Show the condition in which the predictions diverge. Make coincident predictions visible as a joint mark. |
 | Sequence or region to signal | Align tracks on one reference and preserve the feature boundaries | State coordinates, strand, endpoint convention, changes of unit, and unmeasured positions. |
 | Image to selected subset | Connect the exact selection box to its crop, then map region IDs to data | Preserve the source pixels. Derive scale bars and centroids from the acquisition calibration. |

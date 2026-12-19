@@ -14,7 +14,7 @@ sys.path.insert(0, str(HERE.parents[2] / "skills/scientific-plotting" / "scripts
 import figures as fg
 from art import component
 from canvas import INK, MID, PT, RULE, Canvas, Style, palette, require, shade, tint
-from flower import iris
+from iris_art import iris
 
 SPECIES = ("Iris setosa", "Iris versicolor", "Iris virginica")
 BLUE, ROSE, GOLD = palette()

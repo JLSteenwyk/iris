@@ -15,9 +15,15 @@ Start with the view a reader needs. A face-on drawing can expose the positions o
 - Keep genuinely measured geometry separate from illustrative shape. Two measured flower dimensions can constrain a contour's maximum length and width while the curvature remains schematic. An isotropic transformation preserves aspect ratio. State when drawings are independently normalized. Omit physical scale bars on uncalibrated drawings.
 - Encode uncertainty at the uncertain feature. A dashed transition can mean “proposed” if defined nearby. Arrowheads express a named operation or direction. Use plain leaders for labels. Never synthesize microscopy, gel bands or observations as measured evidence.
 
+## Prepare three sizes when a subject recurs
+
+Draw the whole subject to establish orientation. Extract the relevant part in a view that exposes its landmarks. For an axis or row key redraw only the identifying contour and one diagnostic detail. Carry attachment, tip, opposite margins and direction through one transform. Derive a measurement bracket from those returned coordinates. Verify both ends after rotating the key with its axis. Label any schematic change of view. Keep a calibrated crop linked to its exact bounds.
+
+Cover the words, inspect the smallest print proof in gray and find the same feature in the larger drawing. If it cannot be recognized, keep the full label or enlarge the key. The optional `scientific-plotting/templates/joint/keys.py` shows how an iris changes across three sizes.
+
 ## Finish the artwork
 
-Use the requested medium. For editable schematics prefer named SVG groups or a vector-capable drawing script with live labels and a separate leader layer. Respect an existing palette. Default to `ggpubfigs` in R or `pypubfigs` in Python, starting with `contrast_three` and neutral context. Reuse the same outline for a measurement and its enlargement.
+Use the requested medium. For editable schematics prefer named SVG groups or a vector-capable drawing script with live labels and a separate leader layer. Respect an existing palette. Default to `ggpubfigs` in R or `pypubfigs` in Python, with neutral context. Compare outlined fills against darker strokes at the intended size. For small categorical marks on white try the collection’s `deep_three` (#041840, #993052, #BD820E). Keep labels dark. Reuse the same outline for a measurement and its enlargement.
 
 Inspect the saved artifact at intended size and in monochrome. Follow every leader from the text to its visible endpoint. Confirm silhouette recognition without the label, closed fills, overlap order, number and placement of parts, and any calibrated distances. Distinguish the reference, the reconstruction and the unmeasured conventions in the caption. Include source credits and editable artwork. For publication check the venue's illustration and AI rules before producing final art.
 

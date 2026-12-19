@@ -347,6 +347,7 @@ def main():
     )
     (OUT / "emblem.svg").write_text(icon + "\n", encoding="utf-8")
     shutil.copyfile(ROOT / IRIS, OUT / "iris.svg")
+    shutil.copyfile(ROOT / "examples/scientific-plotting/iris/joint/index.html", OUT / "joint.html")
     (OUT / "index.html").write_text(index(), encoding="utf-8")
     for i, c in enumerate(CASES):
         (OUT / f"{c.slug}.html").write_text(detail(c, i), encoding="utf-8")

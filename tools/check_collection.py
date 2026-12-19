@@ -165,12 +165,27 @@ def links():
         page = Resources()
         page.feed(path.read_text(encoding="utf-8"))
         check(len(page.ids) == len(set(page.ids)), f"Duplicate IDs on {path.name}")
-        check(
-            page.selected == page.views
-            and len(page.views) == 1
-            and set(page.buttons) <= set(page.ids),
-            f"{path.name} comparison switch",
-        )
+        if path.name == "joint.html":
+            study = ROOT / "examples/scientific-plotting/iris/joint"
+            check(
+                path.read_bytes() == (study / "index.html").read_bytes(),
+                "Rebuild the record explorer.",
+            )
+            check(
+                {"plots", "record", "mode", "focus", "next", "vision", "palette", "status"}
+                <= set(page.ids),
+                "Missing record controls.",
+            )
+            for width in ("89", "183"):
+                for ext in ("svg", "pdf"):
+                    check((study / width / f"figure.{ext}").is_file(), f"Missing {width} mm {ext}.")
+        else:
+            check(
+                page.selected == page.views
+                and len(page.views) == 1
+                and set(page.buttons) <= set(page.ids),
+                f"{path.name} comparison switch",
+            )
         pages[path] = page
     TOTAL["documents"] = len(pages)
     for path, info in pages.items():

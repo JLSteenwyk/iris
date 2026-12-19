@@ -20,6 +20,7 @@ python -m pip install PyYAML markdown-it-py
 python tools/build_gallery.py
 python tools/check_collection.py
 python tests/test_exports.py
+python tests/test_joint.py
 ```
 
 The site consists of local HTML, CSS, JavaScript and images under `docs/`. Change content in `tools/cases.py` or `tools/build_gallery.py`, edit `docs/site.css` and `docs/site.js` directly, and commit the rebuilt pages. Open `docs/index.html` with a narrow viewport and a desktop viewport. Try a filter, a keyboard-only comparison, zoom and a copied prompt. Check grayscale, source links, licensing and the [tests related to your change](tests/README.md).

@@ -7,6 +7,8 @@ description: "Reconcile scientific claims, plotted values, counts, intervals, im
 
 Treat the final export and source records as separate witnesses. Read originals without modifying them. If changes are needed for a test, use isolated copies. Inspect the file delivered to readers, including final placement and any composition changes. State the exact claim and its domain. Choose one routine case, the most consequential exception, and every comparison that changes the conclusion. For a request covering every value or count, check the entire requested set or itemize the unverified remainder. Verify all records programmatically when practical.
 
+For a joint view recover the axes from ticks. Reconstruct the ID set behind each point and marginal bar independently. Sum each margin against complete pairs, then follow a tied point into the other projection. Confirm that changing the selection never changes the denominator. Check a singleton and an unresolved tie after shuffling the rows. In the full collection see `scientific-plotting/templates/joint/verify.py`.
+
 ## Reconstruct independently
 
 1. Read raw headers and types, keeping identifiers as strings. Establish keys, joins, physical units, technical nesting, missing codes, transformations, analysis population and precision. Check duplicated and absent keys before aggregation.

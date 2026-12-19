@@ -7,9 +7,12 @@ python -m pip install -r skills/scientific-plotting/requirements.txt
 python -m pip install PyYAML markdown-it-py
 python tools/check_collection.py
 python tests/test_exports.py
+python tests/test_joint.py
 ```
 
 [The export reader](test_exports.py) parses saved vector graphics independently of the drawing scripts. It verifies public penguin IDs, position and multiplicity of each symbol, correlations, slopes, line endpoints, group counts and identical plot pixels after removing the portraits. The Venus checks reconstruct all three locations, the lit side, spin and orbit directions, angular positions and durations. It checks the files and deliberately supplies wrong signs, units, IDs and scale to the renderers. To read fresh exports, set `SCIVIZ_EXAMPLES` to the directory containing rebuilt `graphical-abstract/` and `infographic/` folders.
+
+[The paired plot tests](test_joint.py) check both iris print sizes against the CSV, reverse the input order, render a second dataset with a missing value and test duplicate IDs and off-grid values. They also damage a saved bar to check detection and exercise palette locks, opacity and different backgrounds.
 
 ## Gallery in a browser
 
@@ -23,7 +26,7 @@ node tests/gallery.cjs
 
 The default test runs with the network disabled in fresh headless Chromium contexts. To exercise the published pages instead, run `node tests/gallery.cjs https://jlsteenwyk.com/scientific-visualization-skills/` against the corresponding checkout.
 
-The test covers all 16 cases at five viewport widths. It switches 34 views, opens the detail viewer, checks local links or the online clipboard, and exercises filters and keyboard controls. It checks each of the 344 penguin rows against the CSV and reconstructs the selected point locations from the axes. It also counts the 123 keyboard targets in the iris SVG. The landing-page checks exercise the opening sequence, replay, reduced motion, the keyboard magnifier and the 150 records behind the iris inset. An axe-core scan runs at desktop width. Review screenshots, actual-size exports, reading order and assistive technology behavior separately. These checks cannot establish accessibility or comprehension on their own.
+The test covers all 16 cases at five viewport widths. It switches 35 views, opens the detail viewer, checks local links or the online clipboard, and exercises filters and keyboard controls. It checks each of the 344 penguin rows against the CSV and reconstructs the selected point locations from the axes. It also counts the 123 keyboard targets in the iris SVG. The landing-page checks exercise the opening sequence, replay, reduced motion, the keyboard magnifier and the 150 records behind the iris inset. It follows a three-way tie through both iris projections, checks keyboard selection, and exercises every marker and marginal count against the source table at desktop width. An axe-core scan runs at desktop width. Review screenshots, actual-size exports, reading order and assistive technology behavior separately. These checks cannot establish accessibility or comprehension on their own.
 
 ## Research examples
 
