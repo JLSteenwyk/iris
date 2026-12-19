@@ -76,8 +76,8 @@ def chart(p, origin, view, axes, rows, pick, inks, meta, muted, example):
     X, dx, xt = ruler(rows, i, sx, left, right)
     Y, dy, yt = ruler(rows, i + 1, sy, bottom, top)
     sites = group(rows, (i, i + 1))
-    p.heading(ox + 2, oy + 2.6, meta["panels"][view], ox + 58)
-    p.text(ox + 86, oy + 2.6, f"{len(sites)} positions", align="right", size=7, c=MID)
+    p.heading(ox + 2, oy + 1.9, meta["panels"][view], ox + 58)
+    p.text(ox + 86, oy + 1.9, f"{len(sites)} positions", align="right", size=7, c=MID)
     p.rule(left, top, left, bottom, INK, 0.55, gid=f"y-axis-{view}")
     p.rule(left, bottom, right, bottom, INK, 0.55, gid=f"x-axis-{view}")
     for j, v in enumerate(xt):
@@ -105,27 +105,26 @@ def chart(p, origin, view, axes, rows, pick, inks, meta, muted, example):
                 vertical=vertical,
                 dimension="width" if view else "length",
             )
-    # The same absolute count uses the same physical length on all four sides.
+    # Break between scales along the spine, never perpendicular to it.
     cap = meta["count_limit"]
-    unit = 8.4 / cap
-    p.line([(left - 1, top - 1), (left - 1, top - 9.4), (left - 2, top - 9.4)], MID, 0.45)
-    p.text(left - 2.8, top - 9.4, str(cap), 7, "right")
-    p.text(left - 2.8, top - 5.8, "n", 7, "right", italic=True)
-    # Leave room for a measurement tick exactly at the edge of a small domain.
-    top_gap = 3.1 if Y(yt[-1]) - top < 0.8 else 2.2
-    p.text(left - 2.8, top - top_gap, "0", 7, "right")
-    p.line(
-        [(right + 1, bottom + 1), (right + 9.4, bottom + 1), (right + 9.4, bottom + 2)],
-        MID,
-        0.45,
-    )
+    length = 8.4
+    unit = length / cap
+    upper, side = top - 2.4, right + 2.4
+    p.rule(left, upper, left, upper - length, INK, 0.55, gid=f"count-y-{view}")
+    p.rule(side, bottom, side + length, bottom, INK, 0.55, gid=f"count-x-{view}")
+    p.rule(left, upper, right, upper, RULE, 0.45, gid=f"base-top-{view}")
+    p.rule(side, top, side, bottom, RULE, 0.45, gid=f"base-right-{view}")
+    for offset in (0, length):
+        p.rule(left - 1, upper - offset, left, upper - offset, INK, 0.5)
+        p.rule(side + offset, bottom, side + offset, bottom + 1, INK, 0.5)
+    # Allow for a measurement tick exactly at the end of a small domain.
     tick_edge = X(xt[-1]) + p.s.extent(tick(xt[-1]), 7) / 2
-    zero_edge = right + 2 - p.s.extent("0", 7) / 2
-    count_y = bottom + (6.6 if tick_edge + 0.7 > zero_edge else 4)
-    for a, t in [(2, "0"), (5.7, "n"), (10.3, str(cap))]:
-        p.text(right + a, count_y, t, 7, italic=t == "n")
-    p.rule(left, top - 1, right, top - 1, RULE, 0.45)
-    p.rule(right + 1, top, right + 1, bottom, RULE, 0.45)
+    zero_edge = side - p.s.extent("0", 7) / 2
+    count_y = bottom + (6.6 if tick_edge + 0.7 > zero_edge else 3.2)
+    for offset, t in [(0, "0"), (length / 2, "n"), (length, str(cap))]:
+        y = min(upper - offset, Y(yt[-1]) - 3.1)
+        p.text(left - 1.5, y, t, 7, "right", italic=t == "n")
+        p.text(side + offset, count_y, t, 7, italic=t == "n")
     for dim, pos, step in [(i, X, dx), (i + 1, Y, dy)]:
         for j, ((val,), members) in enumerate(group(rows, [dim]).items()):
             active = any(r.key in pick for r in members)
@@ -138,9 +137,9 @@ def chart(p, origin, view, axes, rows, pick, inks, meta, muted, example):
                 ends = ((a, top), (a, bottom)) if dim == i else ((left, a), (right, a))
                 p.line(ends, "#657689", 0.42, dash=True, gid="guide-" + tag)
             if dim == i:
-                box = (a - w / 2, top - 1 - b, w, b)
+                box = (a - w / 2, upper - b, w, b)
             else:
-                box = (right + 1, a - w / 2, b, w)
+                box = (side, a - w / 2, b, w)
             p.box(*box, c, gid=tag)
             meta["bars"][tag] = {"axis": dim, "value": str(val), "ids": [m.key for m in members]}
     for j, ((a, b), members) in enumerate(sites.items()):

@@ -85,6 +85,25 @@ def verify(base, source, settings):
             groups[tuple(rows[key][k] for k in indices)].append(key)
         return groups
 
+    # Read the actual SVG lines. A gap between scales must preserve the spine.
+    origins = []
+    for view in (0, 1):
+        xs, ys = path(f"x-axis-{view}")
+        vx, vy = path(f"y-axis-{view}")
+        for axis, fixed, main, span, edge in (("y", 0, vx, xs, "top"), ("x", 1, ys, vy, "right")):
+            name = f"count-{axis}-{view}"
+            count = path(name)
+            base = path(f"base-{edge}-{view}")
+            for pos in [*main, *count[fixed]]:
+                same(pos, main[0], name)
+            for pos, ref in zip(base[fixed], span, strict=True):
+                same(pos, ref, name)
+            origin, end = count[1 - fixed]
+            for pos in base[1 - fixed]:
+                same(pos, origin, name)
+            same(end - origin, -8.4 if axis == "y" else 8.4, name)
+            origins.append(origin)
+
     scales = [scale(i) for i in range(4)]
     first = partition([0, 1])
     ties = [g for g in first.values() if len(g) > 1]
@@ -137,6 +156,7 @@ def verify(base, source, settings):
             pos = xy[i % 2]
             span = xy[1 - i % 2]
             same((min(pos) + max(pos)) / 2, scales[i](value), tag)
+            same(max(span) if i % 2 == 0 else min(span), origins[i], tag)
             same((max(span) - min(span)) * info["count_limit"] / 8.4, len(bar["ids"]), tag)
         check(not expected, "Missing counts.")
     check(set(info["bars"]) == {k for k in by if k.startswith("bar-")}, "Unexpected bars.")

@@ -9,7 +9,7 @@ Define the reading order in verbs. A reader might locate a site, compare its dis
 
 ## Let the margins explain the axes
 
-For two distinct measurements, reserve the top strip for the x distribution and the right strip for y. Share the exact data rectangle, transforms and bin boundaries with each axis. Add an abbreviated part or bracket beside the label only when it clarifies the physical dimension. Count the same complete pairs in both margins. State the denominator and exclusions. For a narrow page, stack entire plot-and-margin units. Verify one bar against all its source IDs after reflow.
+For two distinct measurements, reserve the top strip for the x distribution and the right strip for y. Share the exact data rectangle, transforms and bin boundaries with each axis. Give the upper count axis the same x coordinate as the plot’s left spine and the right count axis the same y coordinate as the bottom spine. Leave a small gap along each line between scales. Check both alignments in the export. Add an abbreviated part or bracket beside the label only when it clarifies the physical dimension. Count the same complete pairs in both margins. State the denominator and exclusions. For a narrow page, stack entire plot-and-margin units. Verify one bar against all its source IDs after reflow.
 
 ## Reserve physical space before scaling
 

@@ -122,6 +122,22 @@ class JointTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Position or count"):
             verify.verify(dest, CSV, SETTINGS)
 
+    def test_offset_count_axis(self):
+        dest = self.folder / "misaligned"
+        shutil.copytree(IRIS / "joint/89", dest)
+        svg = dest / "figure.svg"
+        for axis, coordinate in (("count-y-0", 1), ("count-x-1", 2)):
+            with self.subTest(axis=axis):
+                tree = ET.parse(IRIS / "joint/89/figure.svg")
+                line = tree.find(f".//*[@id='{axis}']/{{*}}path")
+                words = line.get("d").split()
+                for index in (coordinate, coordinate + 3):
+                    words[index] = str(float(words[index]) - 72 / 25.4)
+                line.set("d", " ".join(words))
+                tree.write(svg)
+                with self.assertRaisesRegex(ValueError, axis):
+                    verify.verify(dest, CSV, SETTINGS)
+
     def test_color_decisions(self):
         compare = plate.color_proof.compare
         self.assertEqual(compare()["choice"], "deep_three")
