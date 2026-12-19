@@ -240,10 +240,10 @@ def record_explorer():
         raise ValueError("Review the sample counts in the explorer.")
     raw = json.dumps(records, separators=(",", ":")).replace("<", r"\u003c")
     return f"""
-<section id="trace" class="trace" hidden aria-label="Interactive record viewer">
+<section id="record-viewer" class="trace" hidden aria-label="Interactive record viewer">
 <details>
 <summary>Trace a source record</summary>
-<p>Choose a sample or a point in the detail plot. Blue crosshairs mark the same record on the proof above. The original files stay unchanged.</p>
+<p>Choose a sample or select a point in the detail plot. Blue crosshairs locate that record in the figure. The original files stay unchanged.</p>
 <div class="trace-controls">
 <label>Species<select id="species"></select></label>
 <label>Sample<select id="sample"></select></label>
@@ -262,7 +262,7 @@ def record_explorer():
 def worked_panel(case):
     view = panel(case, len(case.views) - 1, "Compare")
     if case.slug == "graphical-abstract":
-        return f'<div class="with-trace">{view}{record_explorer()}</div>'
+        return f'<div id="trace" class="with-trace">{view}{record_explorer()}</div>'
     return view
 
 

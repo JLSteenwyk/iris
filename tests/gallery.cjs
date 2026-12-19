@@ -72,12 +72,27 @@ async function catalog(page) {
     );
 }
 
+async function visibleTogether(page) {
+  await page.locator('#lens svg').waitFor();
+  await settle(page);
+  const visible = await page.evaluate(() => {
+    const nodes = document.querySelectorAll('#sample, .pin');
+    return (
+      nodes.length === 3 &&
+      Array.from(nodes).every((item) => {
+        const box = item.getBoundingClientRect();
+        return box.top >= 0 && box.bottom <= innerHeight;
+      })
+    );
+  });
+  assert(visible, 'Show the selected record and both crosshairs on arrival');
+}
+
 // Recover coordinates from the page independently using the axes of the fixed proof.
 // Check every selector option, including both excluded rows, at desktop and phone widths.
 async function explorer(page) {
   await page.locator('#trace-link').click();
-  await page.locator('#lens svg').waitFor();
-  await settle(page);
+  await visibleTogether(page);
   const raw = fs.readFileSync(
     path.join(project, 'skills/scientific-plotting/templates/bills/measurements.csv'),
     'utf8',
@@ -217,6 +232,12 @@ async function run() {
       await layout(page, audit);
       let views = 0;
       for (const slug of slugs) views += await casePage(page, slug, audit);
+      await page.goto(base + 'graphical-abstract.html#trace');
+      await visibleTogether(page);
+      await page.locator('#record-viewer summary').press('Enter');
+      await page.locator('.pin').first().waitFor({ state: 'detached' });
+      await page.locator('#record-viewer summary').press('Enter');
+      await visibleTogether(page);
       await page.goto(base + 'iris.svg');
       assert.equal(await page.locator('[tabindex="0"]').count(), 123);
       await page.keyboard.press('Tab');

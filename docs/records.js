@@ -3,7 +3,7 @@
 // This layer is optional. It never moves or changes the marks in the export.
 (() => {
   const get = (id) => document.getElementById(id);
-  const trace = get('trace');
+  const trace = get('record-viewer');
   const records = JSON.parse(get('measurements').textContent);
   const species = get('species');
   const sample = get('sample');
@@ -211,7 +211,10 @@
   // Defer until the comparison control has switched the active proof.
   for (const btn of panel.querySelectorAll('[data-view]')) btn.addEventListener('click', highlight);
   panel.addEventListener('keydown', () => requestAnimationFrame(highlight));
-  details.addEventListener('toggle', highlight);
+  details.addEventListener('toggle', () => {
+    highlight();
+    if (details.open) get('trace').scrollIntoView({ block: 'start' });
+  });
   if (window.ResizeObserver) new ResizeObserver(highlight).observe(panel);
   else window.addEventListener('resize', highlight);
   trace.hidden = false;
@@ -219,6 +222,10 @@
   get('trace-link').addEventListener('click', () => {
     details.open = true;
   });
-  if (location.hash === '#trace') details.open = true;
+  function openFromLink() {
+    if (location.hash === '#trace') details.open = true;
+  }
+  window.addEventListener('hashchange', openFromLink);
+  openFromLink();
   choose(current);
 })();
