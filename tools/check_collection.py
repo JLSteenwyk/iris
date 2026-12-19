@@ -110,6 +110,12 @@ def metadata():
             "plugin icon dimensions",
         )
         icon.verify()
+    for png in (ROOT / "examples").rglob("*.png"):
+        with Image.open(png) as preview:
+            check(
+                preview.text.get("Creator") not in {"scientific-plotting", "Scientific Visualization Skills"},
+                f"Outdated PNG creator in {png.relative_to(ROOT)}",
+            )
     for c in CASES:
         check(len(c.views) >= 2 and len(c.resources) >= 2, f"Incomplete case {c.slug}")
         page = (DOCS / (c.slug + ".html")).read_text(encoding="utf-8")
