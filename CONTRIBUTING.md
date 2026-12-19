@@ -10,6 +10,8 @@ Start with a reading task and one failure a reader could encounter. If a current
 4. For a new skill, add `skills/<name>/SKILL.md` with a matching name and trigger description, plus `agents/openai.yaml`. Make the instructions useful if installed separately. Put shared rendering or validation tools in `iris`, with a clear fallback when it is absent.
 5. Add the corresponding entry to [the gallery cases](tools/cases.py). Use at least two views, a precise prompt, a reading test and working source links. Label simulated and intentionally flawed examples. Add one task row to the main README and a routing entry to [ask-viz](skills/ask-viz/SKILL.md). Update the credits and any counts affected by the change.
 
+The standalone `colorblind-friendly` skill and the Iris plotting templates share the same color measurements. When changing `skills/colorblind-friendly/scripts/color_metrics.py`, copy it to `skills/iris/templates/plates/color_metrics.py`. The collection check detects differences. Keep palette advice in the specialist.
+
 ## Rebuild and review
 
 Use Python 3.12 or later. Run from the repository root with a fresh virtual environment active.

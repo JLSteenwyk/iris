@@ -10,6 +10,7 @@ Find what the reader must be able to do. Identify the object the user has now, t
 | Need | Start here |
 |---|---|
 | Plot a data table, restyle code, choose axes or draw a straightforward chart | `iris` |
+| Make a figure colorblind-friendly, repair color-only cues or compare simulated color vision views | `colorblind-friendly` |
 | Build anatomical, process or mechanism artwork from references | `illustrate-science` |
 | Connect a measured feature or proposed mechanism directly to its test | `integrate-evidence` |
 | Reveal ties, pairs, nesting, missing observations or uncertainty hidden by summaries | `show-individuals` |
@@ -24,6 +25,8 @@ Find what the reader must be able to do. Identify the object the user has now, t
 | Find edge cases in reusable plotting code with controlled changes to the input | `stress-test-figure` |
 | Check a submission against placement and current venue rules | `journal-ready` |
 | Capture an explicitly expressed figure convention for reuse | `learn-figure-style` |
+
+For a plot with specified colors, use `iris` and apply the mapping. Use `colorblind-friendly` when the user wants to make a figure accessible to people with color vision differences, including requests that also need a new plot. A general figure review can flag an unreadable distinction without recommending a replacement palette.
 
 In a full install the folders sit beside this one. Check the relevant `SKILL.md` before recommending a command. If a specialist is absent, say so and give the equivalent plain-language task. A user can still give a prompt directly to their assistant.
 

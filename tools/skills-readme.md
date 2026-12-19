@@ -25,6 +25,8 @@ python skills/iris/scripts/figures.py time --journal nature --width-mm 89 --out 
 
 Open `first-proof/figure.pdf`. Look for plant L2 at day five and check which plants contribute to the median. [Adapt the starter](skills/iris/references/figure-starters.md#replace-the-example) or see [R setup](skills/iris/references/style.md#setup). Dependencies are installed separately.
 
+To make a figure colorblind-friendly, install [colorblind-friendly](skills/colorblind-friendly/SKILL.md) on its own or alongside [Iris](skills/iris/SKILL.md). The [proof script](skills/colorblind-friendly/scripts/figure_proof.py) runs independently.
+
 To try the [illustrated paired plots](skills/iris/references/joint-plots.md), run `python skills/iris/templates/joint/plate.py --out iris-proof`. Open `iris-proof/index.html` and switch between lengths and widths for record 102. Compare the same positions in different color schemes.
 
 [MIT](LICENSE) covers the original code and skill instructions. See [credits and data terms](CREDITS.md) and [the release revision](REVISION.txt). Verify your source data, permissions, journal requirements and disclosures for each study.

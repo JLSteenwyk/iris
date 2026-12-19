@@ -8,11 +8,12 @@ python -m pip install PyYAML markdown-it-py
 python tools/check_collection.py
 python tests/test_exports.py
 python tests/test_joint.py
+python tests/test_colors.py
 ```
 
 [The export reader](test_exports.py) parses saved vector graphics independently of the drawing scripts. It verifies public penguin IDs, position and multiplicity of each symbol, correlations, slopes, line endpoints, group counts and identical plot pixels after removing the portraits. The Venus checks reconstruct all three locations, the lit side, spin and orbit directions, angular positions and durations. It checks the files and deliberately supplies wrong signs, units, IDs and scale to the renderers. To read fresh exports, set `IRIS_EXAMPLES` to the directory containing rebuilt `graphical-abstract/` and `infographic/` folders.
 
-[The paired plot tests](test_joint.py) check both iris print sizes against the CSV, reverse the input order, render a second dataset with a missing value and test duplicate IDs and off-grid values. They also damage a saved bar to check detection and exercise palette locks, opacity and different backgrounds.
+[The paired plot tests](test_joint.py) check both iris print sizes against the CSV, reverse the input order, render a second dataset with a missing value and test duplicate IDs and off-grid values. They also damage a saved bar to check detection and verify that ordinary plots use only their fixed or supplied mapping. The [color tests](test_colors.py) exercise the standalone skill, including rendered before-and-after views, palette locks, opacity, backgrounds and a case where no trio qualifies.
 
 ## Gallery in a browser
 
@@ -49,6 +50,6 @@ For a longer test render the [full atlas](../examples/scientific-plotting/atlas/
 
 ## How the skills were tried
 
-During development one independent AI pass matched example requests to all 16 task descriptions. Another inspected an unfamiliar simulated SVG and CSV using the evidence review instructions and identified four planted errors. The [public exercise](../examples/comparisons/) now discloses the defects. These were formative checks, not an estimate of success on new work. Use unseen inputs and lock an answer key before the next independent trial. See [the protocol](../skills/iris/references/independent-evaluation.md) and [earlier benchmark limitations](../examples/scientific-plotting/benchmark/).
+During development one independent AI pass matched example requests to the original 16 task descriptions. Another inspected an unfamiliar simulated SVG and CSV using the evidence review instructions and identified four planted errors. The [public exercise](../examples/comparisons/) now discloses the defects. These were formative checks, not an estimate of success on new work. Use unseen inputs and lock an answer key before the next independent trial. See [the protocol](../skills/iris/references/independent-evaluation.md) and [earlier benchmark limitations](../examples/scientific-plotting/benchmark/).
 
 The [reader comparison workflow](../examples/scientific-plotting/reader-study/) is provided for future human testing. No human reader study or physical print test is claimed.

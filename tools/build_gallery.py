@@ -5,6 +5,9 @@ import html
 import io
 import json
 import shutil
+import subprocess
+import sys
+import tempfile
 from functools import cache
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -337,6 +340,19 @@ def main():
     (OUT / "images").mkdir(parents=True, exist_ok=True)
     (OUT / ".nojekyll").touch()
     build_icons()
+    study = ROOT / "examples/colorblind-friendly"
+    with tempfile.TemporaryDirectory() as temp:
+        proof = Path(temp) / "vision"
+        subprocess.run(
+            [
+                sys.executable, ROOT / "skills/colorblind-friendly/scripts/figure_proof.py",
+                study / "color-only.pdf", "--after", study / "with-cues.pdf",
+                "--width-mm", "125", "--dpi", "240", "--out", proof,
+                "--task", "Which two plants meet at 14 mm on day seven? Follow each to day twelve, then check your answer in grayscale.",
+            ],
+            check=True,
+        )
+        shutil.copytree(proof, OUT / "vision", dirs_exist_ok=True)
     shutil.copyfile(ROOT / IRIS, OUT / "iris.svg")
     shutil.copyfile(ROOT / "examples/scientific-plotting/iris/joint/index.html", OUT / "joint.html")
     (OUT / "index.html").write_text(index(), encoding="utf-8")

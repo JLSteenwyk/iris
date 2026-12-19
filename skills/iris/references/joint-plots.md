@@ -11,7 +11,6 @@ python templates/joint/plate.py --out iris-proof
 python templates/joint/verify.py iris-proof/183
 python templates/joint/verify.py iris-proof/89
 python templates/joint/plate.py --id 073 --focus --width 183 --out cross-species
-python scripts/color_proof.py --use point --size-pt 2.2 --out point-proof
 ```
 
 Open `iris-proof/index.html` locally. Start at 102. Matching by lengths returns 102, 115 and 143. Switching to widths returns 102, 112 and 143. Only 102 and 143 match on all four measurements. Select 115 alone and return to lengths. Repeat with 073 and 124, a pair from different species. Use the field selector for either individual measurement or a complete coordinate. Clicking a bar lists all its members. The table, guides and selection derive from the same stable IDs.
@@ -43,7 +42,7 @@ python templates/joint/verify.py study-proof/183 --data study.csv --settings stu
 - By default the first unresolved tie in ascending first-coordinate order is shown, otherwise the first tie or first position. Use `--id` to choose explicitly. The printed table shows up to three sorted IDs. The HTML and JSON keep every member, including all excluded IDs and reasons. Use shareable inputs only.
 - The default 183 and 89 mm layouts reflow by moving intact panels. The narrow illustrated proof is 218 mm tall. For a shorter venue split the figure or use a wider placement. Check the [target profile](journals.md) before submission. PDF embeds fonts, SVG retains editable text. Each width includes a caption, alt text and `marks.json`. Rebuild the reader with the figure after every revision.
 
-The [independent reader](../templates/joint/verify.py) uses printed ticks to reconstruct positions, checks bar geometry and membership, and reconciles printed records with the input. Inspect exported art, overlap, control visibility, reading order and the rationale for exclusions separately. For a manuscript use [preflight](journals.md#preflight-the-actual-pdf) with `--vision` on the saved PDF. Keep a locked palette with `--palette` and examine [use-specific proofs](style.md#choose-color-for-the-mark).
+The [independent reader](../templates/joint/verify.py) uses printed ticks to reconstruct positions, checks bar geometry and membership, and reconciles printed records with the input. Inspect exported art, overlap, control visibility, reading order and the rationale for exclusions separately. For a manuscript use [preflight](journals.md#preflight-the-actual-pdf) with `--vision` on the saved PDF. The plot uses a fixed default. Pass `--palette NAME` to apply a named mapping. The report in `colors.json` checks contrast without ranking alternatives. Only the bundled example without an explicit palette offers a palette switcher. For a color vision review, run `scripts/figure_proof.py` on the saved PDF from the separate `colorblind-friendly` skill.
 
 ## Design references
 

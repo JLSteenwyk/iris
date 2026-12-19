@@ -71,6 +71,37 @@ CASES = [
         ),
     ),
     Case(
+        "colorblind-friendly",
+        "Draw",
+        "Colorblind-friendly figures",
+        "Make a figure readable without relying on color alone.",
+        "Leaf development · simulated",
+        "Which two plants meet at day seven?",
+        (
+            View(
+                "Color alone",
+                "examples/colorblind-friendly/color-only.pdf",
+                "Four colored curves use identical circles. At day seven one circle hides another at 14 mm.",
+            ),
+            View(
+                "With symbols",
+                "examples/colorblind-friendly/with-cues.pdf",
+                "A triangle inside a square identifies L3 and L2 at 14 mm. Their next measurements diverge.",
+            ),
+        ),
+        "L2 and L3 both reach 14 mm at day seven. The original mark hides a second observation. Distinct symbols, dash patterns and direct labels let you follow each plant while keeping the same colors.",
+        "Trace the triangles for L3 from day seven to day twelve. Its leaf span falls to 9 mm. Follow the squares for L2 to 18 mm. The gap at day five is a missing measurement.",
+        "Make this figure colorblind-friendly. Keep the data and colors fixed. Repair overlapping symbols, label each series and preserve missing visits. Compare both exports in grayscale and three simulated color vision views.",
+        (
+            ("Compare all five views", "@vision/index.html"),
+            ("Study", "examples/colorblind-friendly/README.md"),
+            ("Observations", INPUT + "time.csv"),
+            ("Editable figure", "examples/colorblind-friendly/with-cues.svg"),
+            ("Source code", "examples/colorblind-friendly/render.py"),
+            ("Proof tool", "skills/colorblind-friendly/scripts/figure_proof.py"),
+        ),
+    ),
+    Case(
         "illustrate-science",
         "Draw",
         "Scientific illustration",

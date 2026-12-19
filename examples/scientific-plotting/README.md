@@ -4,7 +4,7 @@ Browse the finished figures here. Open a study for the inputs, editable artwork 
 
 ## How to read the colors
 
-In the [iris study](iris/), navy circles, berry diamonds and ochre squares distinguish three species. The [penguin plots](journals/) reuse the same `deep_three` palette, with a triangle for Chinstrap. In the [leaf study](leaves/), teal marks the measured pixels and pale gold fills the rest of the convex hull. See the [color guide](../../skills/iris/references/style.md) for the palette definitions and checks at print size.
+In the [iris study](iris/), navy circles, berry diamonds and ochre squares distinguish three species. The [penguin plots](journals/) reuse the same `deep_three` palette, with a triangle for Chinstrap. In the [leaf study](leaves/), teal marks the measured pixels and pale gold fills the rest of the convex hull. See the [color guide](../../skills/colorblind-friendly/references/palettes.md) for the palette definitions and checks at print size.
 
 ## Three studies on one page
 
@@ -126,4 +126,4 @@ Run [render.sh](render.sh) from the repository root to generate the four simulat
 bash examples/scientific-plotting/render.sh /path/to/output
 ```
 
-For all R examples use ggplot2, ggpubfigs and base R's grid graphics. The spore insets need a device with clipping paths, such as a current Cairo device. For the Python examples use the [renderer dependencies](../../skills/iris/requirements.txt), including PyMuPDF for print checks. See [installation and palette choices](../../skills/iris/references/style.md). Cite [Steenwyk and Rokas (2021)](https://doi.org/10.1128/MRA.00871-21) for the palettes and themes in either language and the [plotting libraries](../../skills/iris/references.bib) used.
+For all R examples use ggplot2, ggpubfigs and base R's grid graphics. The spore insets need a device with clipping paths, such as a current Cairo device. For the Python examples use the [renderer dependencies](../../skills/iris/requirements.txt), including PyMuPDF for print checks. See [plotting setup](../../skills/iris/references/style.md) and [palette choices](../../skills/colorblind-friendly/SKILL.md). Cite [Steenwyk and Rokas (2021)](https://doi.org/10.1128/MRA.00871-21) for the palettes and themes in either language and the [plotting libraries](../../skills/iris/references.bib) used.

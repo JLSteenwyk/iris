@@ -43,7 +43,7 @@ From a Git checkout with [the renderer dependencies](../../../skills/iris/requir
 python examples/scientific-plotting/atlas/package_studio.py Iris.zip
 ```
 
-Unzip the archive and open `Iris/Start-here.html`. The kit includes the gallery, a three-figure manuscript, a composition comparison, the simulation sources, all 16 visualization skills, a searchable field guide and the benchmark cases. The HTML previews work without a server. Rendering new figures requires the Python dependencies. Use a new filename on each build.
+Unzip the archive and open `Iris/Start-here.html`. The kit includes the gallery, a three-figure manuscript, a composition comparison, the simulation sources, all 17 visualization skills, a searchable field guide and the benchmark cases. The HTML previews work without a server. Rendering new figures requires the Python dependencies. Use a new filename on each build.
 
 The builder uses the committed skills, examples, plugin, site, tests, tools, readme, contribution notes, citation and license files. It omits uncommitted edits and local study directories. Inspect the contents of a modified fork before distributing it. The builder checks the downloadable projects, manuscript files and source keys before creating the ZIP. It also verifies the iris and leaf figures linked from the start page.
 

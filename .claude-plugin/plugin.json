@@ -1,9 +1,9 @@
 {
   "name": "iris",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "Build, illustrate and verify scientific figures, infographics and graphical abstracts.",
   "author": {"name": "Jacob L. Steenwyk"},
   "repository": "https://github.com/JLSteenwyk/iris",
   "license": "MIT",
-  "keywords": ["scientific-visualization", "illustration", "infographics", "scientific-plotting"]
+  "keywords": ["scientific-visualization", "illustration", "infographics", "scientific-plotting", "colorblind-friendly"]
 }

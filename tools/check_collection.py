@@ -74,6 +74,12 @@ def metadata():
         check(f"skills/{key}/SKILL.md" in index, f"{key} absent from README")
         check((DOCS / f"{key}.html").is_file(), f"{key} has no page")
         TOTAL["skills"] += 1
+    # Both install paths must work without the other skill or symlinks.
+    check(
+        (SKILLS / "colorblind-friendly/scripts/color_metrics.py").read_bytes()
+        == (SKILLS / "iris/templates/plates/color_metrics.py").read_bytes(),
+        "Sync the neutral color measurements in iris and colorblind-friendly.",
+    )
     folder = ROOT / ".claude-plugin"
     plugin = json.loads((folder / "plugin.json").read_text())
     market = json.loads((folder / "marketplace.json").read_text())

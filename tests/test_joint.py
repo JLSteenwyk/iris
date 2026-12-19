@@ -138,20 +138,20 @@ class JointTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, axis):
                     verify.verify(dest, CSV, SETTINGS)
 
-    def test_color_decisions(self):
-        compare = plate.color_proof.compare
-        self.assertEqual(compare()["choice"], "deep_three")
-        locked = compare(locked="contrast_three")
-        self.assertTrue(locked["review"])
-        self.assertEqual(locked["choice"], "contrast_three")
-        self.assertAlmostEqual(
-            locked["candidates"]["contrast_three"]["views"]["original"]["ratios"][2], 2.13, places=2
-        )
-        self.assertIsNone(compare(alpha=0.08)["choice"])
-        self.assertTrue(compare(background="#101826", locked="deep_three")["review"])
-        self.assertEqual(compare(use="text")["minimum"], 4.5)
-        with self.assertRaisesRegex(ValueError, "opaque"):
-            compare(background="none")
+    def test_named_mapping_stays_fixed(self):
+        root = self.render(palette="contrast_three")
+        report = json.loads((root / "colors.json").read_text())
+        self.assertEqual(report["choice"], "contrast_three")
+        self.assertEqual(list(report["candidates"]), ["contrast_three"])
+        # Only two groups were drawn. The unused gold slot must not trigger a warning.
+        self.assertFalse(report["review"])
+        self.assertEqual(read(root / "183")["palette"], "contrast_three")
+
+    def test_no_palette_ranking_for_new_data(self):
+        root = self.render()
+        report = json.loads((root / "colors.json").read_text())
+        self.assertEqual(list(report["candidates"]), ["deep_three"])
+        self.assertEqual(report["choice"], read(root / "183")["palette"])
 
 
 if __name__ == "__main__":

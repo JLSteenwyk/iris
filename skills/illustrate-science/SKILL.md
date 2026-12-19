@@ -23,7 +23,7 @@ Cover the words, inspect the smallest print proof in gray and find the same feat
 
 ## Finish the artwork
 
-Use the requested medium. For editable schematics prefer named SVG groups or a vector-capable drawing script with live labels and a separate leader layer. Respect an existing palette. Default to `ggpubfigs` in R or `pypubfigs` in Python, with neutral context. Compare outlined fills against darker strokes at the intended size. For small categorical marks on white try the collection’s `deep_three` (#041840, #993052, #BD820E). Keep labels dark. Reuse the same outline for a measurement and its enlargement.
+Use the requested medium. For editable schematics prefer named SVG groups or a vector-capable drawing script with live labels and a separate leader layer. Respect an existing palette. Verify that contours and labels remain legible at the intended size. For a colorblind-friendly revision, use `colorblind-friendly` when available. Reuse the same outline for a measurement and its enlargement.
 
 Inspect the saved artifact at intended size and in monochrome. Follow every leader from the text to its visible endpoint. Confirm silhouette recognition without the label, closed fills, overlap order, number and placement of parts, and any calibrated distances. Distinguish the reference, the reconstruction and the unmeasured conventions in the caption. Include source credits and editable artwork. For publication check the venue's illustration and AI rules before producing final art.
 

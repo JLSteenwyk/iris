@@ -69,6 +69,9 @@
       button:hover {
         background: #e7efff;
       }
+      label[hidden] {
+        display: none;
+      }
       label {
         display: flex;
         gap: 8px;
@@ -1703,6 +1706,7 @@
       const palette=$("palette"),vision=$("vision");
       for(const key of Object.keys(data.proofs)) palette.add(new Option(key.replaceAll("_"," "),key));
       palette.value=data.palette;
+      if (palette.options.length === 1) palette.closest("label").hidden = true;
       for(const [i,key] of Object.keys(data.proofs[data.palette]).entries()){
         vision.add(new Option(["Original","Gray","Protan","Deutan","Tritan"][i],key));
       }

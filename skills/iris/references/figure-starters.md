@@ -15,7 +15,7 @@ python -m pip install -r "$S/requirements.txt"
 python "$S/scripts/figures.py" paired --journal nature --width-mm 89 --out first-proof
 ```
 
-On Windows use `py -3.12 -m venv .venv` and `.venv\Scripts\python.exe` in place of `python`. Paths can contain spaces when quoted. The renderer uses a noninteractive backend. The examples need no downloaded study data. See [palette setup](style.md) for native R. First check the actual project dependencies.
+On Windows use `py -3.12 -m venv .venv` and `.venv\Scripts\python.exe` in place of `python`. Paths can contain spaces when quoted. The renderer uses a noninteractive backend. The examples need no downloaded study data. See [package setup](style.md#setup) for native R. First check the actual project dependencies.
 
 Open `first-proof/figure.pdf` at its intended size. Look at the incomplete unit, the counts and the direction of the difference. Compare `units.csv` with `records.csv`. The SVG has editable text and named groups. Every generated folder is new. Use another name for revisions.
 

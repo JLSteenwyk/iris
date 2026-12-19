@@ -7,10 +7,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "scripts"))
 sys.path.insert(0, str(HERE.parent / "plates"))
-import color_proof
 import figures as fg
 import reader
 from canvas import Canvas, Style, palette, require
+from color_metrics import measure
 from keys import anatomy
 from pairs import group, load, select
 from plot import chart, legend, table
@@ -27,8 +27,26 @@ def build(out, args):
     axes, rows, omitted = load(source, cfg, example)
     chosen, ties, unresolved = select(rows, args.id)
     focus = [r.key for r in chosen]
-    proof = color_proof.compare(size=2.2, locked=args.palette)
-    family = proof["choice"]
+    # Fixed plot style. Only the unlocked teaching example has a palette switcher.
+    family = args.palette or "deep_three"
+    names = [family]
+    if args.data is None and args.palette is None:
+        names = ["contrast_three", family, "ink_pine_teal", "muted_nine", "ito_seven"]
+    checks = {name: measure(name, "#ffffff", 1) for name in names}
+    proof = {
+        "use": "point",
+        "size_pt": 2.2,
+        "background": "#ffffff",
+        "alpha": 1,
+        "minimum": 3,
+        "locked": args.palette,
+        "choice": family,
+        "review": any(
+            min(view["ratios"][:len(cfg["groups"])]) < 3
+            for view in checks[family]["views"].values()
+        ),
+        "candidates": checks,
+    }
     colors = palette(family)
     labels = cfg["groups"]
     inks = {k: (i, colors[i]) for i, k in enumerate(labels)}
@@ -153,7 +171,7 @@ def main():
     cli.add_argument("--out", type=Path, required=True)
     cli.add_argument("--width", nargs="+", choices=[89, 183], type=int)
     cli.add_argument("--id", help="Select the first-view position containing this stable ID.")
-    cli.add_argument("--palette", help="Lock a palette instead of choosing by mark size.")
+    cli.add_argument("--palette", help="Use this named palette for the print and interactive views.")
     cli.add_argument(
         "--focus",
         action="store_true",

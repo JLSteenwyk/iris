@@ -83,6 +83,7 @@ def build(dest):
         run(ATLAS.parent / "three-studies/check.py")
         run(Path("tests/test_exports.py"))
         run(Path("tests/test_joint.py"))
+        run(Path("tests/test_colors.py"))
         landing = kit / "Start-here.html"
         shutil.copyfile(kit / ATLAS / "start.html.in", landing)
         for url in re.findall(r'(?:href|src)="([^"]+)"', landing.read_text(encoding="utf-8")):

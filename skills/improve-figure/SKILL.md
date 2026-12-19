@@ -13,7 +13,7 @@ Use source code and original measurements if available. For an editable vector, 
 
 - Fix false readings first. Separate proposals from outcomes, restore a missing condition, expose a truncated domain, align units or identify an ambiguous denominator.
 - Recover the decisive comparison. Move a legend into a quiet area near the marks, bring the control next to its treatment, replace a long connector with shared row alignment, or show the relevant individual cases. Explain any change in aggregation.
-- Resolve crowding at placement. Recompose columns, shorten repetitive labels, split details into a keyed inset, then consider typographic adjustments. Preserve calibrated image scales and necessary context. Apply the existing named palette. Where none exists use `ggpubfigs` or `pypubfigs` with a second encoding.
+- Resolve crowding at placement. Recompose columns, shorten repetitive labels, split details into a keyed inset, then consider typographic adjustments. Preserve calibrated image scales and necessary context. Preserve the existing mapping and check it with a second encoding. Use `colorblind-friendly` for a color vision accessibility pass.
 - Update the caption, accessible description and panel references. Re-render the smallest intended placement in grayscale and color. Check that exposed exceptions are still visible and that no labels cover points.
 
 Compare the old and new exports, using both a visual difference and a record-level reconciliation. A changed page size can move every pixel without changing a value. A one-character minus sign can reverse a result. For each difference decide whether it was requested, a necessary consequence, or unintended. Fix unintended differences.

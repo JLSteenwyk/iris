@@ -4,7 +4,7 @@
 
 **Make a figure a reader can check.** Start from a measurement, draw the relevant anatomy, show the individual observations and follow the result back to its source.
 
-[Explore all 16 skills](https://jlsteenwyk.com/iris/) · [Install](#install) · [Download the offline kit or skills only](https://github.com/JLSteenwyk/iris/releases/latest) · [Get 22 editable projects](examples/scientific-plotting/atlas/editable-projects.zip)
+[Explore all 17 skills](https://jlsteenwyk.com/iris/) · [Install](#install) · [Download the offline kit or skills only](https://github.com/JLSteenwyk/iris/releases/latest) · [Get 22 editable projects](examples/scientific-plotting/atlas/editable-projects.zip)
 
 [![The pooled association between penguin bill length and depth is negative. It is positive within each of three species, identified by shape and original schematic portraits.](examples/graphical-abstract/figure.png)](examples/graphical-abstract/)
 
@@ -18,7 +18,7 @@ Use the [Skills CLI](https://github.com/vercel-labs/skills) in your project to s
 npx skills@latest add JLSteenwyk/iris
 ```
 
-To install only the main skill, append `--skill iris`. Use `/iris` in Claude Code or `$iris` in Codex after a direct skill install. The full set includes 15 specialist skills.
+To install only the main skill, append `--skill iris`. Use `/iris` in Claude Code or `$iris` in Codex after a direct skill install. The full set includes 16 specialist skills. To install only the color accessibility skill, use `--skill colorblind-friendly`.
 
 Alternatively, install the plugin in **Claude Code** by running these two commands in order.
 
@@ -42,6 +42,7 @@ The main skill works on its own. Use a specialist when a particular step needs m
 | I want to… | Skill | Worked example |
 |---|---|---|
 | Build a scientific figure from data | [iris](skills/iris/SKILL.md) | [15 pairs of seedlings](https://jlsteenwyk.com/iris/iris.html) |
+| Make a figure colorblind-friendly | [colorblind-friendly](skills/colorblind-friendly/SKILL.md) | [Trace two plants at one point](https://jlsteenwyk.com/iris/colorblind-friendly.html) |
 | Draw original anatomy or apparatus | [illustrate-science](skills/illustrate-science/SKILL.md) | [Construct an iris](https://jlsteenwyk.com/iris/illustrate-science.html) |
 | Connect a proposed mechanism to a test | [integrate-evidence](skills/integrate-evidence/SKILL.md) | [Find the decisive control](https://jlsteenwyk.com/iris/integrate-evidence.html) |
 | Reveal ties, repeated units and gaps | [show-individuals](skills/show-individuals/SKILL.md) | [150 flowers at 123 positions](https://jlsteenwyk.com/iris/show-individuals.html) |
@@ -68,9 +69,9 @@ The main skill works on its own. Use a specialist when a particular step needs m
 |---|---|
 | [![A botanical key with leaders attached to a petal and a sepal.](docs/images/flower-680.webp)](examples/comparisons/) | [![Venus rotates backward. The infographic relates three positions of a marked spot to a mean solar day of 116.8 Earth days.](docs/images/infographic-figure-680.webp)](examples/infographic/) |
 
-The illustrated cases use original drawings, measured geometry where available and the [ggpubfigs and pypubfigs palette system](skills/iris/references/style.md). The [composition guide](skills/iris/references/illustrated-series.md) explains how to borrow reading strategies from a figure reference and build new artwork from the study itself.
+The illustrated cases use original drawings, measured geometry where available and the [ggpubfigs and pypubfigs themes](skills/iris/references/style.md). The [composition guide](skills/iris/references/illustrated-series.md) explains how to borrow reading strategies from a figure reference and build new artwork from the study itself.
 
-The [figure examples](examples/scientific-plotting/) use navy, berry and ochre for small categorical marks. In the [plant time series](examples/scientific-plotting/atlas/proofs/time-183.pdf), ink and teal distinguish individual measurements from the median, while pine identifies the drawings. The [editable projects](examples/scientific-plotting/atlas/) include the color and symbol assignments for each proof.
+Iris preserves the colors in your figure. To make it readable without relying on color alone, use `$colorblind-friendly` in Codex or `/colorblind-friendly` in a direct Claude Code install. [Compare the original and revised curves](https://jlsteenwyk.com/iris/vision/index.html) or [review a saved figure](skills/colorblind-friendly/SKILL.md) in grayscale and three simulated color vision views.
 
 ## Rebuild a first figure
 

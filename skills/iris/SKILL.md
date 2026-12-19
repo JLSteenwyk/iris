@@ -1,6 +1,6 @@
 ---
 name: iris
-description: Draw scientific plots, distributions and publication figures from measurements using R or Python with ggpubfigs or pypubfigs. Use for a chart, plotting code, palette choice or rendering a research figure from data. Includes the shared renderer, templates and verification tools for Iris.
+description: Draw scientific plots, distributions and publication figures from measurements using R or Python with ggpubfigs or pypubfigs. Use for a chart, plotting code or rendering a research figure from data. Includes the shared renderer, templates and verification tools for Iris.
 ---
 
 # Iris
@@ -13,7 +13,7 @@ Inspect the actual records, images and annotations. Identify the independent uni
 
 For publication or substantive critique, use [Evidence review](references/evidence-review.md) and [Review the finished proof](references/proof-review.md). Identify the most plausible alternative reading and make a decisive check visible when the evidence permits. For a named journal or submission, read [Journal preparation](references/journals.md) **before drawing**. Confirm the article type, stage, placement and artwork policy. Account separately for primary images, data graphics and AI-assisted schematics. Preserve a data-only alternative when needed.
 
-- **Plot alone.** When labels explain the measurement, give the data the space. Honor simple requests such as a histogram or palette change.
+- **Plot alone.** When labels explain the measurement, give the data the space. Honor simple requests such as a histogram or an explicit style change.
 - **Illustration alone.** For an organism, structure, process or graphical abstract, construct an original drawing around the distinguishing anatomy and relationships. Identify conjecture and schematic scale. Use [Biological illustration](references/illustration.md).
 - **Illustration with data.** Identify the feature the reader must recognize, then design the drawing and plot together. Show where the measurement comes from, repeat its identifying detail at the data, and preserve a route back to one observation. Use [Biological illustration](references/illustration.md) for drawing and [Cartoons and evidence](references/cartoons.md) for composition.
 - **When axes describe different parts, or several rows share a point.** Use [illustrated axes and joint plots](references/joint-plots.md) for the Arc-style layout. Draw a whole subject, a part and an axis key. Compute the plot and both count margins from the same IDs. Trace any point or bar to every contributing record and back. Run `python templates/joint/plate.py --out iris-proof` for two print widths and an offline reader.
@@ -28,7 +28,7 @@ For publication or substantive critique, use [Evidence review](references/eviden
 2. Draw the relevant view of this subject. Build the silhouette, internal landmarks and local detail from the supplied evidence or checked references. Write a reusable drawing function. Use its landmarks to attach leaders, measurement brackets, insets or simplified copies. Keep corresponding features aligned across views. Distinguish scaled geometry from schematic context.
 3. Preserve individual variation. Build marks, illustrations, counts and summaries from the same keyed records. Show exceptions, ties, missingness and important controls. If a point or interval end appears to touch a consequential threshold at print size, preserve its position and state the comparison with adequate precision. Put values or denominators where they help the reader check a comparison.
 4. Distinguish observation from inference locally. For example, draw measured forms solid and proposed products dashed with a nearby explanation. Give every arrow a defined direction or operation. Use undirected links for paired observations.
-5. Use **ggpubfigs** in R or **pypubfigs** in Python for both art and data. Preserve named mappings. For new work use `theme_simple()` and [choose ink by task, mark size and background](references/style.md#choose-color-for-the-mark). For a new three-group plot on white try `deep_three` for small points or thin lines, and `contrast_three` with defined edges for larger fills. Use one accent against gray to locate an individual. Keep scales for ordered quantities separate. Use neutral ink for text and scaffolding. Reinforce color with shape, position, pattern or labels. See [Style and attribution](references/style.md) for installation, continuous scales, themes and citations.
+5. Use **ggpubfigs** in R or **pypubfigs** in Python. Start with `theme_simple()` for new work. Apply specified colors and preserve existing group mappings. Keep identities legible through shape, position, pattern or labels. For a requested colorblind-friendly revision or color vision audit, use `colorblind-friendly` when available. Routine plotting works independently. See [Setup, themes and attribution](references/style.md).
 
 | Question | Useful default | Check |
 |---|---|---|

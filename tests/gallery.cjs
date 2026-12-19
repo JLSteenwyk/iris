@@ -360,6 +360,20 @@ async function joint(page, audit) {
   assert(result[1] >= 344);
 }
 
+async function colorReview(page) {
+  await page.goto(base + 'vision/index.html');
+  for (const mode of ['gray', 'protanomaly', 'deuteranomaly', 'tritanomaly', 'original']) {
+    await page.locator('[data-mode="' + mode + '"]').click();
+    const loaded = await page.locator('figure img').evaluateAll(async (images) => {
+      await Promise.all(images.map((image) => image.decode()));
+      return images.map((image) => image.getAttribute('src'));
+    });
+    assert.deepEqual(loaded, ['before-' + mode + '.png', 'after-' + mode + '.png']);
+    assert.equal(await page.locator('[aria-pressed=true]').count(), 1);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  }
+}
+
 async function run() {
   const browser = await chromium.launch({ headless: true });
   try {
@@ -398,6 +412,7 @@ async function run() {
           throw error;
         }
       }
+      await colorReview(page);
       await page.goto(base + 'graphical-abstract.html#trace');
       await visibleTogether(page);
       await page.locator('#record-viewer summary').press('Enter');

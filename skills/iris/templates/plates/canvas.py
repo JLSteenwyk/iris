@@ -11,7 +11,9 @@ from matplotlib import colors, font_manager, patches, rcParams
 from matplotlib import pyplot as plt
 from matplotlib.path import Path as VectorPath
 from matplotlib.textpath import TextToPath
-from pypubfigs import friendly_pal, theme_simple
+from pypubfigs import theme_simple
+
+from color_metrics import palette as palette
 
 PT = 72 / 25.4
 INK, MID, RULE = "#202020", "#444444", "#bbc2c5"
@@ -94,23 +96,6 @@ def tint(c, f):
 
 def shade(c, f=0.65):
     return tuple(f * v for v in colors.to_rgb(c))
-
-
-@lru_cache(maxsize=32)
-def palette(name="contrast_three"):
-    # Local roles are deliberately distinct from the upstream palette names.
-    if name == "deep_three":
-        return ("#041840", "#993052", "#bd820e")
-    if name == "ink_pine_teal":
-        return tuple(palette("glasbey_twelve")[i] for i in (3, 5, 11))
-    try:
-        result = friendly_pal(name)
-        require(
-            isinstance(result, (list, tuple, np.ndarray)) and len(result) > 0, "Unknown palette."
-        )
-        return tuple(colors.to_hex(c) for c in result)
-    except (KeyError, ValueError, TypeError, AttributeError, IndexError):
-        raise ValueError(f"Choose a pypubfigs palette, deep_three or ink_pine_teal, got {name!r}.") from None
 
 
 @lru_cache(maxsize=1024)
