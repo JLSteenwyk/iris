@@ -23,7 +23,7 @@ node tests/gallery.cjs
 
 The default test runs with the network disabled in fresh headless Chromium contexts. To exercise the published pages instead, run `node tests/gallery.cjs https://jlsteenwyk.com/scientific-visualization-skills/` against the corresponding checkout.
 
-The test covers all 16 cases at five viewport widths. It switches 34 views, opens the detail viewer, checks local links or the online clipboard, and exercises filters and keyboard controls. It checks each of the 344 penguin rows against the CSV and reconstructs the selected point locations from the axes. It also counts the 123 keyboard targets in the iris SVG. An axe-core scan runs at desktop width. Review screenshots, actual-size exports, reading order and assistive technology behavior separately. These checks cannot establish accessibility or comprehension on their own.
+The test covers all 16 cases at five viewport widths. It switches 34 views, opens the detail viewer, checks local links or the online clipboard, and exercises filters and keyboard controls. It checks each of the 344 penguin rows against the CSV and reconstructs the selected point locations from the axes. It also counts the 123 keyboard targets in the iris SVG. The landing-page checks exercise the opening sequence, replay, reduced motion, the keyboard magnifier and the 150 records behind the iris inset. An axe-core scan runs at desktop width. Review screenshots, actual-size exports, reading order and assistive technology behavior separately. These checks cannot establish accessibility or comprehension on their own.
 
 ## Research examples
 

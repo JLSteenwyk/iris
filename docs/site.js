@@ -161,3 +161,146 @@ if (typeof viewer.showModal === 'function') {
     if (event.target === viewer) viewer.close();
   });
 }
+
+// Keep the original SVG as the sole source for both the lens and the plate.
+// The unenhanced document already contains the full illustration and every point.
+const drawing = one('.botanical');
+if (drawing) {
+  const plate = one('.plate', drawing);
+  const engraving = one('#iris-engraving', plate);
+  const replay = one('.replay', drawing);
+  const toggle = one('.magnify', drawing);
+  const help = one('#glass-help', drawing);
+  const lens = document.createElementNS(plate.namespaceURI, 'g');
+  lens.setAttribute('aria-hidden', 'true');
+  lens.setAttribute('class', 'glass');
+  lens.innerHTML = `<clipPath id="glass-frame"><circle r="94"/></clipPath>
+    <circle r="99" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/>
+    <g clip-path="url(#glass-frame)"><use href="#iris-engraving"/></g>
+    <circle r="94" fill="none" stroke="var(--ink)" stroke-width=".8"/>`;
+  const detail = one('use', lens);
+  // WebKit dispatches a synthetic mouse click after a touch. Use pointerdown
+  // to distinguish a tap to reposition from a second mouse click to dismiss.
+  let x, y, frame, pointer;
+  const directions = matchMedia('(pointer: coarse)').matches
+    ? 'Tap a point to read its measurements.'
+    : help.textContent;
+  const chart = one('.mini', plate).transform.baseVal.getItem(0).matrix;
+  const zoom = 2.4;
+  const marks = all('.flower-point', plate).map((circle) => ({
+    x: circle.cx.baseVal.value + chart.e,
+    y: circle.cy.baseVal.value + chart.f,
+    message: one('title', circle).textContent,
+    shared: circle.dataset.ids === '073 124',
+  }));
+  const shared = marks.find((item) => item.shared);
+  const marker = document.createElementNS(plate.namespaceURI, 'circle');
+  marker.setAttribute('class', 'reading');
+  marker.setAttribute('r', 6);
+  lens.append(marker);
+  function read(x, y) {
+    let nearest,
+      limit = 9;
+    if (x > 445 && y > 380)
+      for (const mark of marks) {
+        const distance = Math.hypot(mark.x - x, mark.y - y);
+        if (distance < limit) {
+          limit = distance;
+          nearest = mark;
+        }
+      }
+    marker.style.display = nearest ? '' : 'none';
+    if (nearest) {
+      marker.setAttribute('cx', zoom * (nearest.x - x));
+      marker.setAttribute('cy', zoom * (nearest.y - y));
+    }
+    const message = nearest ? nearest.message : directions;
+    if (help.textContent !== message) help.textContent = message;
+  }
+  const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+  function place(px, py) {
+    x = clamp(px, 0, 680);
+    y = clamp(py, 0, 578);
+    read(x, y);
+    // Clamp the rim to the viewBox while keeping the subject under the lens.
+    const cx = clamp(x, 100, 580),
+      cy = clamp(y, 100, 478);
+    lens.setAttribute('transform', 'translate(' + cx + ' ' + cy + ')');
+    detail.setAttribute('transform', 'scale(' + zoom + ') translate(' + -x + ' ' + -y + ')');
+  }
+  function follow(event) {
+    if (!lens.isConnected) return;
+    const pt = new DOMPoint(event.clientX, event.clientY).matrixTransform(
+      plate.getScreenCTM().inverse(),
+    );
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => place(pt.x, pt.y));
+  }
+  function magnify(on) {
+    toggle.setAttribute('aria-pressed', String(on));
+    toggle.title = on ? 'Close magnifier' : 'Magnify illustration';
+    drawing.classList.toggle('examining', on);
+    help.hidden = !on;
+    if (on) {
+      engraving.classList.add('still');
+      plate.append(lens);
+      place(305, 232);
+    } else {
+      cancelAnimationFrame(frame);
+      lens.remove();
+    }
+  }
+  toggle.hidden = replay.hidden = false;
+  drawing.classList.add('interactive');
+  toggle.addEventListener('click', () => {
+    magnify(!lens.isConnected);
+    toggle.focus({ preventScroll: true });
+  });
+  plate.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'touch') follow(e);
+  });
+  plate.addEventListener('pointerdown', (e) => {
+    pointer = e.pointerType;
+  });
+  plate.addEventListener('mousedown', (e) => e.preventDefault());
+  plate.addEventListener('click', (e) => {
+    if (lens.isConnected && pointer === 'mouse') {
+      magnify(false);
+      return;
+    }
+    if (!lens.isConnected) magnify(true);
+    follow(e);
+    toggle.focus({ preventScroll: true });
+  });
+  toggle.addEventListener('keydown', (e) => {
+    if (lens.isConnected && e.key === 'Home') {
+      e.preventDefault();
+      place(shared.x, shared.y);
+      announce(shared.message);
+      return;
+    }
+    const delta = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!lens.isConnected || !delta) return;
+    e.preventDefault();
+    const step = e.shiftKey ? 2 : 25;
+    const previous = help.textContent;
+    place(x + delta[0] * step, y + delta[1] * step);
+    if (help.textContent !== previous && help.textContent !== directions) announce(help.textContent);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lens.isConnected) magnify(false);
+  });
+  drawing.addEventListener('focusout', (e) => {
+    if (lens.isConnected && e.relatedTarget && !drawing.contains(e.relatedTarget)) magnify(false);
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (lens.isConnected && !drawing.contains(e.target)) magnify(false);
+  });
+  replay.addEventListener('click', () => {
+    magnify(false);
+    drawing.classList.add('reset');
+    engraving.classList.remove('still');
+    void drawing.offsetWidth;
+    drawing.classList.remove('reset');
+  });
+}

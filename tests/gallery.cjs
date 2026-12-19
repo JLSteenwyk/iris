@@ -46,9 +46,84 @@ async function layout(page, audit) {
   }
 }
 
+// Reconstruct the landing plot from the labelled axis ticks and the source
+// table. Exact ties should keep their IDs and share one position.
+async function opening(page) {
+  const table = fs
+    .readFileSync(path.join(project, 'examples/scientific-plotting/iris/iris.csv'), 'utf8')
+    .trim()
+    .split(/\r?\n/)
+    .slice(1)
+    .map((line) => line.split(','));
+  assert.equal(table.length, 150);
+  const dots = await page.evaluate(() => {
+    const positions = [...document.querySelectorAll('.flower-point')];
+    const ticks = [...document.querySelectorAll('.scales text')];
+    function locate(label, axis) {
+      return Number(ticks.find((tick) => tick.textContent === label).getAttribute(axis));
+    }
+    const result = {};
+    for (const dot of positions) {
+      const x = dot.cx.baseVal.value,
+        y = dot.cy.baseVal.value;
+      const petal = 1 + (6 * (x - locate('1', 'x'))) / (locate('7', 'x') - locate('1', 'x'));
+      const sepal = 4 + (4 * (y - locate('4', 'y') + 4)) / (locate('8', 'y') - locate('4', 'y'));
+      for (const id of dot.dataset.ids.split(' ')) {
+        if (id in result) throw Error('Duplicate flower ' + id);
+        result[id] = [petal.toFixed(1), sepal.toFixed(1)];
+      }
+    }
+    return { count: positions.length, measurements: result };
+  });
+  assert.equal(dots.count, 123);
+  assert.equal(Object.keys(dots.measurements).length, 150);
+  for (const [id, , sepal, , petal] of table)
+    assert.deepEqual(dots.measurements[id], [petal, sepal], id);
+  const replay = page.locator('.replay'),
+    glass = page.locator('.magnify');
+  if (page.viewportSize().width === 320) {
+    assert.equal(await replay.isVisible(), false);
+    assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+  } else {
+    await replay.click();
+    const timings = await page.locator('.plate').evaluate((plate) => {
+      const list = plate.getAnimations({ subtree: true });
+      return {
+        dots: list.filter((a) => a.effect.target.matches('.flower-point')).length,
+        bloom: list.some((a) => a.animationName === 'bloom'),
+        end: Math.max(...list.map((a) => a.effect.getComputedTiming().endTime)),
+      };
+    });
+    assert.equal(timings.dots, 123);
+    assert(timings.bloom && timings.end > 0 && timings.end < 3000);
+    await page.waitForFunction(
+      () => !document.querySelector('.plate').getAnimations({ subtree: true }).length,
+    );
+  }
+  await glass.press('Enter');
+  await page.locator('.glass').waitFor();
+  const before = await page.locator('.glass').getAttribute('transform');
+  await glass.press('ArrowLeft');
+  assert.notEqual(await page.locator('.glass').getAttribute('transform'), before);
+  await glass.press('Home');
+  assert.match(await page.locator('#glass-help').textContent(), /073, 124 .*4\.9 cm .*6\.3 cm/);
+  if (page.viewportSize().width === 390) {
+    await glass.press('ArrowLeft');
+    const target = await page.locator('.tie').boundingBox();
+    await page.touchscreen.tap(target.x + target.width / 2, target.y + target.height / 2);
+    await page.waitForFunction(() =>
+      document.querySelector('#glass-help').textContent.includes('073, 124'),
+    );
+  }
+  await glass.press('Escape');
+  assert.equal(await glass.getAttribute('aria-pressed'), 'false');
+  assert.equal(await page.locator('.glass').count(), 0);
+}
+
 async function catalog(page) {
   await page.goto(base + 'index.html');
   await settle(page);
+  await opening(page);
   const links = await page.locator('a.case-link').evaluateAll((els) => els.map((a) => a.href));
   assert.deepEqual(links.slice().sort(), slugs.map((s) => base + s + '.html').sort());
   await page.locator('[data-filter=Check]').click();
@@ -197,7 +272,9 @@ async function casePage(page, slug, audit) {
   await page.locator('[data-mode=claude]').click();
   const code = page.locator('.prompt code');
   assert((await code.textContent()).startsWith('/sciviz:' + slug + ' '));
-  await page.locator('.prompt .copy').click();
+  const copy = page.locator('.prompt .copy');
+  await copy.click();
+  await copy.filter({ hasText: /Copied|Selected/ }).waitFor();
   if (!offline)
     assert.equal(await code.textContent(), await page.evaluate(() => navigator.clipboard.readText()));
   await page.locator('[data-mode=plain]').click();
@@ -211,11 +288,17 @@ async function run() {
   const browser = await chromium.launch({ headless: true });
   try {
     for (const width of [1440, 320, 390, 768, 1024]) {
-      const context = await browser.newContext({ viewport: { width, height: 897 }, offline });
-      if (!offline)
-        await context.grantPermissions(['clipboard-read', 'clipboard-write'], {
-          origin: new URL(base).origin,
-        });
+      const context = await browser.newContext({
+        viewport: { width, height: 897 },
+        offline,
+        reducedMotion: width === 320 ? 'reduce' : 'no-preference',
+        hasTouch: width === 390,
+      });
+      // Use only these isolated pages. A file: URL has no web origin.
+      await context.grantPermissions(
+        ['clipboard-read', 'clipboard-write'],
+        offline ? {} : { origin: new URL(base).origin },
+      );
       const page = await context.newPage();
       const errors = [];
       page.setDefaultTimeout(15000);
@@ -231,7 +314,14 @@ async function run() {
       await catalog(page);
       await layout(page, audit);
       let views = 0;
-      for (const slug of slugs) views += await casePage(page, slug, audit);
+      for (const slug of slugs) {
+        try {
+          views += await casePage(page, slug, audit);
+        } catch (error) {
+          console.error(slug, width, 'px');
+          throw error;
+        }
+      }
       await page.goto(base + 'graphical-abstract.html#trace');
       await visibleTogether(page);
       await page.locator('#record-viewer summary').press('Enter');

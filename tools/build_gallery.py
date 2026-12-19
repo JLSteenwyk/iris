@@ -11,6 +11,7 @@ from xml.etree import ElementTree as ET
 
 import pymupdf
 from cases import CASES
+from frontispiece import plate
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,6 +78,18 @@ def img(view, width=1640, lazy=False):
     return f'<img src="{file}" width="{w}" height="{h}" {loading} decoding="async" alt="{esc(view.alt)}">'
 
 
+def emblem():
+    curves = "".join(
+        f'<ellipse cx="24" cy="15" rx="7" ry="13.4" transform="rotate({i * 22.5} 24 24)"/>'
+        for i in range(16)
+    )
+    return f'<svg class="emblem" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">{curves}</svg>'
+
+
+ARROW = '<svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15m-6.5-6.5L17 10l-6.5 6.5"/></svg>'
+GITHUB = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.78-.25.78-.55v-2.17c-3.22.71-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.26.74-1.55-2.58-.3-5.29-1.3-5.29-5.76 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.48.11-3.09 0 0 .97-.31 3.19 1.19a11.1 11.1 0 0 1 5.79 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.61.23 2.8.12 3.09a4.55 4.55 0 0 1 1.19 3.12c0 4.47-2.72 5.46-5.31 5.75.42.36.79 1.08.79 2.18v3.16c0 .3.21.66.8.55A11.6 11.6 0 0 0 12 .7Z"/></svg>'
+
+
 def shell(title, description, content):
     return f"""<!doctype html>
 <html lang="en">
@@ -84,22 +97,30 @@ def shell(title, description, content):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{esc(description)}">
-<meta name="theme-color" content="#f8f7f3">
+<meta name="theme-color" content="#faf9f4">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jlsteenwyk.com/scientific-visualization-skills/images/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scientific Visualization Skills. A blue iris beside a plot of petal and sepal lengths.">
+<meta name="twitter:card" content="summary_large_image">
 <title>{esc(title)}</title>
 <link rel="icon" href="icon.png">
+<link rel="icon" type="image/svg+xml" href="emblem.svg">
 <link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top"><a class="brand" href="index.html"><img width="38" height="38" src="icon.png" alt="">Scientific Visualization</a>
-<nav aria-label="Main"><a href="index.html#skills">Skills</a><a href="index.html#install">Install</a>
-<a href="{GIT}">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<header class="wrap top"><a class="brand" href="index.html">{emblem()}Scientific Visualization</a>
+<nav aria-label="Main"><a class="nav-library" href="index.html#skills">Skills</a><a class="nav-study" href="index.html#study">Case study</a>
+<a class="nav-source" href="{GIT}" aria-label="GitHub">{GITHUB}<span>GitHub</span></a>
+<a class="nav-install" href="index.html#install">Install {ARROW}</a></nav></header>
 <main id="main" class="wrap">{content}</main>
 <footer class="wrap">
-<div><strong>Scientific Visualization Skills</strong><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
+<div><a class="brand" href="index.html">{emblem()}Scientific Visualization Skills</a><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
 <nav aria-label="Resources">{source("CREDITS.md", "Data & credits")}{source("tests/README.md", "Checks")}
 <a href="{GIT}/releases">Releases</a>{source("LICENSE", "MIT")}</nav>
 </footer>
@@ -123,9 +144,9 @@ def copybox(code, desc, kind=""):
 
 def install():
     return f"""<section id="install" class="install">
-<div><span class="eyebrow">Get started</span><h2>Install the skills</h2>
+<div><span class="eyebrow kicker">Get started</span><h2>Install the skills</h2>
 <p>Choose the skills you need or install all {len(CASES)}. Already use the plotting skill from science-skills? Keep one active copy per assistant.</p>
-<a class="textlink" href="{RELEASE}">Get the offline kit <span aria-hidden="true">↓</span></a></div>
+<a class="textlink" href="{RELEASE}">Get the offline kit {ARROW}</a></div>
 <div class="setup">
 <h3>Skills CLI</h3>
 {copybox(COMMAND, "Skills CLI command")}
@@ -142,9 +163,9 @@ def card(case, i):
     cover = case.views[{"figure-series": 0, "prototype-figure": 1}.get(slug, -1)]
     keys = f"{slug} {case.title} {case.brief} {case.tag} {case.question} {case.finding} {case.verify} {cover.alt}"
     return f"""<li data-section="{case.section}" data-search="{esc(keys)}">
-<a href="{slug}.html" class="case-link"><div class="thumbnail">{img(cover, 680, True)}</div>
+<a href="{slug}.html" class="case-link"><div class="thumbnail">{img(cover, 680, True)}<span class="enter">{ARROW}</span></div>
 <div class="meta"><span>{i + 1:02d} &nbsp; / &nbsp; {case.section}</span><span>{esc(case.tag)}</span></div>
-<h3>{esc(case.title)} <span aria-hidden="true">↗</span></h3><p>{esc(case.brief)}</p></a></li>"""
+<h3>{esc(case.title)}</h3><p>{esc(case.brief)}</p></a></li>"""
 
 
 def panel(case, start, label, hero=False):
@@ -183,23 +204,36 @@ def index():
         "Scientific Visualization Skills",
         "Agent skills for scientific plotting, illustration, graphical abstracts and infographics. Explore worked comparisons and trace figures to their data.",
         f"""
-<section class="hero">
-<div class="intro"><span class="eyebrow">A field guide for researchers</span>
-<h1>Scientific <br>visualization <br><em>skills</em></h1>
-<p>Draw the specimen, show the individual observations and check the result against the data.</p>
-<div class="actions"><a class="primary" href="#skills">Explore {len(CASES)} skills <span aria-hidden="true">↓</span></a><a class="textlink" href="#install">Install</a></div>
+<section class="hero" aria-labelledby="title">
+<div class="intro">
+<span class="eyebrow kicker">For Codex &amp; Claude Code</span>
+<h1 id="title"><span>Scientific</span> <em>visualization</em> <span>skills</span></h1>
+<p>Create scientific figures, illustrations and graphical abstracts with {len(CASES)} open-source AI skills.</p>
+<div class="actions"><a class="primary" href="#skills">Explore skills {ARROW}</a><a class="textlink" href="#install">How to install {ARROW}</a></div>
 </div>
-<div>{panel(c, 2, "Graphical abstract", True)}
-<div class="feature-caption"><p>The pooled trend reverses within every species.</p><a href="{c.slug}.html">See the study <span aria-hidden="true">→</span></a></div>
+<div class="botanical">
+{plate()}
+<div class="plate-key"><span class="eyebrow">Fig. 01</span><a href="show-individuals.html" aria-label="See the iris data and flower measurements"><i>Iris</i> {ARROW}</a></div>
+<div class="plate-tools">
+<button hidden class="magnify" type="button" aria-label="Magnify illustration" aria-describedby="lens-keys" title="Magnify illustration" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="10" cy="10" r="6.9"/><path d="M15 15l6 6M6.5 10h7M10 6.5v7"/></svg></button>
+<button hidden class="replay" type="button" aria-label="Replay illustration" title="Replay illustration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="18" height="18" stroke-width="1.6" aria-hidden="true"><path d="M4.5 9A8 8 0 1 1 5 16M4 3v6.5h6.5"/></svg></button>
 </div>
-</section>
-<section id="skills"><div class="catalog-title"><div><span class="eyebrow">Worked examples</span><h2>Choose a skill</h2></div>
-<p>Start with a task, compare the proofs and take a prompt into your own project. <a href="ask-viz.html">Help me choose</a></p></div>
+<span id="lens-keys" class="sr">Use the arrow keys to move. Hold Shift for finer steps. Home finds the two flowers with matching lengths. Escape closes the lens.</span>
+<span id="glass-help" class="glass-help" hidden>Move or tap to inspect. Home finds the ring.</span>
+</div></section>
+<section id="skills"><div class="catalog-title"><h2>Skill library<sup>{len(CASES)}</sup></h2>
+<a class="textlink" href="ask-viz.html">Help me choose {ARROW}</a></div>
 <div class="filters" hidden><div role="group" aria-label="Filter by task">{chips}</div>
 <label class="search"><span class="sr">Search the skill gallery</span><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 15 L21 21" stroke="currentColor" stroke-width="1.7"/></svg>
 <input id="search" type="search" autocomplete="off" placeholder="Search skills or studies"></label></div>
 <p id="empty" hidden>No matching skills. <button type="button" data-reset>Clear filters</button></p>
 <ul class="catalog">{cards}</ul></section>
+<section id="study" class="spotlight">
+<div><span class="eyebrow kicker">Case study &nbsp; / &nbsp; Palmer penguins</span>
+<h2>One dataset, <em>opposite trends.</em></h2>
+<p>Longer bills look shallower when the species are pooled. Within each species, the trend reverses. Compare the three views, then trace an individual penguin across both plots.</p>
+<a class="textlink" href="{c.slug}.html#trace">Explore the study {ARROW}</a></div>
+{panel(c, 2, "Graphical abstract", True)}</section>
 {install()}""",
     )
 
@@ -306,6 +340,12 @@ def main():
         raise SystemExit("Missing or extra gallery entry.")
     (OUT / "images").mkdir(parents=True, exist_ok=True)
     (OUT / ".nojekyll").touch()
+    icon = (
+        emblem()
+        .replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')
+        .replace('stroke="currentColor"', 'stroke="#1b47ae"')
+    )
+    (OUT / "emblem.svg").write_text(icon + "\n", encoding="utf-8")
     shutil.copyfile(ROOT / IRIS, OUT / "iris.svg")
     (OUT / "index.html").write_text(index(), encoding="utf-8")
     for i, c in enumerate(CASES):
