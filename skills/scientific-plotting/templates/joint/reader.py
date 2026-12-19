@@ -1,5 +1,6 @@
 """Extract the actual plot groups from the printed proof. No second plot implementation."""
 
+import base64
 import json
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -63,6 +64,10 @@ def write(out, meta, example, proof):
         .replace("&", r"\u0026")
     )
     template = Path(__file__).with_name("reader.html").read_text(encoding="utf-8")
+    # Keep the viewer portable and the publication artwork independent of the app icon.
+    icon = Path(__file__).resolve().parents[2] / "assets/iris-small.svg"
+    uri = "data:image/svg+xml;base64," + base64.b64encode(icon.read_bytes()).decode("ascii")
+    template = template.replace("@IRIS_ICON@", uri)
     (out / "index.html").write_text(
         template.replace("@PLOTS@", "".join(plots)).replace("@DATA@", encoded),
         encoding="utf-8",

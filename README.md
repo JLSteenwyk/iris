@@ -1,4 +1,4 @@
-# Scientific Visualization Skills
+# <picture><source media="(prefers-color-scheme: dark)" srcset="brand/iris-dark.svg"><img src="brand/iris.svg" width="44" height="44" align="absmiddle" alt=""></picture> Scientific Visualization Skills
 
 **Make a figure a reader can check.** Start from a measurement, draw the relevant anatomy, show the individual observations and follow the result back to its source.
 
@@ -84,5 +84,7 @@ Open `first-proof/figure.pdf`. The example is simulated. Find plant L2 at day fi
 [Journal checks](skills/scientific-plotting/references/journals.md) cover technical properties such as dimensions, type, fonts and resolution. Check the current venue’s rules, scientific interpretation, permissions and AI disclosure separately. The Cell profile is provisional. These examples have not undergone human comprehension testing or editorial clearance.
 
 ## Credits and license
+
+The blue iris is the official logo of Scientific Visualization Skills. [Get the logo](brand/) in SVG and PNG, including small and dark-background versions.
 
 [MIT](LICENSE) covers the original code and skill instructions. Third-party datasets retain their own terms. See [data sources, changes, licenses and AI assistance](CREDITS.md) and [software citations](skills/scientific-plotting/references.bib). The organization draws inspiration from [Emil Kowalski’s skills](https://github.com/emilkowalski/skills).

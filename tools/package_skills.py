@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = "JLSteenwyk/scientific-visualization-skills"
 PREFIX = "Scientific-visualization-skills/"
 FILES = (
+    "brand",
     "skills",
     ".claude-plugin",
     "LICENSE",
@@ -41,8 +42,8 @@ def build(path):
             if name == "CREDITS.md":
                 # The compact package omits the gallery and studies. Keep credit links usable.
                 data = re.sub(
-                    r"\]\(examples/",
-                    f"](https://github.com/{REPO}/tree/{commit}/examples/",
+                    r"\]\((examples|docs|tools)/",
+                    rf"](https://github.com/{REPO}/tree/{commit}/\1/",
                     data.decode("utf-8"),
                 ).encode("utf-8")
             if name == "tools/skills-readme.md":

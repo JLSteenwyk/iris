@@ -12,6 +12,7 @@ from xml.etree import ElementTree as ET
 import pymupdf
 from cases import CASES
 from frontispiece import plate
+from icon import build as build_icons
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,14 +79,7 @@ def img(view, width=1640, lazy=False):
     return f'<img src="{file}" width="{w}" height="{h}" {loading} decoding="async" alt="{esc(view.alt)}">'
 
 
-def emblem():
-    curves = "".join(
-        f'<ellipse cx="24" cy="15" rx="7" ry="13.4" transform="rotate({i * 22.5} 24 24)"/>'
-        for i in range(16)
-    )
-    return f'<svg class="emblem" width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">{curves}</svg>'
-
-
+EMBLEM = '<img class="emblem" width="44" height="44" src="iris-logo.svg" alt=""/>'
 ARROW = '<svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10h15m-6.5-6.5L17 10l-6.5 6.5"/></svg>'
 GITHUB = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.78-.25.78-.55v-2.17c-3.22.71-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.26.74-1.55-2.58-.3-5.29-1.3-5.29-5.76 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.48.11-3.09 0 0 .97-.31 3.19 1.19a11.1 11.1 0 0 1 5.79 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.61.23 2.8.12 3.09a4.55 4.55 0 0 1 1.19 3.12c0 4.47-2.72 5.46-5.31 5.75.42.36.79 1.08.79 2.18v3.16c0 .3.21.66.8.55A11.6 11.6 0 0 0 12 .7Z"/></svg>'
 
@@ -107,20 +101,21 @@ def shell(title, description, content):
 <meta property="og:image:alt" content="Scientific Visualization Skills. A blue iris beside a plot of petal and sepal lengths.">
 <meta name="twitter:card" content="summary_large_image">
 <title>{esc(title)}</title>
-<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/svg+xml" href="emblem.svg">
 <link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top"><a class="brand" href="index.html">{emblem()}Scientific Visualization</a>
+<header class="wrap top"><a class="brand" href="index.html">{EMBLEM}Scientific Visualization</a>
 <nav aria-label="Main"><a class="nav-library" href="index.html#skills">Skills</a><a class="nav-study" href="index.html#study">Case study</a>
 <a class="nav-source" href="{GIT}" aria-label="GitHub">{GITHUB}<span>GitHub</span></a>
 <a class="nav-install" href="index.html#install">Install {ARROW}</a></nav></header>
 <main id="main" class="wrap">{content}</main>
 <footer class="wrap">
-<div><a class="brand" href="index.html">{emblem()}Scientific Visualization Skills</a><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
+<div><a class="brand" href="index.html">{EMBLEM}Scientific Visualization Skills</a><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
 <nav aria-label="Resources">{source("CREDITS.md", "Data & credits")}{source("tests/README.md", "Checks")}
 <a href="{GIT}/releases">Releases</a>{source("LICENSE", "MIT")}</nav>
 </footer>
@@ -340,12 +335,7 @@ def main():
         raise SystemExit("Missing or extra gallery entry.")
     (OUT / "images").mkdir(parents=True, exist_ok=True)
     (OUT / ".nojekyll").touch()
-    icon = (
-        emblem()
-        .replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')
-        .replace('stroke="currentColor"', 'stroke="#1b47ae"')
-    )
-    (OUT / "emblem.svg").write_text(icon + "\n", encoding="utf-8")
+    build_icons()
     shutil.copyfile(ROOT / IRIS, OUT / "iris.svg")
     shutil.copyfile(ROOT / "examples/scientific-plotting/iris/joint/index.html", OUT / "joint.html")
     (OUT / "index.html").write_text(index(), encoding="utf-8")

@@ -1,4 +1,4 @@
-# Scientific Visualization Skills
+# <picture><source media="(prefers-color-scheme: dark)" srcset="brand/iris-dark.svg"><img src="brand/iris.svg" width="44" height="44" align="absmiddle" alt=""></picture> Scientific Visualization Skills
 
 This compact edition contains the complete set of skills, including the rendering and review scripts, starter data and plugin manifests. The [illustrated gallery](https://jlsteenwyk.com/scientific-visualization-skills/) has a worked example for each skill. For offline examples, tests and editable projects, use the [full release kit](https://github.com/JLSteenwyk/scientific-visualization-skills/releases/latest).
 

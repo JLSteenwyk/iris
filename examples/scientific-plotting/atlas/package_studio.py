@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[3]
 ATLAS = Path("examples/scientific-plotting/atlas")
 SCRIPTS = Path("skills/scientific-plotting/scripts")
 SOURCES = (
+    "brand",
     "skills",
     ".claude-plugin",
     "examples",

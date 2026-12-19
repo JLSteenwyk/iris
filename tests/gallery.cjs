@@ -28,6 +28,17 @@ async function settle(page) {
 }
 
 async function layout(page, audit) {
+  const marks = page.locator('header img, footer img.emblem');
+  const explorer = page.url().endsWith('/joint.html');
+  assert.equal(await marks.count(), explorer ? 1 : 2);
+  await marks.evaluateAll(async (imgs) => {
+    for (const img of imgs) {
+      await img.decode();
+      const { width, height } = img.getBoundingClientRect();
+      if (Math.abs(width - height) > 0.01 || !width || img.width < 24)
+        throw Error('Iris logo clipped or distorted');
+    }
+  });
   const fits = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   assert(fits, 'Horizontal overflow in ' + page.url());
   if (offline) {

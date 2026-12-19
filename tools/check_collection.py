@@ -1,5 +1,6 @@
 """Validate skill metadata, local resources, pages and project archives offline."""
 
+import base64
 import io
 import json
 import re
@@ -62,6 +63,14 @@ def metadata():
             25 <= len(ui["short_description"]) <= 64 and ui["display_name"], f"{key} UI description"
         )
         check("$" + key in ui["default_prompt"], f"{key} invocation")
+        for field, name in (("icon_small", "iris-small.svg"), ("icon_large", "iris.png")):
+            icon = folder / "assets" / name
+            check(
+                ui.get(field) == f"./assets/{name}"
+                and icon.is_file()
+                and icon.read_bytes() == (SKILLS / "ask-viz/assets" / name).read_bytes(),
+                f"{key} needs its own up-to-date {field} asset",
+            )
         check(key == "ask-viz" or f"`{key}`" in router, f"{key} absent from router")
         check(f"skills/{key}/SKILL.md" in index, f"{key} absent from README")
         check((DOCS / f"{key}.html").is_file(), f"{key} has no page")
@@ -84,6 +93,15 @@ def metadata():
         market["plugins"][0]["name"] == plugin["name"] == "sciviz"
         and market["plugins"][0]["source"] == "./",
         "plugin or marketplace mismatch",
+    )
+    check(
+        (DOCS / "iris-logo.svg").read_bytes() == (ROOT / "brand/iris.svg").read_bytes(),
+        "Rebuild the gallery logo.",
+    )
+    check(
+        (DOCS / "emblem.svg").read_bytes()
+        == (SKILLS / "ask-viz/assets/iris-small.svg").read_bytes(),
+        "Rebuild the favicon.",
     )
     with Image.open(folder / "icon.png") as icon:
         check(
@@ -120,7 +138,7 @@ class Resources(HTMLParser):
                 self.selected.append(attrs["aria-controls"])
         if tag == "figure" and "hidden" not in attrs:
             self.views.append(attrs.get("id"))
-        for key in ("href", "src", "data-local"):
+        for key in ("href", "src", "srcset", "data-local"):
             if attrs.get(key):
                 self.links.append(attrs[key])
         if tag == "img":
@@ -156,7 +174,7 @@ def markdown(file):
 def links():
     pages = {}
     md = []
-    for folder in (ROOT / "skills", ROOT / "examples", ROOT / "tests"):
+    for folder in (ROOT / "brand", ROOT / "skills", ROOT / "examples", ROOT / "tests"):
         md.extend(folder.rglob("*.md"))
     md.extend(ROOT.glob("*.md"))
     for path in md:
@@ -187,9 +205,15 @@ def links():
                 f"{path.name} comparison switch",
             )
         pages[path] = page
+    embedded_icon = "data:image/svg+xml;base64," + base64.b64encode(
+        (DOCS / "emblem.svg").read_bytes()
+    ).decode("ascii")
+    check(pages[DOCS / "joint.html"].links.count(embedded_icon) == 2, "Refresh the explorer logo.")
     TOTAL["documents"] = len(pages)
     for path, info in pages.items():
         for ref in info.links:
+            if path == DOCS / "joint.html" and ref == embedded_icon:
+                continue
             url = urlparse(ref)
             link = unquote(url.path)
             anchor = unquote(url.fragment)

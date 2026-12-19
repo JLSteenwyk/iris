@@ -4,12 +4,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Scientific Visualization Skills · Offline kit</title>
+<link rel="icon" type="image/svg+xml" href="docs/emblem.svg">
 <style>
 *{box-sizing:border-box}html{color-scheme:light}
 body{margin:0; font:16px/1.55 system-ui,-apple-system,sans-serif; color:#172e40; background:#f5f8f8; border-top:5px solid #004488}
 main,footer{width:min(1260px,94%);margin:auto}
 header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:21px 0}
 header{border-bottom:1px solid #c5d4dc}
+header img{vertical-align:middle;margin-right:10px}
 .eyebrow,small{font-size:12px;font-weight:720;text-transform:uppercase;letter-spacing:1.35px;color:#004488}
 header span{font-size:14px;color:#4a6271}
 a{color:#004488;text-underline-offset:3px}
@@ -40,7 +42,7 @@ footer{border-top:1px solid #c5d4dc;margin-top:25px}
 @media(max-width:850px){.lead,.grid{grid-template-columns:1fr;gap:12px}h1{font-size:44px}main,footer{width:91%}h2{font-size:28px}header{padding:13px 0}.lead p{max-width:60ch}article,details{padding:16px}figure{padding:5px}}
 </style>
 <main>
-<header><div class="eyebrow"><a href="docs/index.html">Scientific Visualization Skills</a> &nbsp; / &nbsp; Practice kit</div><span>6 figure families &nbsp; · &nbsp; 11 layouts &nbsp; · &nbsp; 2 print widths</span></header>
+<header><div class="eyebrow"><a href="docs/index.html"><img src="docs/iris-logo.svg" width="36" height="36" alt="">Scientific Visualization Skills</a> &nbsp; / &nbsp; Practice kit</div><span>6 figure families &nbsp; · &nbsp; 11 layouts &nbsp; · &nbsp; 2 print widths</span></header>
 <section class="lead">
 <div>
 <h1>From a measurement to a figure</h1>
