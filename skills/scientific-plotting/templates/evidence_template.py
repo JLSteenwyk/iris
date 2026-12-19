@@ -43,7 +43,7 @@ theme_simple(base_size=8)
 plt.rcParams.update(
     {"savefig.bbox": None, "pdf.fonttype": 42, "svg.fonttype": "none", "axes.linewidth": 0.65}
 )
-included, skipped, cassette = friendly_pal("contrast_three")
+included, skipped, cassette = ("#041840", "#993052", "#bd820e")  # deep_three
 # Expand the panel for longer lists. Split into pages if the journal requires it.
 panel_height = max(35, len(ids) * 35 / 6)
 width, height = 178, 107.4 + panel_height  # millimeters

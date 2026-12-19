@@ -29,7 +29,7 @@ totals <- rowSums(pool)
 cut <- 100 * pool[, 1] / totals
 bars <- data.frame(row = c(2, 1, 2, 1), start = c(0, 0, cut), end = c(cut, 100, 100),
                    form = rep(c("included", "skipped"), each = 2), count = as.vector(pool))
-ink <- setNames(friendly_pal("contrast_three"), c("included", "skipped", "cassette"))
+ink <- setNames(c("#041840", "#993052", "#bd820e"), c("included", "skipped", "cassette"))
 
 # If a bar has a narrow or empty segment, put the counts in a line underneath.
 below <- apply(pool/totals < .06 * (nchar(pool) + 1), 1, any)

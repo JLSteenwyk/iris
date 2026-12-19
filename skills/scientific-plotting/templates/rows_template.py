@@ -12,7 +12,8 @@ from pypubfigs import friendly_pal, theme_simple
 
 # Each row gives worn specimens, all specimens and coated spans in the sketch.
 rows = {"Continuous": (2, 18, [(0, 1)]), "Broken": (7, 12, [(0, .39), (.61, 1)])}
-colors = dict(zip(rows, friendly_pal("contrast_three")))
+ink_pine_teal = [friendly_pal("glasbey_twelve")[i] for i in (3, 5, 11)]
+colors = dict(zip(rows, (ink_pine_teal[0], ink_pine_teal[2])))
 theme_simple(base_size=8)
 plt.rcParams.update({"pdf.fonttype": 42, "svg.fonttype": "none", "savefig.bbox": None})
 fig = plt.figure(figsize=(89/25.4, 34/25.4), facecolor="white")

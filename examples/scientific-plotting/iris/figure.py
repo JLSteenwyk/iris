@@ -17,7 +17,7 @@ from canvas import INK, MID, PT, RULE, Canvas, Style, palette, require, shade, t
 from iris_art import iris
 
 SPECIES = ("Iris setosa", "Iris versicolor", "Iris virginica")
-BLUE, ROSE, GOLD = palette()
+BLUE, ROSE, GOLD = palette("deep_three")
 COLORS = dict(zip(SPECIES, (BLUE, ROSE, GOLD), strict=True))
 SCALE = 5  # printed mm per measured cm in panel c
 

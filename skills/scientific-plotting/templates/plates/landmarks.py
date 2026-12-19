@@ -12,7 +12,7 @@ from canvas import Canvas, Style
 
 
 def draw(folder):
-    style = Style("nature", 89)
+    style = Style("nature", 89, {"roles": figures.example_roles("time")})
     page = Canvas(style, 48)
     green = style.role("plant")[0]
     blade = art.leaf(page, 7, 23, 54, green)

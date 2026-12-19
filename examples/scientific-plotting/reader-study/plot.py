@@ -11,10 +11,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from fish import draw
-from pypubfigs import friendly_pal, theme_simple
+from pypubfigs import theme_simple
 
 HERE = Path(__file__).resolve().parent
-BLUE, ROSE, GOLD = friendly_pal("contrast_three")
+BLUE, ROSE, GOLD = ("#041840", "#993052", "#bd820e")  # deep_three
 INK = "#202020"
 WIDTH, HEIGHT = 178, 82
 

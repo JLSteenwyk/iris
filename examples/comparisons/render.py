@@ -14,15 +14,16 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from pypubfigs import friendly_pal, theme_simple
+from pypubfigs import theme_simple
 
 HERE = Path(__file__).resolve().parent
 BASE = HERE.parent / "scientific-plotting"
 SKILL = HERE.parents[1] / "skills/scientific-plotting"
 sys.path.insert(0, str(SKILL / "scripts"))
 import figures as fg
+from canvas import palette
 
-BLUE, ROSE, GOLD = friendly_pal("contrast_three")
+BLUE, ROSE, GOLD = palette("deep_three")
 INK, MID, PALE = "#172f47", "#445e70", "#d3dce1"
 
 

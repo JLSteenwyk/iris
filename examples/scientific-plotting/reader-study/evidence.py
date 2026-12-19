@@ -68,13 +68,13 @@ def checks(folder):
             add(
                 f"{key} open circle {edge}",
                 "mark",
-                "#004488",
+                "#041840",
                 [x + dx - 0.2, y - 1.8, x + dx + 0.2, y + 1.8],
             )
         if row["observer_2_mm"] == "NA":
             delta = "NA"
-            add(f"{key} no triangle", "mark", "#bb5566", [74, y - 2, 129, y + 2], 0)
-            add(f"{key} no square", "mark", "#ddaa33", [131, y - 2, 168, y + 2], 0)
+            add(f"{key} no triangle", "mark", "#993052", [74, y - 2, 129, y + 2], 0)
+            add(f"{key} no square", "mark", "#bd820e", [131, y - 2, 168, y + 2], 0)
             add(f"{key} missing", "alt", f"missing for {key}")
         else:
             two = int(row["observer_2_mm"])
@@ -82,9 +82,9 @@ def checks(folder):
             pairs.append(value)
             delta = f"{value:+}" if value else "0"
             x = raw(two)
-            add(f"{key} triangle", "mark", "#bb5566", [x - 0.25, y - 1.75, x + 0.25, y + 1.75])
+            add(f"{key} triangle", "mark", "#993052", [x - 0.25, y - 1.75, x + 0.25, y + 1.75])
             x = change(value)
-            add(f"{key} difference", "mark", "#ddaa33", [x - 0.3, y - 0.3, x + 0.3, y + 0.6])
+            add(f"{key} difference", "mark", "#bd820e", [x - 0.3, y - 0.3, x + 0.3, y + 0.6])
             if abs(value) == 1:
                 add(f"{key} first label", "pdf", str(one), [75, y - 3.2, 127, y + 3.2], 1)
                 add(f"{key} second label", "pdf", str(two), [75, y - 3.2, 127, y + 3.2], 1)

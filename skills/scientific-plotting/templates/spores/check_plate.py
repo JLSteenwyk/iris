@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from figure_checks import Render, normalize, printed_text  # noqa: E402
 
 DATA = Path(__file__).with_name("simulated.csv")
-COLORS = {"gills": "#004488", "pores": "#bb5566"}
+COLORS = {"gills": "#041840", "pores": "#993052"}
 
 
 def require(ok, reason):
@@ -90,7 +90,7 @@ def read_plate(path, source=DATA):
             [r for r in shapes(width) if math.dist(center(r), center(mark)) < 0.03],
             "highlight for G3 spore 2",
         )
-        require(ring.contains(mark) and ink.visible(ring, "#ddaa33"), "Inspect the highlight.")
+        require(ring.contains(mark) and ink.visible(ring, "#bd820e"), "Inspect the highlight.")
 
     ellipses = [r for r in shapes(0.8) if r.y0 > header and r.x1 < ticks[0]]
     dots = [r for d, r in paths if d["type"] == "f" and r.y0 > header and 10 < r.width < 11]

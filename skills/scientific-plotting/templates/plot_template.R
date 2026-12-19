@@ -52,7 +52,7 @@ pack_points <- function(data, panel_width, limits, diameter, max_height, label_w
   stop("Cannot fit all groups at this width. Increase --width-mm or separate groups on shared scales.")
 }
 
-distribution <- function(df, width=89, ylab="Value", large=FALSE) {
+distribution <- function(df, width=89, ylab="Value", large=FALSE, pal=friendly_pal("ito_seven")) {
   stopifnot(all(c("group","id","value") %in% names(df)))
   if (!is.numeric(df$value) || any(is.infinite(df$value)) || any(is.nan(df$value)))
     stop("Use finite numbers or NA for missing values.")
@@ -64,7 +64,6 @@ distribution <- function(df, width=89, ylab="Value", large=FALSE) {
   x <- df[!is.na(df$value), , drop=FALSE]
   counts <- table(x$group)
   if (!nrow(x) || any(counts==0)) stop("Every displayed group needs an observed value.")
-  pal <- friendly_pal("ito_seven")
   if (length(counts)>length(pal)) stop("Split the groups over panels or use a larger palette.")
   cols <- setNames(pal[seq_along(counts)],levels(x$group))
   domain <- range(x$value)
@@ -142,7 +141,8 @@ run_template <- function(args) {
     df <- read.csv(file, colClasses=c(id="character",group="character"),strip.white=TRUE)
   }
   obj <- distribution(df,width,option("--label",if(is.null(file)) "Simulated growth rate (per hour)" else "Value"),
-                      journal %in% c("science","science-art"))
+                      journal %in% c("science","science-art"),
+                      pal=if (is.null(file)) c("#041840","#993052","#bd820e") else friendly_pal("ito_seven"))
   for (device in c("pdf","png")) {
     if (device=="pdf") {
       maker <- if(capabilities("cairo")) cairo_pdf else pdf

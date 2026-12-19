@@ -11,7 +11,7 @@ stopifnot(all(rows$total > 0), all(rows$worn >= 0), all(rows$worn <= rows$total)
 rows$pct <- 100 * rows$worn / rows$total
 rows$label <- sprintf("%d/%d (%.0f%%)", rows$worn, rows$total, rows$pct)
 rows$y <- rev(seq_len(nrow(rows)))
-colors <- setNames(friendly_pal("contrast_three")[1:2], rows$coating)
+colors <- setNames(friendly_pal("glasbey_twelve")[c(4, 12)], rows$coating)
 
 # Draw the key in the left margin, anchored to the same y positions as the bars.
 # x coordinates below zero are illustrative and outside the quantitative axis.

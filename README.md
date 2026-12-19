@@ -64,6 +64,8 @@ The main skill works on its own. Use a specialist when a particular step needs m
 
 The illustrated cases use original drawings, measured geometry where available and the [ggpubfigs and pypubfigs palette system](skills/scientific-plotting/references/style.md). The [composition guide](skills/scientific-plotting/references/illustrated-series.md) explains how to borrow reading strategies from a figure reference and build new artwork from the study itself.
 
+The [figure examples](examples/scientific-plotting/) use navy, berry and ochre for small categorical marks. In the [plant time series](examples/scientific-plotting/atlas/proofs/time-183.pdf), ink and teal distinguish individual measurements from the median, while pine identifies the drawings. The [editable projects](examples/scientific-plotting/atlas/) include the color and symbol assignments for each proof.
+
 ## Rebuild a first figure
 
 In a checkout or the extracted kit, use Python 3.12 or later. With a fresh virtual environment active, run

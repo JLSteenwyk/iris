@@ -13,9 +13,9 @@ import pymupdf
 HERE = Path(__file__).resolve().parent
 MM = 25.4 / 72
 COLORS = {
-    (0, 68, 136): "Iris setosa",
-    (187, 85, 102): "Iris versicolor",
-    (221, 170, 51): "Iris virginica",
+    (4, 24, 64): "Iris setosa",
+    (153, 48, 82): "Iris versicolor",
+    (189, 130, 14): "Iris virginica",
 }
 
 

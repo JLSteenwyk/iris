@@ -14,8 +14,9 @@ from canvas import Style, allowed, label, require
 EXAMPLE_STYLE = {
     "terms": {"early": "Early", "late": "Late"},
     "roles": {
-        "early": {"palette": "contrast_three", "index": 1, "symbol": "circle"},
-        "late": {"palette": "contrast_three", "index": 2, "symbol": "triangle"},
+        **fg.example_roles("paired"),
+        "early": {"palette": "ink_pine_teal", "index": 1, "symbol": "circle"},
+        "late": {"palette": "ink_pine_teal", "index": 3, "symbol": "triangle"},
     },
     "measures": {"span": {"label": "Leaf span", "unit": "mm", "limits": [6, 24]}},
 }

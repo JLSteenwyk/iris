@@ -14,8 +14,11 @@ from matplotlib.patches import Circle, Polygon, Rectangle, Wedge
 from pypubfigs import friendly_pal, theme_simple
 
 SOURCE = Path(__file__).resolve().parents[1] / "assets" / "venus.csv"
-BLUE, ROSE, GOLD = friendly_pal("contrast_three")
-PAPER, INK, GRAY, SKY = "#fffcf5", "#132f49", "#40566d", "#0b2945"
+# Deep ink on ivory, lighter berry and gold against the dark orbit panel.
+BLUE = "#041840"
+ROSE = friendly_pal("muted_nine")[2]
+GOLD = friendly_pal("contrast_three")[2]
+PAPER, INK, GRAY, SKY = "#fffcf5", "#132f49", "#40566d", BLUE
 LIGHT, NIGHT = "#fff3d4", "#255783"
 YEAR = 365.25  # days per Julian year
 

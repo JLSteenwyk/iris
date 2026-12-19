@@ -1,6 +1,6 @@
 # How much of a leaf’s convex hull does it fill?
 
-Imagine stretching a rubber band around a leaf. The blue area is the recorded leaf mask. Gold fills the spaces between that outline and the taut band. The fraction of the enclosed area occupied by the leaf is called **solidity**.
+Imagine stretching a rubber band around a leaf. The teal area is the recorded leaf mask. Gold fills the spaces between that outline and the taut band. The fraction of the enclosed area occupied by the leaf is called **solidity**.
 
 [Six cases](proof/cases/figure.pdf) · [Companion figure](proof/companion/figure.pdf) · [All 70 measurements](proof/measurements.csv) · [Drawing code](../../../skills/scientific-plotting/templates/leaf-series/plate.py) · [Run the example](#rebuild-the-pair)
 
@@ -49,6 +49,6 @@ python "$L/verify.py" leaf-figures
 
 The [checker](../../../skills/scientific-plotting/templates/leaf-series/verify.py) independently triangulates the hull, measures exported SVG paths including holes, reads the plotted positions from the PDF axes, and checks the printed matrix and rank lines. To check the committed figures, run `python "$L/verify.py" examples/scientific-plotting/leaves/proof`. The [source selection script](prepare.py) can reproduce the inputs from [the UCI archive](https://archive.ics.uci.edu/static/public/288/leaf.zip) with `python examples/scientific-plotting/leaves/prepare.py /path/to/leaf.zip leaf-input`.
 
-The 183 mm figures use the existing `contrast_three` palette, Python 3.12.9, Matplotlib 3.11.2 and pypubfigs 1.2.0. See [software and data citations](../../../skills/scientific-plotting/references.bib). OpenAI Codex assisted with code, layout and review. The checks cover the supplied files. Human reader testing and physical print review remain open.
+The 183 mm figures use the local `deep_three` and `ink_pine_teal` palettes, Python 3.12.9, Matplotlib 3.11.2 and pypubfigs 1.2.0. See [software and data citations](../../../skills/scientific-plotting/references.bib). OpenAI Codex assisted with code, layout and review. The checks cover the supplied files. Human reader testing and physical print review remain open.
 
 [Browse all plotting examples](../)

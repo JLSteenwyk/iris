@@ -17,12 +17,12 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import Circle, Ellipse, Rectangle
 from mushrooms import mushroom, tint
-from pypubfigs import friendly_pal, theme_simple
+from pypubfigs import theme_simple
 
 SAMPLE = ("G3", 2)
 SCALE = 3.1  # drawing units per µm in panel c
 BODIES = [f"{prefix}{i}" for prefix in "GP" for i in range(1, 5)]
-BLUE, ROSE, GOLD = friendly_pal("contrast_three")
+BLUE, ROSE, GOLD = ("#041840", "#993052", "#bd820e")  # deep_three
 COLORS = {"gills": BLUE, "pores": ROSE}
 INK = "0.12"
 RULE = "0.8"

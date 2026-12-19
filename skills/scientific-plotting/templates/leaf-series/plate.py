@@ -31,9 +31,9 @@ from canvas import (
 )
 from series import Box, bracket, end_labels, expansion, tag
 
-BLUE, ROSE, GOLD = palette()
-LEAF = tint(BLUE, 0.48)
-EXTRA = tint(GOLD, 0.63)
+BLUE, ROSE, GOLD = palette("deep_three")
+LEAF = palette("ink_pine_teal")[2]
+EXTRA = tint(GOLD, 0.44)
 GRAY = "#72777a"
 
 
@@ -164,7 +164,7 @@ def cases(p, groups):
     return (
         (
             f"How much of the convex hull does each leaf fill? "
-            f"Six groups of {n} specimens in total. Blue is the foreground of the original binary mask. "
+            f"Six groups of {n} specimens in total. Teal is the foreground of the original binary mask. "
             "Gold shows the area added by the convex hull of all foreground pixel corners. "
             "Each silhouette is fitted independently to show shape. Sizes are not comparable. "
             "Open and solid diamonds identify the lowest and highest observed percentages within each "
@@ -331,7 +331,7 @@ def companion(p, groups):
             "solidity as a fraction. Values are converted to percentages before subtraction. "
             "(b) Horizontal lines span observed mask values. Vertical ticks mark medians on one common scale. "
             "(c) The row code and column number give each specimen ID. Darker shading marks a larger "
-            "absolute difference. Rose is positive and blue negative. Miniatures are normalized for shape. "
+            "absolute difference. Berry is positive and navy negative. Miniatures are normalized for shape. "
             "(d–i) Each line connects one specimen's ranks within its species, using unrounded values and "
             "midranks for ties. Labels identify specimens that changed position. Counts refer to leaves. "
             "The comparison makes no assumption about the algorithm behind the published values."

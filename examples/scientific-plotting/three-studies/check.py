@@ -64,7 +64,7 @@ def iris(paths, pix, index, bucket):
                 assert not item["svg_id"]
         assert selected == marks[label]["ids"]
         assert near(x, ticks[0]) and near(60 * (u - x) / (ticks[-1] - ticks[0]), len(selected))
-        pixel_check(pix, (x + u) / 2, (y + v) / 2, (120, 156, 192))
+        pixel_check(pix, (x + u) / 2, (y + v) / 2, (122, 132, 154))
     assert selected == ["102", "143"]
 
     for row, inner in [(22, rows[72]), (33, rows[123])]:
@@ -106,7 +106,7 @@ def maize(paths, pix, index, bucket):
         points.remove(hit)
         x, y, kind = hit
         assert kind == ("l" if delta < 0 else "c")
-        pixel_check(pix, x, y, (187, 85, 102) if delta < 0 else (0, 68, 136))
+        pixel_check(pix, x, y, (153, 48, 82) if delta < 0 else (4, 24, 64))
         if key == "I-02":
             guides = sorted(
                 (x, y, v)

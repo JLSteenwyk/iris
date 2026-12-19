@@ -1,7 +1,6 @@
 """Validate skill metadata, local resources, pages and project archives offline."""
 
 import base64
-import io
 import json
 import re
 import zipfile
@@ -275,11 +274,23 @@ def archives():
             else:
                 starts = [k for k in names if k.endswith("/START-HERE.txt")]
                 check(len(starts) == 22, "Expected 22 starter projects")
+                styles = {}
                 for guide in starts:
                     directory = guide.rsplit("/", 1)[0]
+                    design = directory.rsplit("-nature", 1)[0]
+                    paper = json.loads(z.read(directory + "/paper.json"))
+                    style = json.loads(z.read(f"{directory}/{paper['style']}"))
+                    roles = style.get("roles", {})
+                    check(
+                        roles and all({"palette", "index", "symbol"} <= r.keys() for r in roles.values()),
+                        f"Missing color or symbol assignments in {directory}",
+                    )
+                    check(
+                        styles.setdefault(design, roles) == roles,
+                        f"Color or symbol assignments differ by width in {design}",
+                    )
                     if not directory.startswith("library-"):
                         check(REPO in z.read(guide).decode("utf-8"), f"Old instructions in {guide}")
-                        paper = json.load(io.BytesIO(z.read(directory + "/paper.json")))
                         for f in paper["figures"]:
                             for key in ("settings", "data"):
                                 check(

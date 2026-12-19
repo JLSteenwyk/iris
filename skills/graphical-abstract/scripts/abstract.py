@@ -14,14 +14,14 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import to_rgb
 from portraits import portrait
-from pypubfigs import friendly_pal, theme_simple
+from pypubfigs import theme_simple
 
 HERE = Path(__file__).resolve().parent
 DEFAULT = HERE.parents[1] / "scientific-plotting/templates/bills/measurements.csv"
 SPECIES = ("Adelie", "Chinstrap", "Gentoo")
 NAMES = ("Adélie", "Chinstrap", "Gentoo")
 SYMBOLS = ("o", "s", "^")
-BLUE, ROSE, GOLD = PALETTE = tuple(friendly_pal("contrast_three"))
+BLUE, ROSE, GOLD = PALETTE = ("#041840", "#993052", "#bd820e")  # deep_three
 INK, GRAY, RULE = "#192d40", "#425869", "#c5cfd5"
 
 
@@ -194,7 +194,7 @@ def figures(groups, stats, total, out, view):
                 facecolor=("#8ca2b2" if pooled else c),
                 edgecolor=("white" if pooled else ink),
                 linewidths=0.29,
-                alpha=0.81,
+                alpha=0.81 if pooled else 1.0,
                 zorder=3,
                 gid=f"observations-{label}",
             )

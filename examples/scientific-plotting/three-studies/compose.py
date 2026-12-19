@@ -34,7 +34,7 @@ from iris import figure as iris
 from plate import silhouette
 from series import Box, case_header
 
-BLUE, ROSE, GOLD = palette()
+BLUE, ROSE, GOLD = palette("deep_three")
 GRAY = "#737c80"
 
 
@@ -347,7 +347,7 @@ def compose(out):
             "(b) The most negative of 15 paired differences, crossed minus self-fertilised. Only tip heights are to scale (0.42 mm per cm). "
             "One pair is shown in a shared pot. Points show all pairs by pot, diamonds for negative values "
             "and dots for positive. Vertical offsets separate close points. (c) Solidity of the two oak leaves "
-            "that exchange ranks. Blue shows the recorded mask, gold the remainder of the convex hull. "
+            "that exchange ranks. Teal shows the recorded mask, gold the remainder of the convex hull. "
             "Ranks use unrounded values. Each line connects the same leaf. "
             "Header drawings are identification keys. Sources are Fisher, UCI Iris (CC BY 4.0), "
             "Darwin (1876), Table XCVII and Silva and Marçal, UCI Leaf (CC BY 4.0)."

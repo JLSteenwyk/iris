@@ -133,9 +133,9 @@ for row, p in labels:
         [abs(z - float(v)) for z, v in zip([h(xc), h(xs), d(b2 if ed > 0 else b1)], [ec, es, ed])]
     )
     name = f"{pot}-{k}"
-    mark(name + " crossed", ph(ec), yy, "#004488")
-    mark(name + " self", ph(es) - 0.765, yy, "#BB5566", 0.2)
-    mark(name + " difference", pd(ed / 2), yy, "#004488" if ed > 0 else "#BB5566", 0.35, 0.35)
+    mark(name + " crossed", ph(ec), yy, "#041840")
+    mark(name + " self", ph(es) - 0.765, yy, "#993052", 0.2)
+    mark(name + " difference", pd(ed / 2), yy, "#041840" if ed > 0 else "#993052", 0.35, 0.35)
 assert seen == set(data)
 for p, m in means.items():
     yy = one(y for x, y, w in words if 59 < x < 64 and y > 23 and w == p)

@@ -4,7 +4,7 @@ Pick a question, open a proof and follow one observation. Every example on this 
 
 **[Download all 22 editable atlas projects](https://github.com/JLSteenwyk/scientific-visualization-skills/raw/refs/heads/main/examples/scientific-plotting/atlas/editable-projects.zip)** · [View the archive in this checkout](editable-projects.zip)
 
-The ZIP contains 11 practice layouts at 89 and 183 mm. Unzip it, pick a folder and open `START-HERE.txt`. The real-data studies and the alternative protein example below have their own inputs.
+The ZIP contains 11 practice layouts at 89 and 183 mm. Unzip it, pick a folder and open `START-HERE.txt`. Each project includes a `style.json` file with the colors and symbols used in the preview. The time, paired and trait examples use `ink_pine_teal`. The other examples use `deep_three` for their main categories. Both sizes of each design use the same assignments. The real-data studies and the alternative protein example below have their own inputs.
 
 **[First proof and input formats](../../../skills/scientific-plotting/references/figure-starters.md)** · **[Editable drawings](../../../skills/scientific-plotting/references/drawing-components.md)** · **[Shared manuscript styles](../../../skills/scientific-plotting/references/manuscripts.md)** · **[Compare designs](../../../skills/scientific-plotting/references/art-direction.md)**
 
@@ -82,7 +82,7 @@ python skills/scientific-plotting/scripts/figures.py mechanism --design integrat
 ```sh
 P=skills/scientific-plotting/templates/plates/inputs
 python skills/scientific-plotting/scripts/figures.py genome \
-  --data "$P/protein.csv" --settings "$P/protein.json" \
+  --data "$P/protein.csv" --settings "$P/protein.json" --style "$P/protein-style.json" \
   --journal nature --width-mm 183 --out protein-example
 ```
 

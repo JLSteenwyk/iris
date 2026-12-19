@@ -21,12 +21,12 @@ import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.pyplot as plt
 import pymupdf
-from pypubfigs import friendly_pal, theme_simple
+from pypubfigs import theme_simple
 
 W, H = 88, 94  # exact page dimensions in mm
 PT_PER_MM = 72 / 25.4
 TARGET = 3.0
-BLUE, ROSE, _ = friendly_pal("contrast_three")
+BLUE, ROSE, _ = ("#041840", "#993052", "#bd820e")  # deep_three
 INK, GREY, RULE = "#19242E", "#55616B", "#CED5DB"
 
 

@@ -2,6 +2,10 @@
 
 Browse the finished figures here. Open a study for the inputs, editable artwork and commands to rebuild it. [Use the skill](../../skills/scientific-plotting/SKILL.md) · [Browse the illustrated atlas](atlas/) · [Download 22 practice projects](https://github.com/JLSteenwyk/scientific-visualization-skills/raw/refs/heads/main/examples/scientific-plotting/atlas/editable-projects.zip)
 
+## How to read the colors
+
+In the [iris study](iris/), navy circles, berry diamonds and ochre squares distinguish three species. The [penguin plots](journals/) reuse the same `deep_three` palette, with a triangle for Chinstrap. In the [leaf study](leaves/), teal marks the measured pixels and pale gold fills the rest of the convex hull. See the [color guide](../../skills/scientific-plotting/references/style.md) for the palette definitions and checks at print size.
+
 ## Three studies on one page
 
 [![Iris flowers with identical lengths, two maize seedlings sharing a pot and two oak leaves that change rank. Each case combines a measurement drawing and a different view of the whole group.](three-studies/proof/figure.png)](three-studies/)
@@ -12,7 +16,7 @@ Read down a column, then check the original observations. Follow [flowers 073 an
 
 [![Six species with actual specimen outlines, gold convex hulls and points for 70 leaves.](leaves/proof/cases/figure.png)](leaves/)
 
-**Find 06-08 in panel b.** Its blue area fills 81.14% of its convex hull. The [companion figure](leaves/proof/companion/figure.pdf) compares that result with the source table, shows each leaf in a matrix and labels the ten leaves that change rank. [Open the study](leaves/) · [Main PDF](leaves/proof/cases/figure.pdf) · [Data](leaves/proof/measurements.csv) · [Code](../../skills/scientific-plotting/templates/leaf-series/plate.py)
+**Find 06-08 in panel b.** Its teal area fills 81.14% of its convex hull. The [companion figure](leaves/proof/companion/figure.pdf) compares that result with the source table, shows each leaf in a matrix and labels the ten leaves that change rank. [Open the study](leaves/) · [Main PDF](leaves/proof/cases/figure.pdf) · [Data](leaves/proof/measurements.csv) · [Code](../../skills/scientific-plotting/templates/leaf-series/plate.py)
 
 ## See two flowers at the same point
 
@@ -74,7 +78,7 @@ Both versions read [simulated.csv](../../skills/scientific-plotting/templates/sp
 
 **Exon 2 inclusion in simulated plant RNA.** (a) A schematic plant identifies two tissues sampled on each of six plants. The open circle marks root and the square marks leaf. (b) Arcs indicate splice junctions. Solid blocks show RNA forms. Dashed outlines indicate hypothetical proteins, assuming an in-frame coding exon. Segment lengths are schematic. (c) Each informative read spans both flanking exons and counts once. The bar widths give percentages and the numbers give counts. Inclusion occurs in 90 of 280 root reads (32%) and 187 of 270 leaf reads (69%). (d) Paired symbols reuse the tissue key. The columns show included reads over total informative reads. P6 has 24/40 (60%) in root and 18/40 (45%) in leaf. The pooled result gives more weight to samples with more reads. Both panels use the same records.
 
-The plant drawing uses the basic root and shoot organization described in [OpenStax Biology 2e](https://openstax.org/books/biology-2e/pages/30-1-the-plant-body). The sample markers are attached to the geometry of the leaf blade and a lateral root. Exon symbols double as the key above the pooled counts. The `contrast_three` palette identifies RNA forms, and the plant uses green from `muted_nine`.
+The plant drawing uses the basic root and shoot organization described in [OpenStax Biology 2e](https://openstax.org/books/biology-2e/pages/30-1-the-plant-body). The sample markers are attached to the geometry of the leaf blade and a lateral root. Exon symbols double as the key above the pooled counts. The local `deep_three` palette identifies RNA forms, and the plant uses green from `muted_nine`.
 
 | Language | Source | Output |
 |---|---|---|
@@ -105,7 +109,7 @@ These previews use the general defaults. For a journal-sized distribution, run e
 | ![R growth rates by treatment](figure_r.png) | ![Python growth rates by treatment](figure_python.png) |
 | [plot_template.R](../../skills/scientific-plotting/templates/plot_template.R) · [PDF](figure_r.pdf) | [plot_template.py](../../skills/scientific-plotting/templates/plot_template.py) · [PDF](figure_python.pdf) |
 
-**Simulated growth rates.** Each group has 20 individual observations. Close points stack beside the box, retaining their measured vertical positions. Boxes span the first and third quartiles with the median marked inside. Whiskers extend to the most extreme observations within 1.5 interquartile ranges of the box. Both versions use `ito_seven`. The random draws differ between languages. The native R PDF device rounds the page to a whole point. Use the reported intended width in the final document.
+**Simulated growth rates.** Each group has 20 individual observations. Close points stack beside the box, retaining their measured vertical positions. Boxes span the first and third quartiles with the median marked inside. Whiskers extend to the most extreme observations within 1.5 interquartile ranges of the box. Both demonstrations use `deep_three`. The random draws differ between languages. The native R PDF device rounds the page to a whole point. Use the reported intended width in the final document.
 
 ## Reproduce the examples
 

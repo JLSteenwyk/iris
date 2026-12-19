@@ -111,6 +111,22 @@ def sample(family):
     return json_file(INPUT / (family + ".json")) if (INPUT / (family + ".json")).exists() else {}
 
 
+def example_roles(family):
+    """Scope the two print palettes to the bundled demonstrations."""
+    if family == "distribution":
+        return {}  # Group colors come from the distribution settings.
+    plant_series = family in ("time", "paired", "traits")
+    name = "ink_pine_teal" if plant_series else "deep_three"
+    slots = (1, 3, 2) if plant_series else (1, 2, 3)
+    roles = {
+        role: {"palette": name, "index": slot}
+        for role, slot in zip(("first", "second", "third"), slots, strict=True)
+    }
+    if plant_series:
+        roles["plant"] = {"palette": name, "index": 2}
+    return roles
+
+
 def matches_example(family, mod, rows):
     """Protect copies of teaching data after CSV export, column mapping or a sort."""
 
@@ -178,6 +194,8 @@ def build(
                 not matches_example(family, mod, rows),
                 "The input matches a bundled simulation. Mark it simulated in settings.",
             )
+    if example and (style is None or isinstance(style, dict) and "roles" not in style):
+        style = {**(style or {}), "roles": example_roles(family)}
     s = Style(journal, width, style)
     p, caption, alt = mod.render(s, rows, opts, assets)
     prefix = "Simulated example. " if simulated else ""

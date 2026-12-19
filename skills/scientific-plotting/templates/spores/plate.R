@@ -15,7 +15,7 @@ sample_body <- "G3"
 sample_spore <- 2
 scale_c <- 3.1  # drawing units per µm in c
 bodies <- c(paste0("G", 1:4), paste0("P", 1:4))
-colors <- setNames(ggpubfigs::friendly_pal("contrast_three"), c("gills", "pores", "focus"))
+colors <- setNames(c("#041840", "#993052", "#bd820e"), c("gills", "pores", "focus"))
 ink <- gray(.12)
 
 records <- function(file) {

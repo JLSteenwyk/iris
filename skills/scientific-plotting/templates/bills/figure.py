@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import colors
 from measurements import DIMS, GROUPS, HERE, SEASONS, SPECIES, estimates, load_data
-from pypubfigs import friendly_pal, theme_simple
+from pypubfigs import theme_simple
 
 PROFILE_FILE = HERE.parents[1] / "references" / "journal-profiles.csv"
 with PROFILE_FILE.open(encoding="utf-8") as handle:
@@ -29,7 +29,8 @@ with PROFILE_FILE.open(encoding="utf-8") as handle:
     }
 
 INK = "#1f1f1f"
-PALETTE = dict(zip(GROUPS, [INK, *friendly_pal("contrast_three")], strict=True))
+DEEP_THREE = ("#041840", "#993052", "#bd820e")
+PALETTE = dict(zip(GROUPS, [INK, *DEEP_THREE], strict=True))
 SHAPES = dict(zip(GROUPS, ["D", "o", "^", "s"], strict=True))
 NAMES = dict(zip(GROUPS, ["Pooled", "Adélie", "Chinstrap", "Gentoo"], strict=True))
 SEASON_LABELS = ["All seasons", "2007–08", "2008–09", "2009–10"]

@@ -13,9 +13,9 @@ def signed(value):
 # reviewed against its own specifications. The first tuple item is the source key.
 KEY = {
     "Pooled": (None, "1f1f1f", "llll"),
-    "Adélie": ("Adelie", "004488", "cccccccc"),
-    "Chinstrap": ("Chinstrap", "bb5566", "lll"),
-    "Gentoo": ("Gentoo", "ddaa33", "re"),
+    "Adélie": ("Adelie", "041840", "cccccccc"),
+    "Chinstrap": ("Chinstrap", "993052", "lll"),
+    "Gentoo": ("Gentoo", "bd820e", "re"),
 }
 SEASONS = {"All seasons": None, "2007–08": "PAL0708", "2008–09": "PAL0809", "2009–10": "PAL0910"}
 

@@ -90,7 +90,7 @@ CASES = [
             ),
         ),
         "The upright and spreading organs overlap. Layering the parts from back to front makes their attachments readable. The labels use named points on the two margins.",
-        "Compare the two rose dots. Their positions survive the change from construction lines to filled artwork. The geometry is schematic and has no physical scale.",
+        "Compare the two berry-colored dots. Their positions survive the change from construction lines to filled artwork. The geometry is schematic and has no physical scale.",
         "Draw an original iris from these botanical references. Identify an upright petal and a spreading sepal. Attach the leaders to the organ margins, group the SVG by structure and say which features are schematic.",
         (
             ("Editable SVG", P + "flower.svg"),

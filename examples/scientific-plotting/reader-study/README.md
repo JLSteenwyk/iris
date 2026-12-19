@@ -41,4 +41,4 @@ This exercise supplies a test design and materials. No human comprehension advan
 
 [test_review.py](test_review.py) covers a concealed pair, changed typography and geometry, missing or altered companion files, metadata-only revisions and reader sheet generation. The deliberately altered copies live in temporary storage.
 
-The figure uses [Matplotlib](https://doi.org/10.1109/MCSE.2007.55) and the `contrast_three` palette and theme from pypubfigs, [Steenwyk and Rokas (2021)](https://doi.org/10.1128/MRA.00871-21). OpenAI Codex (GPT-6) assisted with the simulated records, drawing, analysis, code and pilot readings. Confirm artwork eligibility and disclosures before adapting a figure for submission.
+The figure uses [Matplotlib](https://doi.org/10.1109/MCSE.2007.55) and the local `deep_three` palette and a theme from pypubfigs, [Steenwyk and Rokas (2021)](https://doi.org/10.1128/MRA.00871-21). OpenAI Codex (GPT-6) assisted with the simulated records, drawing, analysis, code and pilot readings. Confirm artwork eligibility and disclosures before adapting a figure for submission.

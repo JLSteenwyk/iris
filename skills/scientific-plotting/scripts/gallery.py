@@ -73,7 +73,12 @@ def starter(folder, m, label):
         )
     project = {"title": label, "journal": m["journal"], "style": "style.json", "figures": [spec]}
     files["paper.json"] = json.dumps(project, indent=2, ensure_ascii=False) + "\n"
-    files["style.json"] = "{}\n"
+    # A downloaded project supplies its own CSV, so save the roles used in this proof.
+    roles = {
+        key: {field: spec[field] for field in ("palette", "index", "symbol")}
+        for key, spec in m["style"]["roles"].items()
+    }
+    files["style.json"] = json.dumps({"roles": roles}, indent=2, ensure_ascii=False) + "\n"
     files["START-HERE.txt"] = f"""{label} | {m["width_mm"]:g} mm
 
 {use}

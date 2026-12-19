@@ -26,7 +26,7 @@ from matplotlib.colors import to_hex, to_rgb
 from matplotlib.patches import Circle, Ellipse, PathPatch, Polygon, Rectangle
 from matplotlib.path import Path as Bezier
 from matplotlib.textpath import TextPath
-from pypubfigs import friendly_pal, theme_simple
+from pypubfigs import theme_simple
 
 theme_simple()
 mpl.rcParams.update(
@@ -44,7 +44,7 @@ mpl.rcParams.update(
     }
 )
 W, H = 183, 143  # native millimetres, y increases downwards
-C, S, _ = friendly_pal("contrast_three")
+C, S, _ = ("#041840", "#993052", "#bd820e")  # deep_three
 INK = "#18252B"
 MUTE = "#47555A"
 GRID = "#D8DDDE"

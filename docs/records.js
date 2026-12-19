@@ -80,7 +80,7 @@
     const text = (x, y, t, anchor = 'middle') =>
       svg.append(node('text', { x, y, 'text-anchor': anchor, fill: '#30485f', 'font-size': 11 }, t));
     text(12, 14, 'Bill depth (mm) · ' + name(row) + ' only', 'start');
-    const shades = { Adelie: '#004488', Chinstrap: '#BB5566', Gentoo: '#DDAA33' };
+    const shades = { Adelie: '#041840', Chinstrap: '#993052', Gentoo: '#BD820E' };
     const byPosition = new Map();
     const x0 = Math.round(row.x * 10),
       y0 = Math.round(row.y * 10);
