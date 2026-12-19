@@ -2,11 +2,11 @@
 
 **Make a figure a reader can check.** Start from a measurement, draw the relevant anatomy, show the individual observations and follow the result back to its source.
 
-[Explore all 16 skills](https://jlsteenwyk.com/scientific-visualization-skills/) · [Install](#install) · [Download the offline kit](https://github.com/JLSteenwyk/scientific-visualization-skills/releases/latest) · [Get 22 editable projects](examples/scientific-plotting/atlas/editable-projects.zip)
+[Explore all 16 skills](https://jlsteenwyk.com/scientific-visualization-skills/) · [Install](#install) · [Download the offline kit or skills only](https://github.com/JLSteenwyk/scientific-visualization-skills/releases/latest) · [Get 22 editable projects](examples/scientific-plotting/atlas/editable-projects.zip)
 
 [![The pooled association between penguin bill length and depth is negative. It is positive within each of three species, identified by shape and original schematic portraits.](examples/graphical-abstract/figure.png)](examples/graphical-abstract/)
 
-**Try reading the pooled panel first.** The other panel uses the same 342 records. Separating the species reverses the sign of the association in every group. [Compare the versions](https://jlsteenwyk.com/scientific-visualization-skills/graphical-abstract.html) · [Check the data](examples/graphical-abstract/) · [Inspect the full research figure](examples/scientific-plotting/journals/)
+**Try reading the pooled panel first.** The other panel uses the same 342 records. Separating the species reverses the sign of the association in every group. [Compare the versions](https://jlsteenwyk.com/scientific-visualization-skills/graphical-abstract.html) · [Trace an individual record](https://jlsteenwyk.com/scientific-visualization-skills/graphical-abstract.html#trace) · [Check the data](examples/graphical-abstract/) · [Inspect the full research figure](examples/scientific-plotting/journals/)
 
 ## Install
 

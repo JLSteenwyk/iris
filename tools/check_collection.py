@@ -225,7 +225,7 @@ def archives():
                 )
                 if key.endswith((".txt", ".json", ".csv")):
                     check(
-                        b"/Users/" not in z.read(key) and b".scivis-work" not in z.read(key),
+                        not re.search(rb"(?:/Users/|/home/|[A-Za-z]:\\Users\\)", z.read(key)),
                         f"Local path in {key}",
                     )
             if archive.name == "masks.zip":

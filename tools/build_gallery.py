@@ -1,10 +1,13 @@
 """Build a portable gallery with a dedicated page and exact previews for each skill."""
 
+import csv
 import html
 import io
+import json
 import shutil
 from functools import cache
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 import pymupdf
 from cases import CASES
@@ -137,7 +140,7 @@ def install():
 def card(case, i):
     slug = case.slug
     cover = case.views[{"figure-series": 0, "prototype-figure": 1}.get(slug, -1)]
-    keys = f"{slug} {case.title} {case.brief} {case.tag} {case.question} {case.finding}"
+    keys = f"{slug} {case.title} {case.brief} {case.tag} {case.question} {case.finding} {case.verify} {cover.alt}"
     return f"""<li data-section="{case.section}" data-search="{esc(keys)}">
 <a href="{slug}.html" class="case-link"><div class="thumbnail">{img(cover, 680, True)}</div>
 <div class="meta"><span>{i + 1:02d} &nbsp; / &nbsp; {case.section}</span><span>{esc(case.tag)}</span></div>
@@ -201,11 +204,78 @@ def index():
     )
 
 
+def record_explorer():
+    """Extract public sample keys and actual rendered centers from the proof SVGs."""
+    folder = ROOT / "examples/graphical-abstract"
+    samples = "skills/scientific-plotting/templates/bills/measurements.csv"
+    with (ROOT / samples).open(encoding="utf-8", newline="") as fp:
+        rows = list(csv.DictReader(fp))
+    views = {}
+    for name in ("pooled", "figure", "data-only"):
+        svg = ET.parse(folder / f"{name}.svg").getroot()
+        x, y, w, h = map(float, svg.get("viewBox").split())
+        if x or y:
+            raise ValueError("Check the SVG origin.")
+        views[name] = {
+            mark.get("id"): [round(float(mark.get("x")) / w, 8), round(float(mark.get("y")) / h, 8)]
+            for mark in svg.findall(".//{*}use")
+            if mark.get("id")
+        }
+    if views["figure"] != views["data-only"]:
+        raise ValueError("Check that the paired views align before mapping the points.")
+    records = []
+    for row in rows:
+        sp = row["species"]
+        key = sp + "-" + row["sample"]
+        item = {"s": sp, "id": row["sample"], "season": row["season"]}
+        if "NA" not in (row["length_mm"], row["depth_mm"]):
+            item.update(
+                x=float(row["length_mm"]),
+                y=float(row["depth_mm"]),
+                pooled=views["pooled"]["All-" + key],
+                both=[views["figure"]["All-" + key], views["figure"][sp + "-" + key]],
+            )
+        records.append(item)
+    if (len(records), len(views["pooled"]), len(views["figure"])) != (344, 342, 684):
+        raise ValueError("Review the sample counts in the explorer.")
+    raw = json.dumps(records, separators=(",", ":")).replace("<", r"\u003c")
+    return f"""
+<section id="trace" class="trace" hidden aria-label="Interactive record viewer">
+<details>
+<summary>Trace a source record</summary>
+<p>Choose a sample or a point in the detail plot. Blue crosshairs mark the same record on the proof above. The original files stay unchanged.</p>
+<div class="trace-controls">
+<label>Species<select id="species"></select></label>
+<label>Sample<select id="sample"></select></label>
+<div class="move"><button id="back" type="button" aria-label="Previous record">←</button>
+<button id="forward" type="button" aria-label="Next record">→</button></div></div>
+<div class="shortcuts"><span>Try</span><button type="button" data-example="Gentoo-22">A tie</button><button type="button" data-example="Gentoo-53">A near neighbor</button><button type="button" data-example="Adelie-4">Missing</button></div>
+<div class="record-body"><div class="readout" role="status" aria-atomic="true">
+<strong id="sample-name"></strong><p id="sample-values"></p><p id="sample-note"></p></div>
+<div id="lens"></div></div>
+<div class="ledger">{source(samples, "All 344 records")}<span>Gorman &amp; Palmer Station LTER · CC0</span></div>
+</details>
+</section><script type="application/json" id="measurements">{raw}</script>
+<script src="records.js" defer></script>"""
+
+
+def worked_panel(case):
+    view = panel(case, len(case.views) - 1, "Compare")
+    if case.slug == "graphical-abstract":
+        return f'<div class="with-trace">{view}{record_explorer()}</div>'
+    return view
+
+
 def detail(case, i):
     prev, nxt = CASES[i - 1], CASES[(i + 1) % len(CASES)]
     resources = "".join(source(path, label) for label, path in case.resources)
     code = f"Use ${case.slug} with my files. {case.prompt}"
     raw = "skills/" + case.slug + "/SKILL.md"
+    links = (
+        '<a href="#trace" id="trace-link" hidden>Trace a record</a>'
+        if case.slug == "graphical-abstract"
+        else ""
+    )
     return shell(
         case.title + " · Scientific Visualization Skills",
         case.brief,
@@ -216,11 +286,11 @@ def detail(case, i):
 <div class="heading"><span class="eyebrow">{case.section} &nbsp; / &nbsp; {case.slug}</span>
 <h1>{esc(case.title)}</h1><p>{esc(case.brief)}</p></div>
 <section class="study" aria-label="Worked example">
-{panel(case, len(case.views) - 1, "Compare")}
+{worked_panel(case)}
 <div class="reason"><span class="eyebrow">{esc(case.tag)}</span>
 <h2>{esc(case.question)}</h2><p>{esc(case.finding)}</p>
 <h3>Check it yourself</h3><p>{esc(case.verify)}</p>
-<div class="resources">{resources}</div></div></section>
+<div class="resources">{links}{resources}</div></div></section>
 <section class="try"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
 <p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
 <div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>

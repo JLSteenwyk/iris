@@ -3,7 +3,9 @@
 // Every case is a static document. Enhancement is local to this page.
 const one = (q, el = document) => el.querySelector(q);
 const all = (q, el = document) => Array.from(el.querySelectorAll(q));
-const announce = message => { one('#status').textContent = message; };
+const announce = (message) => {
+  one('#status').textContent = message;
+};
 const select = (items, selected) => {
   for (const item of items) item.setAttribute('aria-pressed', String(item === selected));
 };
@@ -17,15 +19,21 @@ if (filters) {
   const search = one('#search');
   const buttons = all('[data-filter]');
   const cards = all('li[data-section]');
-  const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/-/g, ' ');
+  const normalize = (value) =>
+    value
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/-/g, ' ');
   const update = () => {
     const category = one('[data-filter][aria-pressed=true]').dataset.filter;
     const terms = normalize(search.value).trim().split(/\s+/);
     let total = 0;
     for (const card of cards) {
       const text = normalize(card.dataset.search);
-      card.hidden = (category !== 'All' && category !== card.dataset.section) ||
-        !terms.every(term => text.includes(term));
+      card.hidden =
+        (category !== 'All' && category !== card.dataset.section) ||
+        !terms.every((term) => text.includes(term));
       if (!card.hidden) total++;
     }
     one('#empty').hidden = total > 0;
@@ -50,7 +58,7 @@ if (filters) {
 for (const panel of all('[data-panel]')) {
   const buttons = all('[data-view]', panel);
   const views = all('.view', panel);
-  const activate = button => {
+  const activate = (button) => {
     select(buttons, button);
     for (const view of views) {
       view.hidden = view.id !== button.getAttribute('aria-controls');
@@ -59,7 +67,7 @@ for (const panel of all('[data-panel]')) {
   };
   for (const [i, button] of buttons.entries()) {
     button.addEventListener('click', () => activate(button));
-    button.addEventListener('keydown', event => {
+    button.addEventListener('keydown', (event) => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();
       const next = buttons[(i + buttons.length + (event.key === 'ArrowLeft' ? -1 : 1)) % buttons.length];
@@ -76,7 +84,7 @@ if (promptBox) {
   const variants = {
     codex: 'Use $' + skill + ' with my files. ' + command,
     claude: '/sciviz:' + skill + ' ' + command,
-    plain: command
+    plain: command,
   };
   for (const button of modes) {
     button.addEventListener('click', () => {
@@ -104,13 +112,19 @@ for (const button of all('.copy')) {
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      try { ok = document.execCommand('copy'); } catch { /* Keep the selection for manual copy. */ }
+      try {
+        ok = document.execCommand('copy');
+      } catch {
+        /* Keep the selection for manual copy. */
+      }
       if (ok) selection.removeAllRanges();
     }
     button.textContent = ok ? 'Copied' : 'Selected';
     announce(ok ? 'Copied to clipboard.' : 'Text selected. Use the copy shortcut.');
     clearTimeout(timer);
-    timer = setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+    timer = setTimeout(() => {
+      button.textContent = 'Copy';
+    }, 2000);
   });
 }
 
@@ -118,14 +132,14 @@ const viewer = one('#viewer');
 if (typeof viewer.showModal === 'function') {
   const pane = one('.scroll', viewer);
   const image = one('#proof-image');
-  const resize = zoom => {
+  const resize = (zoom) => {
     pane.classList.toggle('zoom', zoom);
     pane.scrollTo(0, 0);
     one('[data-size=large]').setAttribute('aria-pressed', String(zoom));
     one('[data-size=fit]').setAttribute('aria-pressed', String(!zoom));
   };
   for (const link of all('.enlarge')) {
-    link.addEventListener('click', event => {
+    link.addEventListener('click', (event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       image.src = link.href;
@@ -143,5 +157,7 @@ if (typeof viewer.showModal === 'function') {
     });
   }
   one('#close').addEventListener('click', () => viewer.close());
-  viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+  viewer.addEventListener('click', (event) => {
+    if (event.target === viewer) viewer.close();
+  });
 }

@@ -6,6 +6,8 @@
 
 **Try it.** Open the pooled view first. Predict which way the line runs within each species. Now compare the two panels of the abstract. All 342 complete records contribute once to each view, on identical axes. The overall Pearson correlation is −0.24. The species-specific values are +0.39, +0.65 and +0.64.
 
+**[Explore the source records](https://jlsteenwyk.com/scientific-visualization-skills/graphical-abstract.html#trace).** Use the species and sample selectors or choose one of the three example records. Blue crosshairs follow the record between views. The detail shows nearby observations of the same species at the recorded precision. Both omitted records are selectable and have no plotted position. The 344 public records are bundled with the page. Keep private identifiers and data out of public HTML.
+
 A ring marks two observations with identical measurements at its center. Search the [SVG](figure.svg) for `Gentoo-Gentoo-22` to find two adults with 45.1 mm bill length and 14.5 mm bill depth. The adjacent mark just below them belongs to a third adult. The [full research figure and detail](../scientific-plotting/journals/) resolve this neighborhood and check all three seasons. Two of the original 344 records lack measurements. Some birds were breeding partners. The relationships describe these records and do not establish causation or statistical independence.
 
 ## Make another proof
