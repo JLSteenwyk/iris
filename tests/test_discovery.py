@@ -1,5 +1,6 @@
 """Check what a crawler can read from the generated files without running JavaScript."""
 
+import csv
 import json
 import re
 import sys
@@ -19,8 +20,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 from atlas_pages import ARCHIVE, LAYOUTS, WIDTHS, archive_name
 from captions import CAPTIONS
 from cases import CASES
-from discovery import ATLAS_PAGE, SIZE_PAGE, TUTORIAL
+from discovery import ATLAS_PAGE, SIZE_PAGE, STUDY_PAGES, TUTORIAL
 from methods import METHODS, SOURCES
+from studies import EXAMPLES, PAPERS
 
 CITATION = yaml.safe_load((ROOT / "CITATION.cff").read_text())
 BASE = CITATION["url"]
@@ -83,6 +85,7 @@ class DiscoveryTest(unittest.TestCase):
             BASE + str(p.relative_to(DOCS)).removesuffix("index.html"): Document(p)
             for p in DOCS.rglob("*.html")
         }
+        cls.studies = {p.url for p in STUDY_PAGES.values()}
         cls.skills = {BASE + c.slug + ".html" for c in CASES}
 
     def test_index(self):
@@ -95,11 +98,11 @@ class DiscoveryTest(unittest.TestCase):
         for u in urls:
             doc = self.docs[u.findtext("s:loc", namespaces=NS)]
             expected = {BASE + path for path in doc.images if path.endswith("-1640.webp")}
-            if "example" in doc.ids or "layouts" in doc.ids:
+            if "example" in doc.ids or "layouts" in doc.ids or "study-data" in doc.ids:
                 self.assertCountEqual(
                     [node.text for node in u.findall("i:image/i:loc", NS)], expected
                 )
-                self.assertGreaterEqual(len(expected), 2)
+                self.assertGreaterEqual(len(expected), 1 if "study-data" in doc.ids else 2)
 
     def test_previews(self):
         for key in ("title", "description"):
@@ -122,14 +125,14 @@ class DiscoveryTest(unittest.TestCase):
                 with Image.open(DOCS / card.removeprefix(BASE)) as img:
                     self.assertEqual(img.size, (1200, 630))
                     img.verify()
-                if url in self.skills:
+                if url in self.skills | self.studies:
                     self.assertNotIn(card, cards)
                     cards.add(card)
 
     def test_structured_data(self):
         listed = set()
         for url, doc in self.docs.items():
-            if url not in self.skills | {BASE, TUTORIAL.url, ATLAS_PAGE.url, SIZE_PAGE.url}:
+            if url not in self.skills | self.studies | {BASE, TUTORIAL.url, ATLAS_PAGE.url, SIZE_PAGE.url}:
                 continue
             data = json.loads(doc.tags["schema"])
             main, software = data["@graph"]
@@ -153,7 +156,7 @@ class DiscoveryTest(unittest.TestCase):
             if url == SIZE_PAGE.url:
                 slug = "journal-ready"
             references = main.get("citation", [])
-            self.assertEqual(len(references), len(SOURCES.get(slug, ())))
+            self.assertEqual(len(references), 1 if slug in PAPERS else len(SOURCES.get(slug, ())))
             for reference in references:
                 self.assertIn(reference["url"], doc.hrefs)
                 self.assertIn(reference["url"], (ROOT / "CREDITS.md").read_text())
@@ -165,6 +168,37 @@ class DiscoveryTest(unittest.TestCase):
                 with Image.open(DOCS / src) as img:
                     self.assertEqual(img.size, (item["width"], item["height"]))
         self.assertEqual(listed, self.skills)
+
+    def test_published_studies(self):
+        graph = json.loads(self.docs[BASE].tags["schema"])["@graph"][0]
+        self.assertEqual(self.studies, {p["url"] for p in graph["hasPart"]})
+        with ZipFile(DOCS / "studies/Iris-studies-source.zip") as kit:
+            self.assertIsNone(kit.testzip())
+            self.assertIn("Iris-studies-source/Iris-studies.html", kit.namelist())
+            for slug, page in STUDY_PAGES.items():
+                study = PAPERS[slug]
+                key = study.key
+                doc = self.docs[page.url]
+                self.assertIn(page.path, self.docs[BASE].hrefs)
+                self.assertEqual(doc.takeaways, [study.text("caption")])
+                article = json.loads(doc.tags["schema"])["@graph"][0]
+                dataset = article["isBasedOn"]
+                self.assertEqual(dataset["@type"], "Dataset")
+                self.assertIn(dataset["isBasedOn"], doc.hrefs)
+                self.assertEqual(dataset["citation"], article["citation"][0])
+                self.assertEqual(dataset["citation"]["identifier"], study.source["doi"])
+                self.assertIn(dataset["citation"]["name"], study.source["credit"])
+                self.assertEqual(dataset.get("license", ""), study.license)
+                self.assertEqual(dataset["distribution"]["contentUrl"], BASE + f"studies/{key}.csv")
+                for ext in ("csv", "pdf", "png", "svg"):
+                    link = f"studies/{key}.{ext}"
+                    self.assertIn(link, doc.hrefs)
+                    project = EXAMPLES / ("data" if ext == "csv" else "figures") / f"{key}.{ext}"
+                    self.assertEqual(project.read_bytes(), (DOCS / link).read_bytes())
+                    entry = "Iris-studies-source/" + project.relative_to(ROOT).as_posix()
+                    self.assertEqual(project.read_bytes(), kit.read(entry))
+                rows = list(csv.DictReader((DOCS / f"studies/{key}.csv").read_text().splitlines()))
+                self.assertEqual(len(rows), {"yeast": 853, "flight": 9, "transit": 7}[key])
 
     def test_worked_examples(self):
         examples = {c.slug: c.views for c in CASES}

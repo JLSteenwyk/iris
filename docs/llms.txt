@@ -16,6 +16,12 @@ Each skill page includes a worked example, a check, source files and a prompt. E
 - [How to cite Iris](https://github.com/JLSteenwyk/iris/blob/main/CITATION.cff)
 - [Dataset and licensing details](https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md)
 
+## Figures from published studies
+
+- [Carbon niche breadth in 853 yeast records](https://jlsteenwyk.com/iris/yeast-carbon-breadth.html) — Explore 853 yeast growth records from Opulente, LaBella et al. (2024). Of 64 records at five carbon sources, only three were classified as specialists. [Paper](https://doi.org/10.1126/science.adj4503)
+- [Bar-tailed godwit migration across the Pacific](https://jlsteenwyk.com/iris/godwit-migration.html) — Compare nine satellite tracks from Gill et al. (2009). Godwit E7 flew 11,680 km from Alaska to New Zealand in 8.1 days. E8 had the longest tracked duration. [Paper](https://doi.org/10.1098/rspb.2008.1142)
+- [TRAPPIST-1 planet transits and densities](https://jlsteenwyk.com/iris/trappist-1-transits.html) — Explore the seven TRAPPIST-1 planets using Agol et al. (2021). Density estimates for b and c overlap Earth’s density within the reported uncertainties. [Paper](https://doi.org/10.3847/PSJ/abd022)
+
 ## Draw
 
 - [Scientific plotting](https://jlsteenwyk.com/iris/iris.html): Turn a data table into a figure someone can check. Darwin’s maize · 15 pairs.

@@ -10,6 +10,18 @@
 
 **Try reading the pooled panel first.** The other panel uses the same 342 records. Separating the species reverses the sign of the association in every group. [Compare the versions](https://jlsteenwyk.com/iris/graphical-abstract.html) · [Trace an individual record](https://jlsteenwyk.com/iris/graphical-abstract.html#trace) · [Check the data](examples/graphical-abstract/) · [Inspect the full research figure](examples/scientific-plotting/journals/)
 
+## Three papers, redrawn with Iris
+
+[Explore the interactive figures](https://jlsteenwyk.com/iris/#studies) or [download the reader, data and code](https://jlsteenwyk.com/iris/studies/Iris-studies-source.zip).
+
+| Study | What to look for |
+|---|---|
+| [Budding yeast](https://jlsteenwyk.com/iris/yeast-carbon-breadth.html) · Opulente, LaBella et al. (2024) | Find the three specialists among the 64 records at five carbon sources. |
+| [Bar-tailed godwits](https://jlsteenwyk.com/iris/godwit-migration.html) · Gill et al. (2009) | Compare E7 and E8 to see why the longest track and longest observation belong to different birds. |
+| [TRAPPIST-1](https://jlsteenwyk.com/iris/trappist-1-transits.html) · Agol et al. (2021) | Trace the transits of b and c to the two density intervals that include Earth’s density. |
+
+[Print all three figures](https://jlsteenwyk.com/iris/studies/Iris-studies.pdf) · [Source notes and reproduction instructions](examples/published-studies/README.md)
+
 ## Install
 
 Use the [Skills CLI](https://github.com/vercel-labs/skills) in your project to select an assistant and the skills you want.

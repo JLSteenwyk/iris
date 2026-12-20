@@ -2,6 +2,14 @@
 
 [MIT](LICENSE) covers the original code and skill instructions by Jacob L. Steenwyk. Data, reprinted materials and software dependencies retain their own terms. Keep the relevant attribution with adapted examples and downloaded figures. Nothing here implies endorsement by a data provider, journal or the authors of a cited study.
 
+## Figures from published studies
+
+These are original visualizations. See the [source notes](examples/published-studies/README.md) for exact files, transformations, attribution and limitations.
+
+- [Opulente, LaBella et al. (2024)](https://doi.org/10.1126/science.adj4503). The [CC0 Figure 3 deposit](https://doi.org/10.25452/figshare.plus.22806455.v2) supplies the original 853 yeast records.
+- [Gill et al. (2009)](https://doi.org/10.1098/rspb.2008.1142). Track summaries use reported values from Table 1 and endpoint information in the text. Natural Earth supplied public-domain land outlines. The new flight drawing used [Tony Whitehead and Noel Knight’s photographs](https://www.nzbirdsonline.org.nz/species/bar-tailed-godwit) for anatomical reference. Photographs remain with their owners.
+- [Agol et al. (2021)](https://doi.org/10.3847/PSJ/abd022). Fitted quantities and uncertainties from Tables 5 and 6 are reorganized by planet and plotted in original panels under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## Data and drawings
 
 | Material | Source and terms | Changes |

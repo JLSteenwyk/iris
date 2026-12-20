@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iris · Three papers, redrawn</title>
+<meta name="description" content="Explore three original scientific figures with the source records behind them. Select a yeast, a tagged godwit or a TRAPPIST-1 planet.">
+<link rel="icon" href="@@LOGO@@">
+<style>
+@font-face{font-family:DM;src:url(@@DM@@);font-weight:100 1000}
+@font-face{font-family:News;src:url(@@NEWS@@);font-weight:200 800}
+:root{--paper:#f9f8f3;--ink:#11223c;--muted:#445368;--blue:#2049ae;--rule:#cdd1d0;--focus:#ef8135}
+*{box-sizing:border-box}
+body{margin:auto;padding:0 clamp(16px,5vw,88px);max-width:1580px;background:var(--paper);color:var(--ink);font:17px/1.48 DM,Arial,sans-serif}
+button,select,a{color:inherit;font:inherit;touch-action:manipulation}
+button,a{cursor:pointer}
+button{background:none;border:0;padding:0}
+a{text-underline-offset:.24em}
+button:hover,a:hover{color:var(--blue)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+header,.brand,nav,.tools,.select,.links,.folio,footer,.fig-tools{display:flex;align-items:center}
+header{min-height:83px;border-bottom:1px solid var(--rule);justify-content:space-between;gap:14px}
+.brand{gap:10px;font:680 31px/1 News,Georgia,serif;text-decoration:none;letter-spacing:-1px}
+.brand img{width:43px;height:43px}
+nav{gap:clamp(16px,3vw,40px)}
+nav button{font:660 15px DM;min-height:44px;position:relative}
+nav button[aria-pressed=true]{color:var(--blue)}
+nav button[aria-pressed=true]:after{content:'';background:var(--blue);position:absolute;bottom:1px;height:2px;left:0;right:0}
+.all{border:1px solid;border-radius:28px;padding:10px 18px;font-weight:650;font-size:14px;text-decoration:none;white-space:nowrap}
+main{display:grid;grid-template-columns:minmax(285px, .77fr) minmax(0,1.55fr);align-items:start;gap:clamp(29px,4.7vw,92px);padding:clamp(35px,4vw,72px) 0 36px}
+article{padding:8px 0 0}
+.folio{font:600 11px/1.5 ui-monospace,Menlo,monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--blue);gap:12px}
+.folio:before{content:'';width:27px;height:1px;background:currentColor}
+h1{font:460 clamp(40px,4.1vw,62px)/1.02 News,Georgia,serif;letter-spacing:-.043em;margin:22px 0 14px;text-wrap:balance}
+p{margin:0 0 17px;color:var(--muted);text-wrap:pretty}
+#lede{font-size:clamp(16px,1.33vw,19px)}
+.links{gap:20px;font-size:14px;font-weight:660;color:var(--blue);flex-wrap:wrap}
+.reader{min-width:0;overflow-wrap:anywhere;margin-top:30px;padding:21px 0 13px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+label{display:block;font-size:15px;font-weight:700}
+.hint{font-size:14px;margin:5px 0 12px}
+.select{gap:6px;min-width:0}
+select{width:0;min-width:0;max-width:100%;flex:1;border-radius:9px;padding:9px 8px;font-size:14px;font-weight:580;border:1px solid #aab4bc;background:white;height:41px;text-overflow:ellipsis}
+.select button,.zoom{display:grid;place-items:center;border:1px solid #adb8c3;border-radius:50%;width:39px;height:39px;flex-shrink:0;font-size:20px}
+#info{padding:15px 0 6px;font-size:15px;min-height:90px}
+#compare{font-size:14px;color:var(--blue);font-weight:650;text-decoration:underline;text-underline-offset:4px;margin:2px 0 6px;text-align:left}
+#plate[data-key="yeast"] #rings i{width:max(7px,1.28%);height:auto;aspect-ratio:1;border:1.5px solid #ff7800;box-shadow:0 0 0 .4px white}
+#info strong{display:block;font-weight:700;font-size:17px;margin-bottom:4px}
+#info span{color:var(--muted)}
+details{font-size:14px;padding:18px 0 0}
+summary{cursor:pointer;font-weight:680}
+details p{margin:12px 0}
+figure{margin:0;min-width:0}
+#scroll{border-radius:5px;box-shadow:0 1px 3px #142b410e,0 12px 28px #26393b09;border:1px solid #cfd2cd;background:white;overflow:auto}
+#plate{position:relative}
+#img{width:100%;display:block;aspect-ratio:178/149;cursor:crosshair;user-select:none}
+#rings{position:absolute;inset:0;pointer-events:none}
+#rings i{position:absolute;border-radius:50%;transform:translate(-50%,-50%);width:17px;height:17px;box-shadow:0 0 0 1px white,inset 0 0 0 1px white;border:2px solid #f48032}
+#scroll.big{max-height:78vh}
+.big #plate{width:max(1470px,180%)}
+.big #rings i{height:27px;width:27px}
+.fig-tools{padding:16px 0 0;gap:14px;justify-content:space-between}
+.tools{gap:15px;font-size:14px;font-weight:680;flex-wrap:wrap}
+.tools span{color:var(--muted);font-weight:400}
+.tools a,.zoom{color:var(--blue)}
+footer{padding:22px 0 32px;border-top:1px solid var(--rule);justify-content:space-between;gap:16px;font-size:14px;color:var(--muted)}
+@media(max-width:950px){
+ header{min-height:74px}
+ main{grid-template-columns:minmax(0,1fr);max-width:800px;margin:auto;gap:20px;padding-top:25px}
+ article{display:contents}
+ .intro{order:0}
+ figure{order:1}
+ .reader{order:2;margin-top:0;padding-top:16px}
+ details{order:3;padding-top:0}
+ h1{margin:16px 0 10px;font-size:clamp(36px,6vw,50px)}
+ #info{min-height:73px}
+ nav{gap:18px}
+}
+@media(max-width:690px){
+ header{flex-wrap:wrap;gap:8px;padding:12px 0 0}
+ nav{order:3;width:100%;justify-content:space-between;gap:3px}
+ nav button{font-size:14px}
+ .all{font-size:13px;padding:8px 12px}
+ .brand img{width:34px;height:34px}
+ .tools{gap:12px;font-size:13px}
+ .tools span{display:none}
+ #rings i{width:12px;height:12px}
+ footer{flex-wrap:wrap}
+ .fig-tools{padding-top:10px}
+ .big #plate{width:1050px}
+}
+@media(prefers-reduced-motion:no-preference){.appear{animation:fade .33s ease-out}@keyframes fade{from{opacity:.3;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="https://jlsteenwyk.com/iris/"><img alt="" src="@@LOGO@@">Iris</a>
+<nav aria-label="Studies">
+<button data-study="yeast">Budding yeast</button>
+<button data-study="flight">Godwits</button>
+<button data-study="transit">TRAPPIST-1</button>
+</nav>
+<a class="all" href="@@PDF@@" download="Iris-studies.pdf">All figures ↓</a>
+</header>
+<main>
+<article>
+<div class="intro">
+<div class="folio" id="folio"></div>
+<h1></h1><p id="lede"></p>
+<div class="links"><a id="paper">Read the paper ↗</a><a id="archive"></a></div>
+</div>
+<section class="reader" aria-label="Explore the underlying records">
+<label for="record">Trace a record</label>
+<p class="hint">Select a mark in the figure or choose a record below.</p>
+<div class="select">
+<select id="record"></select>
+<button id="prev" aria-label="Previous record">←</button><button id="next" aria-label="Next record">→</button>
+</div>
+<div id="info" aria-live="polite" aria-atomic="true"></div>
+<button id="compare"></button>
+</section>
+<details><summary>Caption and source notes</summary>
+<p id="caption"></p><p id="note"></p><p id="credit"></p>
+</details>
+</article>
+<figure>
+<div id="scroll"><div id="plate"><img id="img" alt=""><div id="rings" aria-hidden="true"></div></div></div>
+<figcaption class="fig-tools">
+<div class="tools"><span>Download</span><a id="pdf">PDF</a><a id="svg">SVG</a><a id="png">PNG</a><a id="csv">Data CSV</a></div>
+<button class="zoom" aria-label="Enlarge figure" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M7 10h6"/><path id="plus" d="M10 7v6"/></svg></button>
+</figcaption>
+</figure>
+</main>
+<footer><span>Three papers, redrawn with <a href="https://github.com/JLSteenwyk/iris">Iris</a>. Original sources credited with each figure.</span><a id="license" download="Iris-credits.txt" href="@@CREDITS@@">Credits and licenses</a></footer>
+<script>
+const collection=@@STUDIES@@;
+const el=s=>document.querySelector(s);
+@@EXPLORE@@
+function load(name){
+ const current=Object.hasOwn(collection,name)?name:'yeast';const study=collection[current];
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.study===current)));
+ for(const k of ['folio','lede','caption','note','credit'])el('#'+k).textContent=study[k];
+ el('h1').textContent=study.question;
+ el('#paper').href='https://doi.org/'+study.doi;
+ el('#archive').textContent=study.sourceName;el('#archive').href=study.source;
+ for(const f of ['pdf','png','svg','csv']){
+ const a=el('#'+f);a.download=current+'.'+f;a.href=study[f];
+ }
+ el('#plate').dataset.key=current;el('#img').src=study.png;el('#img').alt=study.alt;
+ el('details').open=false;
+ exploreStudy(current,study);
+ const main=el('main');main.classList.remove('appear');void main.offsetWidth;main.classList.add('appear');
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.study});
+window.addEventListener('hashchange',()=>load(location.hash.slice(1)));load(location.hash.slice(1));
+</script>
+</body>
+</html>

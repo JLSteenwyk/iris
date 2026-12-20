@@ -25,6 +25,7 @@ from discovery import (
     PLUGIN,
     SIZE_PAGE,
     SKILLS,
+    STUDY_PAGES,
     TUTORIAL,
     head,
     indexes,
@@ -35,6 +36,7 @@ from icon import build as build_icons
 from methods import METHODS, SOURCES
 from PIL import Image
 from print_tools import calculator, simulator
+from studies import publish_files, related, studies_section, study_html
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
@@ -124,7 +126,7 @@ def shell(page, content):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap top"><a class="brand" href="./">{EMBLEM}Iris</a>
-<nav aria-label="Main"><a class="nav-library" href="./#skills">Skills</a><a href="atlas.html">Atlas</a><a class="nav-study" href="figure-size.html">Print tools</a>
+<nav aria-label="Main"><a class="nav-library" href="./#skills">Skills</a><a href="./#studies">Studies</a><a href="atlas.html">Atlas</a><a class="nav-study" href="figure-size.html">Print tools</a>
 <a class="nav-source" href="{GIT}" aria-label="GitHub">{GITHUB}<span>GitHub</span></a>
 <a class="nav-install" href="./#install">Install {ARROW}</a></nav></header>
 <main id="main" class="wrap">{content}</main>
@@ -309,6 +311,7 @@ def index():
 <span id="lens-keys" class="sr">Use the arrow keys to move. Hold Shift for finer steps. Home finds the two flowers with matching lengths. Escape closes the lens.</span>
 <span id="glass-help" class="glass-help" hidden>Move or tap to inspect. Home finds the ring.</span>
 </div></section>
+{studies_section(STUDY_PAGES, img)}
 <section id="skills"><div class="catalog-title"><h2>Skill library<sup>{len(CASES)}</sup></h2>
 <a class="textlink" href="ask-viz.html">Help me choose {ARROW}</a></div>
 <div class="filters" hidden><div role="group" aria-label="Filter by task">{chips}</div>
@@ -425,7 +428,7 @@ def detail(case, i):
 <div class="reason"><span class="eyebrow">{esc(case.tag)}</span>
 <h2>{esc(case.question)}</h2><p>{esc(case.finding)}</p>
 <h3>Check it yourself</h3><p>{esc(case.verify)}</p>
-<div class="resources">{links}{resources}</div>{citations}</div></section>
+<div class="resources">{links}{resources}{related(case.slug)}</div>{citations}</div></section>
 {method(case.slug)}
 {simulator() if case.slug == "colorblind-friendly" else ""}
 <section class="try" id="prompt"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
@@ -463,6 +466,10 @@ def main():
     for url, original, output in (("joint.html", joint, OUT / "joint.html"), ("vision/", vision, vision)):
         output.write_text(publish_viewer(url, original.read_text(encoding="utf-8")), encoding="utf-8")
     publish_projects(OUT)
+    publish_files(OUT)
+    for slug, page in STUDY_PAGES.items():
+        content = study_html(slug, page, img, source, BY_NAME)
+        (OUT / page.path).write_text(shell(page, content), encoding="utf-8")
     titles = {c.slug: c.title for c in CASES}
     (OUT / ATLAS_PAGE.path).write_text(
         shell(ATLAS_PAGE, atlas_html(img, proof, source, titles)), encoding="utf-8"

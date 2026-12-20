@@ -1,0 +1,41 @@
+{
+  "subject": "The tail of a bar-tailed godwit",
+  "pose": "Adult in sustained flight, seen from the side. Follow the back into the closed tail. The toes should extend just past the feathers, close to their underside.",
+  "anchors": ["Tail tip", "Eye"],
+  "reference": {
+    "credit": "Tony Whitehead · Miranda, October 2009 · New Zealand Birds Online",
+    "url": "https://www.nzbirdsonline.org.nz/assets/95597/1691445859-godwit-d300-3423.jpg?auto=format&fit=max&w=940",
+    "use": "Side view for the folded tail, the relative projection of the toes and the line of the bill.",
+    "size": [800, 532],
+    "points": {"Tail tip": [104,347], "Eye": [418,284], "Toes": [78,370], "Bill tip": [562,309]}
+  },
+  "context": [
+    {
+      "credit": "Noel Knight · Kidds Beach · New Zealand Birds Online",
+      "url": "https://www.nzbirdsonline.org.nz/assets/95597/1691445873-imgp5133.jpg?auto=format&fit=max&w=940",
+      "use": "A second flight view shows the feet tucked beneath the tail."
+    },
+    {
+      "credit": "New Zealand Birds Online · Kuaka image collection",
+      "url": "https://www.nzbirdsonline.org.nz/species/bar-tailed-godwit",
+      "use": "Dorsal and ventral views help separate the barred rump from the tail. Spread tails and dropped legs belong to other poses."
+    }
+  ],
+  "drawings": [
+    {
+      "name": "Earlier drawing",
+      "image": "before.png",
+      "size": [1065,465],
+      "points": {"Tail tip": [93,360], "Eye": [635,259], "Toes": [38,410], "Bill tip": [1045,223]},
+      "observation": "The tail ends in a flat edge. Long lines beneath it leave an open wedge between the feathers and the legs. The bill also extends unusually far for this view."
+    },
+    {
+      "name": "Revised drawing",
+      "image": "after.png",
+      "size": [1065,465],
+      "points": {"Tail tip": [126,399], "Eye": [708,292], "Toes": [77,436], "Bill tip": [985,312]},
+      "observation": "Overlapping feathers taper from the rump. Short bars follow the feather surfaces. The feet sit against the underside, with only the tips projecting beyond the tail."
+    }
+  ],
+  "limits": "These approximate hand-picked points compare one pose. Individual birds and camera angles vary. Neither the outline of the tail nor its attachment is tested by the percentages. Inspect those directly with the landmarks off. The drawing is a species illustration, not a portrait of E7."
+}

@@ -18,7 +18,7 @@ async function cover() {
     await page.goto(pathToFileURL(path.join(docs, 'index.html')).href);
     await page.addStyleTag({
       content: `
-      .top, .actions, .plate-tools, .plate-key, .skip, #skills, .spotlight, #install, footer {display:none;}
+      .top, .actions, .plate-tools, .plate-key, .skip, #skills, #studies, .spotlight, #install, footer {display:none;}
       .wrap {width:100%;}
       .hero {height:630px; padding:0 35px 0 68px;grid-template-columns:46fr 54fr;}
       .intro h1 {font-size:178px; margin:34px 0 0;}
@@ -37,21 +37,21 @@ async function cover() {
         throw new Error('Cover font failed to load');
     });
     await page.screenshot({ path: path.join(docs, 'images', 'cover.png') });
-    const pages = await page.locator('.case-link, #about .textlink, #workbench a[href$=".html"]').evaluateAll((links) =>
+    const pages = await page.locator('.case-link, .paper-card, #about .textlink, #workbench a[href$=".html"]').evaluateAll((links) =>
       links.map((a) => a.href),
     );
     for (const url of pages) {
       await page.goto(url);
       const output = await page.evaluate(async () => {
         const brand = document.querySelector('.brand');
-        const heading = document.querySelector('.heading h1');
+        const heading = document.querySelector('.heading h1, .paper-opening h1');
         const atlas = document.querySelector('.atlas-grid');
         const measure = document.querySelector('.measure-example');
-        const question = document.querySelector('.reason h2') || document.createElement('h2');
+        const question = document.querySelector('.reason h2, .paper-opening h2') || document.createElement('h2');
         if (atlas) question.textContent = 'Compare 11 layouts at one and two columns.';
         if (measure) question.textContent = 'What happens to labels and resolution at print size?';
-        const caption = document.querySelector('.reason .eyebrow, .atlas-heading .eyebrow, .measure-heading .eyebrow');
-        const proof = document.querySelector('.view:not([hidden]) img, .proof-pair figure:last-child img');
+        const caption = document.querySelector('.reason .eyebrow, .paper-opening .eyebrow, .atlas-heading .eyebrow, .measure-heading .eyebrow');
+        const proof = document.querySelector('.view:not([hidden]) img, #figure #img, .proof-pair figure:last-child img');
         const text = document.createElement('section');
         text.append(brand, heading, question, caption);
         document.body.replaceChildren(text, proof);

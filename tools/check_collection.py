@@ -12,7 +12,7 @@ from urllib.parse import unquote, urlparse
 import yaml
 from atlas_pages import LAYOUTS
 from cases import CASES
-from discovery import publish_viewer
+from discovery import STUDY_PAGES, publish_viewer
 from markdown_it import MarkdownIt
 from PIL import Image
 
@@ -216,6 +216,12 @@ def links():
             for width in ("89", "183"):
                 for ext in ("svg", "pdf"):
                     check((study / width / f"figure.{ext}").is_file(), f"Missing {width} mm {ext}.")
+        elif path.name in {p.path for p in STUDY_PAGES.values()}:
+            check(
+                page.views == ["figure"]
+                and {"study-data", "record", "data", "sources", "img"} <= set(page.ids),
+                f"{path.name} published study",
+            )
         elif path.name == "figure-size.html":
             check({"type-size", "resolution", "example"} <= set(page.ids) and len(page.views) == 2,
                   "Check both calculators and print proofs.")

@@ -10,7 +10,11 @@ python tests/test_discovery.py
 python tests/test_exports.py
 python tests/test_joint.py
 python tests/test_colors.py
+python tests/test_landmarks.py
+python examples/published-studies/verify.py
 ```
+
+[The landmark tests](test_landmarks.py) check rotation, scale, reflection, missing points and the standalone review report. They do not assess anatomy.
 
 [The discovery tests](test_discovery.py) read the static HTML with JavaScript off. They check crawlable links from the homepage, canonical addresses, metadata, preview dimensions, structured citations and sitemap coverage. Each atlas download must contain the same files and bytes as its folder in the full archive. Every skill must link to the right worked example. These checks cannot measure search rankings or referrals.
 

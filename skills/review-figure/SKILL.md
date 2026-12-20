@@ -10,7 +10,7 @@ Preserve a first reading. Open the actual export at the intended placement befor
 ## Challenge that reading
 
 1. Follow an ordinary mark, an extreme and a control. What do size, area, distance, shape and color encode? Do the denominator and number of visible units agree? Does the summary obscure a reversal, dependence or missing visit?
-2. Check the illustration. Identify what is measured, illustrative, proposed or selected after viewing the data. Inspect the endpoint of each leader and the operation implied by each arrow. A convincing silhouette can give an invented geometry undue authority.
+2. Check the illustration. Identify what is measured, illustrative, proposed or selected after viewing the data. Inspect the endpoint of each leader and the operation implied by each arrow. For a recognizable subject compare the actual outline, attachment, overlap and an intervening gap with a credited, pose-matched reference. A different pose can explain anatomy while giving misleading proportions. If the reference is unavailable, mark that check unresolved. On revisions, check the exported drawing again alongside the original and confirm that unrelated evidence did not move.
 3. Read the caption, accessible description and source when available. Compare terms, units, axis crossings, rounding, evidence strength and exclusions. Without source data, label any scientific discrepancy you cannot resolve as a question. Avoid converting visual impressions into verification.
 4. Reduce to the actual printed width and inspect grayscale and a relevant color-vision simulation when possible. Check whether adjacent series still differ, smallest labels remain readable and shared axes still align after placement. Record what you inspected and what was unavailable.
 

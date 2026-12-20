@@ -8,6 +8,13 @@ A good drawing answers a question that a label cannot. Decide what the reader sh
 2. List the few landmarks that define identity and topology. Which parts attach, branch, surround, overlap or pass behind each other? Choose the orientation that exposes those relationships. Label changes of view and section planes. For matched comparisons, fix pose and orientation before changing the feature of interest.
 3. Separate **measured** geometry (e.g., two axes), **recognizable context** (e.g., a stylized cap) and **hypothesis** (e.g., an unverified product). State what is schematic. If only two dimensions were measured, a labeled ellipse is defensible. Surface ornamentation for that particular specimen requires further evidence. When anatomy is uncertain, simplify to the supported level and disclose the limitation.
 
+## Check the view
+
+- Inspect the source image itself. For a recognizable taxon or difficult feature, use a named specimen, field photograph or anatomical plate matching the stage, state and viewing angle. Use a second view to resolve hidden attachments. If external research is permitted, look up missing visual evidence. Record the photographer or collection, link, view and what it supports. Where evidence is missing, simplify and label uncertainty.
+- Match a single coherent pose. Separate open and closed structures, resting and active positions, and near and far surfaces. Draw the boundary between connected parts along with the negative space between separated parts. A stripe is a surface marking and should not break the contour.
+- Compare the final export to the reference in silhouette, at the suspect junction and at print size in gray. On revision, keep a matched crop of the earlier proof. Check that the data marks outside the illustration have stayed fixed. Retain evidence of any discrepancy and how it was resolved.
+- In the full collection, use the `illustrate-science` skill’s `references/pose-review.md` and `scripts/landmarks.py` for feature-by-feature comparison. Otherwise align two visible anchors by translation, rotation and uniform scale. Compare an additional landmark and one gap or overlap. Avoid warping the reference to force agreement.
+
 ## Draw from landmarks
 
 - **Block out the silhouette.** Sketch the axis or centerline, place attachments along it, then draw continuous contours. Start at tips, joints and changes in curvature. For a cubic Bézier segment, put its two controls along the departing and arriving tangents. Keep handles collinear at smooth joins. Preserve intentional corners. Test the silhouette without interior detail.

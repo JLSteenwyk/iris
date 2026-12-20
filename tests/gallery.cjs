@@ -374,6 +374,48 @@ async function colorReview(page) {
   }
 }
 
+async function checkStudies(page, audit) {
+  for (const [slug, count, rings, match] of [
+    ['yeast-carbon-breadth', 853, 1, /standard/],
+    ['godwit-migration', 9, 2, /E8/],
+    ['trappist-1-transits', 7, 2, /Planet h/],
+  ]) {
+    await page.goto(base + slug + '.html');
+    await settle(page);
+    await layout(page, audit);
+    const picker = page.locator('#record');
+    assert.equal(await picker.locator('option').count(), count);
+    assert.equal(await page.locator('#rings i').count(), rings);
+    const initial = await picker.inputValue();
+    await page.locator('#compare').click();
+    assert.match(await page.locator('#info').innerText(), match);
+    await page.locator('.zoom').click();
+    assert(await page.locator('#scroll.big').isVisible());
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.zoom').getAttribute('aria-pressed'), 'false');
+    await picker.selectOption('0');
+    await page.locator('#prev').click();
+    assert.equal(await picker.inputValue(), String(count - 1));
+    await page.locator('#next').click();
+    assert.equal(await picker.inputValue(), '0');
+    // Select the final record via each linked mark, independently of the picker.
+    for (let i = 0; i < rings; i++) {
+      await picker.selectOption(initial);
+      await page.evaluate((i) => {
+        const img = document.querySelector('#img');
+        const bounds = img.getBoundingClientRect();
+        const row = JSON.parse(document.querySelector('#study-data').textContent).records.at(-1);
+        const [x, y] = row.points[i];
+        img.dispatchEvent(new MouseEvent('click', {
+          clientX: Math.round(bounds.x + bounds.width * x / 100),
+          clientY: Math.round(bounds.y + bounds.height * y / 100),
+        }));
+      }, i);
+      assert.equal(await picker.inputValue(), String(count - 1));
+    }
+  }
+}
+
 async function checkTools(page, audit) {
   await page.goto(base + 'atlas.html');
   await settle(page);
@@ -479,6 +521,7 @@ async function run() {
           errors.push('Outbound request ' + r.url());
       });
       const audit = width === 1440;
+      await checkStudies(page, audit);
       await checkTools(page, audit);
       await catalog(page);
       await layout(page, audit);

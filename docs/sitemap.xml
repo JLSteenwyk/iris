@@ -166,6 +166,24 @@
     </image:image>
   </url>
   <url>
+    <loc>https://jlsteenwyk.com/iris/yeast-carbon-breadth.html</loc>
+    <image:image>
+      <image:loc>https://jlsteenwyk.com/iris/images/yeast-1640.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://jlsteenwyk.com/iris/godwit-migration.html</loc>
+    <image:image>
+      <image:loc>https://jlsteenwyk.com/iris/images/flight-1640.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://jlsteenwyk.com/iris/trappist-1-transits.html</loc>
+    <image:image>
+      <image:loc>https://jlsteenwyk.com/iris/images/transit-1640.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://jlsteenwyk.com/iris/python-r.html</loc>
     <image:image>
       <image:loc>https://jlsteenwyk.com/iris/images/rows_python-1640.webp</image:loc>

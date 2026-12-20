@@ -94,6 +94,8 @@ def main():
                 ".xml",
                 ".txt",
                 ".zip",
+                ".pdf",
+                ".csv",
                 ".svg",
                 ".json",
                 ".woff2",

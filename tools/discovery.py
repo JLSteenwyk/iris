@@ -10,6 +10,7 @@ from atlas_pages import LAYOUTS
 from captions import CAPTIONS
 from cases import CASES, View
 from methods import METHODS, SOURCES
+from studies import PAPERS, evidence
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
@@ -86,6 +87,18 @@ SKILLS = {
 }
 
 
+STUDY_PAGES = {
+    slug: Page(
+        slug + ".html",
+        study.title + " | Iris",
+        study.description,
+        (View("Figure", f"examples/published-studies/figures/{study.key}.pdf", study.text("alt")),),
+        "Published data",
+    )
+    for slug, study in PAPERS.items()
+}
+
+
 ATLAS_PAGE = Page(
     "atlas.html",
     "Editable scientific figure templates | Iris atlas",
@@ -147,6 +160,14 @@ def schema(page, images):
                 for i, c in enumerate(CASES, 1)
             ],
         }
+    if page == HOME:
+        main["hasPart"] = [
+            {"@type": "TechArticle", "@id": p.url + "#page", "name": p.title, "url": p.url}
+            for p in STUDY_PAGES.values()
+        ]
+    study = PAPERS.get(page.path.removesuffix(".html"))
+    if study:
+        main.update(evidence(study, page.url, BASE))
     if page == ATLAS_PAGE:
         main["@type"] = "CollectionPage"
         main["mainEntity"] = {
@@ -173,6 +194,9 @@ def schema(page, images):
 def head(page, proof=None):
     images = []
     takeaways = CAPTIONS.get(page.path.removesuffix(".html"), {})
+    study = PAPERS.get(page.path.removesuffix(".html"))
+    if study:
+        takeaways = {"Figure": study.text("caption")}
     for view in reversed(page.views):
         src, w, h = proof(view.file, 1640)
         images.append(
@@ -250,6 +274,7 @@ def indexes(out, proof):
     for page in [
         HOME,
         *SKILLS.values(),
+        *STUDY_PAGES.values(),
         TUTORIAL,
         ATLAS_PAGE,
         SIZE_PAGE,
@@ -285,6 +310,13 @@ def indexes(out, proof):
         f"- [How to cite Iris]({GIT}/blob/main/CITATION.cff)",
         f"- [Dataset and licensing details]({GIT}/blob/main/CREDITS.md)",
     ]
+    lines += ["", "## Figures from published studies", ""]
+    for slug, page in STUDY_PAGES.items():
+        study = PAPERS[slug]
+        lines.append(
+            f"- [{study.title}]({page.url}) — {page.description} "
+            f"[Paper](https://doi.org/{study.source['doi']})"
+        )
     for section in dict.fromkeys(c.section for c in CASES):
         lines += ["", "## " + section, ""]
         for c in CASES:
