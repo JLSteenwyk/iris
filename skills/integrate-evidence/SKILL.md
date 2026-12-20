@@ -26,3 +26,5 @@ Try reading the evidence with the illustration hidden. Name the additional decis
 For example, a receptor sketch cannot establish occupancy. Show which state separates two predictions, how many outcomes were measured and where each outcome fell. A missing eighth observation changes the denominator even when the seven dots favor one model.
 
 If installed, `../iris/scripts/figures.py mechanism --design integrated --out demo` (run with Python) demonstrates this comparison using simulated data. Consult the sibling skill's `references/cartoons.md` for other arrangements. Adapt the scientific drawing and the encoding together. Deliver editable sources, a proof, a legend and a short accessible description.
+
+[Worked example · Which control separates the models?](https://jlsteenwyk.com/iris/integrate-evidence.html#example)

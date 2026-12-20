@@ -8,6 +8,10 @@ Each skill page includes a worked example, a check, source files and a prompt. E
 
 - [Install Iris](https://jlsteenwyk.com/iris/#install)
 - [Python and R tutorial](https://jlsteenwyk.com/iris/python-r.html): Rebuild the same illustrated bar chart with Matplotlib or ggplot2. Compare downloadable PDFs, inspect the scripts and check the counts behind each percentage.
+- [Editable figure atlas](https://jlsteenwyk.com/iris/atlas.html): Search 22 editable scientific figure projects. Compare 11 layouts at 89 and 183 mm, inspect PDFs and download the inputs, styles and rebuild instructions.
+- [Figure size calculator](https://jlsteenwyk.com/iris/figure-size.html): Calculate printed font size, effective image resolution and required pixels for journal figures. Compare scaled and recomposed single-column figures.
+- [Image resolution calculator](https://jlsteenwyk.com/iris/figure-size.html#resolution)
+- [Color vision simulator](https://jlsteenwyk.com/iris/colorblind-friendly.html#simulator)
 - [Source code](https://github.com/JLSteenwyk/iris)
 - [How to cite Iris](https://github.com/JLSteenwyk/iris/blob/main/CITATION.cff)
 - [Dataset and licensing details](https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md)

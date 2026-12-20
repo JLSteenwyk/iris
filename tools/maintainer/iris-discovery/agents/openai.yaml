@@ -1,0 +1,4 @@
+interface:
+  display_name: "Iris Discovery"
+  short_description: "Check Iris gallery links, examples and search metadata"
+  default_prompt: "Use $iris-discovery to audit the Iris gallery and the links from science-skills before a release."

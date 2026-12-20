@@ -24,3 +24,5 @@ python scripts/venus.py --out /path/to/new-folder
 ```
 
 The script demonstrates one simplified system with a backward spin. Redesign the geometry and definitions for a new subject.
+
+[Worked example · What makes a day on Venus?](https://jlsteenwyk.com/iris/infographic.html#example)

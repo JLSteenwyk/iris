@@ -23,3 +23,5 @@ Start in millimetres for print and pixels for a fixed screen. Deduct side margin
 Export at the intended dimensions without automatic tight cropping. Inspect the placed PDF in color and gray. Trace every leader, check the outermost tick and longest name, and read both adjacent panels with the other hidden. If the mark depends entirely on the other panel's legend, bring the key closer. Supply the editable composition and its native dimensions.
 
 The full collection includes `../iris/templates/plates/series.py` with a weighted box splitter, repeated case headers, interval enlargement guides and ordered end labels. Use the companion `references/illustrated-series.md` for the worked leaf comparison.
+
+[Worked example · Can you still see the missing visit at 89 mm?](https://jlsteenwyk.com/iris/compose-figure.html#example)

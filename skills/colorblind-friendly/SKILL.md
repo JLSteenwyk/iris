@@ -43,3 +43,5 @@ Open `review/index.html` offline. Switch both figures together between original,
 The tool renders PDF, self-contained SVG, PNG, JPEG and TIFF on white. Export the intended background explicitly. For complex SVGs compare the original preview with the authoring tool or use a PDF. The simulations use linearized sRGB, relative luminance for gray and [Machado et al.](https://doi.org/10.1109/TVCG.2009.113) matrices at severity 100. They are inspection aids. They cannot certify accessibility, print quality or any individual reader's experience.
 
 Return the revised editable source and requested exports, the comparison proofs and a short account of the distinctions restored. Identify residual problems and state which checks actually ran. Simulation images are review copies only.
+
+[Worked example · Which two plants meet at day seven?](https://jlsteenwyk.com/iris/colorblind-friendly.html#example)

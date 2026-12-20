@@ -24,3 +24,5 @@ python "$S/scripts/preflight.py" Figure2.pdf --journal nature --at-width-mm 89 \
 ```
 
 Report measured values, requirements, repairs and remaining checks separately. An automated result cannot establish publication eligibility, editorial acceptance or biological accuracy. Preserve the original files unless replacement was requested.
+
+[Worked example · What happens at one-column width?](https://jlsteenwyk.com/iris/journal-ready.html#example)

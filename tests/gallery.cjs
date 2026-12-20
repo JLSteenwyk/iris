@@ -374,6 +374,84 @@ async function colorReview(page) {
   }
 }
 
+async function checkTools(page, audit) {
+  await page.goto(base + 'atlas.html');
+  await settle(page);
+  await layout(page, audit);
+  const layouts = page.locator('.atlas-grid li:visible');
+  assert.equal(await layouts.count(), 11);
+  assert.equal(await page.locator('.atlas-grid a[download]').count(), 22);
+  await page.locator('[data-filter="Images"]').click();
+  assert.equal(await layouts.count(), 2);
+  await page.fill('#search', 'scale bar');
+  assert.equal(await layouts.count(), 1);
+  await page.locator('#spatial [data-view="89"]').click();
+  assert(await page.locator('#spatial-89').isVisible());
+  await page.locator('#spatial [data-view="89"]').press('ArrowRight');
+  assert(await page.locator('#spatial-183').isVisible());
+  await page.locator('#spatial-183 .enlarge').click();
+  assert(await page.locator('#viewer').isVisible());
+  await page.keyboard.press('Escape');
+  await page.fill('#search', 'unknownzz');
+  await page.locator('[data-reset]').click();
+  assert.equal(await layouts.count(), 11);
+  await page.goto(base + 'figure-size.html');
+  await settle(page);
+  await layout(page, audit);
+  const result = page.locator('#type-size .size-output strong');
+  assert.equal(await result.textContent(), '3.1 pt');
+  await page.fill('[name=placed]', '183');
+  assert.equal(await result.textContent(), '6.4 pt');
+  await page.fill('[name=original]', '0');
+  assert.equal(await result.textContent(), '—');
+  await page.locator('#type-size .reset').click();
+  assert.equal(await result.textContent(), '3.1 pt');
+  const ppi = page.locator('#resolution .size-output');
+  assert((await ppi.textContent()).includes('1,052 pixels'));
+  await page.fill('[name=width]', '25.4');
+  await page.fill('[name=pixels]', '299');
+  assert.equal(await ppi.locator('strong').textContent(), '299 ppi');
+  assert((await ppi.textContent()).includes('reduce the print width'));
+  await page.fill('[name=pixels]', '300');
+  assert((await ppi.textContent()).includes('meets the chosen target'));
+  await page.goto(base + 'colorblind-friendly.html#simulator');
+  const input = page.locator('#local-figure');
+  await input.setInputFiles(path.join(project, 'docs/vision/after-original.png'));
+  await page.locator('#vision-preview').waitFor();
+  await layout(page, audit);
+  for (const mode of ['protanomaly', 'deuteranomaly', 'tritanomaly', 'gray', 'original']) {
+    await page.locator('[data-model="' + mode + '"]').click();
+    assert.equal(await page.locator('[data-model][aria-pressed=true]').count(), 1);
+    if (audit) {
+      // Compare all pixels against the independent Python rendering.
+      const png = fs.readFileSync(path.join(project, 'docs/vision/after-' + mode + '.png'));
+      const maxError = await page.evaluate(async (encoded) => {
+        const expected = new Image();
+        expected.src = 'data:image/png;base64,' + encoded;
+        await expected.decode();
+        const actual = document.querySelector('#vision-preview canvas');
+        const ref = document.createElement('canvas');
+        ref.width = expected.width;
+        ref.height = expected.height;
+        ref.getContext('2d').drawImage(expected, 0, 0);
+        const pixels = c => c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+        const a = pixels(actual), b = pixels(ref);
+        if (a.length !== b.length) throw Error('Dimensions changed');
+        let max = 0;
+        for (let i = 0; i < a.length; i++) max = Math.max(max, Math.abs(a[i] - b[i]));
+        return max;
+      }, png.toString('base64'));
+      assert(maxError <= 1, mode + ' pixel error ' + maxError);
+    }
+  }
+  await page.locator('#vision-preview .reset').click();
+  assert(await page.locator('#vision-preview').isHidden());
+  assert.equal(await input.inputValue(), '');
+  await input.setInputFiles({ name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('invalid') });
+  await page.locator('#image-state').filter({ hasText: 'Could not read' }).waitFor();
+}
+
+
 async function run() {
   const browser = await chromium.launch({ headless: true });
   try {
@@ -397,10 +475,11 @@ async function run() {
         if (!r.ok() && r.status() !== 304) errors.push(r.status() + ' ' + r.url());
       });
       page.on('request', (r) => {
-        if (!r.url().startsWith(base) && !r.url().startsWith('data:'))
+        if (!r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:'))
           errors.push('Outbound request ' + r.url());
       });
       const audit = width === 1440;
+      await checkTools(page, audit);
       await catalog(page);
       await layout(page, audit);
       let views = 0;

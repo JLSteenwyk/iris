@@ -1,6 +1,6 @@
 # Follow a plant without relying on color
 
-[Compare all five views](https://jlsteenwyk.com/iris/vision/index.html) · [Color alone](color-only.pdf) · [With symbols](with-cues.pdf) · [Editable SVG](with-cues.svg) · [Code](render.py)
+[Compare all five views](https://jlsteenwyk.com/iris/vision/) · [Color alone](color-only.pdf) · [With symbols](with-cues.pdf) · [Editable SVG](with-cues.svg) · [Code](render.py)
 
 Which plants share a leaf span of 14 mm on day seven? The first plot uses four colors with identical circles. One mark covers the other. In the revision a triangle inside a square identifies L3 and L2 at the same location. Follow L3 to 9 mm on day twelve and L2 to 18 mm.
 

@@ -28,3 +28,5 @@ Use the requested medium. For editable schematics prefer named SVG groups or a v
 Inspect the saved artifact at intended size and in monochrome. Follow every leader from the text to its visible endpoint. Confirm silhouette recognition without the label, closed fills, overlap order, number and placement of parts, and any calibrated distances. Distinguish the reference, the reconstruction and the unmeasured conventions in the caption. Include source credits and editable artwork. For publication check the venue's illustration and AI rules before producing final art.
 
 With the full collection consult `../iris/references/illustration.md` and `../iris/templates/plates/art.py` for drawing primitives and landmark examples. The iris example uses one set of anchors for the frontal view and separate scaled outlines for the two measured widths.
+
+[Worked example · Which part is a petal?](https://jlsteenwyk.com/iris/illustrate-science.html#example)

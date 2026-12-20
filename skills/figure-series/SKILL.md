@@ -26,3 +26,5 @@ python "$S/scripts/paper.py" audit proofs --project study/paper.json
 ```
 
 See its `references/manuscripts.md` for shared style fields and `templates/leaf-series/plate.py` for 70 observed specimens followed across two pages. The audit detects file drift. Check scientific agreement separately.
+
+[Worked example · Can you find the same leaf on both pages?](https://jlsteenwyk.com/iris/figure-series.html#example)

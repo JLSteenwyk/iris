@@ -12,6 +12,14 @@ Start with a reading task and one failure a reader could encounter. If a current
 
 The standalone `colorblind-friendly` skill and the Iris plotting templates share the same color measurements. When changing `skills/colorblind-friendly/scripts/color_metrics.py`, copy it to `skills/iris/templates/plates/color_metrics.py`. The collection check detects differences. Keep palette advice in the specialist.
 
+## Gallery discovery
+
+Use the [Iris discovery skill](tools/maintainer/iris-discovery/SKILL.md) for gallery reviews. It is maintained outside the 17 research skills. After a rename, check links from a sibling checkout with `python tools/maintainer/iris-discovery/scripts/check_release.py --science-skills ../science-skills`. The optional `--live` check compares the deployed site with the local release.
+
+Give each skill an example link ending in `#example`. For each new view, add an entry to [the captions](tools/captions.py) keyed by slug and view label. State a finding readers can verify in the proof. Keep the alt text focused on what the picture shows.
+
+The [atlas builder](tools/atlas_pages.py) splits the checked editable archive into individual downloads. To refresh the source material, follow the [atlas instructions](examples/scientific-plotting/atlas/README.md) and compare the new proofs against the archive before replacing them. Both widths use a single layout entry. Update [print tools](tools/print_tools.py) together with the calculator and simulator tests in `tests/gallery.cjs`.
+
 ## Rebuild and review
 
 Use Python 3.12 or later. Run from the repository root with a fresh virtual environment active.

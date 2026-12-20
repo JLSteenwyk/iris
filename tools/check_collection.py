@@ -10,6 +10,7 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import unquote, urlparse
 
 import yaml
+from atlas_pages import LAYOUTS
 from cases import CASES
 from discovery import publish_viewer
 from markdown_it import MarkdownIt
@@ -193,11 +194,13 @@ def links():
     md.extend(ROOT.glob("*.md"))
     for path in md:
         pages[path] = markdown(path)
-    for path in DOCS.glob("*.html"):
+    for path in DOCS.rglob("*.html"):
         page = Resources()
         page.feed(path.read_text(encoding="utf-8"))
         check(len(page.ids) == len(set(page.ids)), f"Duplicate IDs on {path.name}")
-        if path.name == "joint.html":
+        if path == DOCS / "vision/index.html":
+            check({"revision"} <= set(page.ids), "Missing color vision comparison.")
+        elif path.name == "joint.html":
             study = ROOT / "examples/scientific-plotting/iris/joint"
             check(
                 path.read_text(encoding="utf-8") == publish_viewer(
@@ -213,10 +216,13 @@ def links():
             for width in ("89", "183"):
                 for ext in ("svg", "pdf"):
                     check((study / width / f"figure.{ext}").is_file(), f"Missing {width} mm {ext}.")
+        elif path.name == "figure-size.html":
+            check({"type-size", "resolution", "example"} <= set(page.ids) and len(page.views) == 2,
+                  "Check both calculators and print proofs.")
         else:
             check(
                 page.selected == page.views
-                and len(page.views) == 1
+                and len(page.views) == (len(LAYOUTS) if path.name == "atlas.html" else 1)
                 and set(page.buttons) <= set(page.ids),
                 f"{path.name} comparison switch",
             )
@@ -255,7 +261,7 @@ def links():
                 continue
             check(target.exists(), f"Missing in {origin}: {ref}")
             if target.is_dir():
-                target = target / "README.md"
+                target = target / ("index.html" if target.is_relative_to(DOCS) else "README.md")
             if anchor and target in pages:
                 check(anchor in pages[target].ids, f"Unknown anchor in {origin}: {ref}")
             TOTAL["local links"] += 1

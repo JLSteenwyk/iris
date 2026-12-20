@@ -33,3 +33,5 @@ In a full install the folders sit beside this one. Check the relevant `SKILL.md`
 A request to “make this convincing” can mean two things. If the user doubts a claim, verify the underlying comparison before recommending a design change. If the claim is sound but the evidence is hard to follow, name the confusing reading and propose a revision. Never optimize a design to conceal contrary observations.
 
 Example for two audiences. Use `graphical-abstract` for the manuscript. Carry the same comparison, caveat and source IDs into a separate `infographic` for visitors. Choose the starting point based on which deliverable the user asked for first.
+
+[Worked example · One observation or several linked comparisons?](https://jlsteenwyk.com/iris/ask-viz.html#example)

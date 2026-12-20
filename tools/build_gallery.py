@@ -14,12 +14,16 @@ from types import SimpleNamespace
 from xml.etree import ElementTree as ET
 
 import pymupdf
+from atlas_pages import atlas_html, publish_projects
+from captions import CAPTIONS
 from cases import CASES
 from discovery import (
+    ATLAS_PAGE,
     AUTHOR,
     GIT,
     HOME,
     PLUGIN,
+    SIZE_PAGE,
     SKILLS,
     TUTORIAL,
     head,
@@ -30,6 +34,7 @@ from frontispiece import plate
 from icon import build as build_icons
 from methods import METHODS, SOURCES
 from PIL import Image
+from print_tools import calculator, simulator
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
@@ -49,7 +54,8 @@ def esc(s):
 
 def source(path, label):
     if path.startswith("@"):
-        return f'<a href="{esc(path[1:])}">{esc(label)}</a>'
+        offline = ' data-local="vision/index.html"' if path == "@vision/" else ""
+        return f'<a href="{esc(path[1:])}"{offline}>{esc(label)}</a>'
     if not (ROOT / path).is_file():
         raise ValueError(f"Missing gallery resource {path}")
     href = f"{GIT}/blob/main/{path}"
@@ -117,14 +123,14 @@ def shell(page, content):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap top"><a class="brand" href="index.html">{EMBLEM}Iris</a>
-<nav aria-label="Main"><a class="nav-library" href="index.html#skills">Skills</a><a class="nav-study" href="index.html#study">Case study</a>
+<header class="wrap top"><a class="brand" href="./">{EMBLEM}Iris</a>
+<nav aria-label="Main"><a class="nav-library" href="./#skills">Skills</a><a href="atlas.html">Atlas</a><a class="nav-study" href="figure-size.html">Print tools</a>
 <a class="nav-source" href="{GIT}" aria-label="GitHub">{GITHUB}<span>GitHub</span></a>
-<a class="nav-install" href="index.html#install">Install {ARROW}</a></nav></header>
+<a class="nav-install" href="./#install">Install {ARROW}</a></nav></header>
 <main id="main" class="wrap">{content}</main>
 <footer class="wrap">
-<div><a class="brand" href="index.html">{EMBLEM}Iris</a><p>By {esc(AUTHOR)} &nbsp;·&nbsp; AI-assisted examples</p></div>
-<nav aria-label="Resources"><a href="python-r.html">Python &amp; R</a><a href="index.html#cite">Cite Iris</a>{source("CREDITS.md", "Data & credits")}{source("tests/README.md", "Checks")}
+<div><a class="brand" href="./">{EMBLEM}Iris</a><p>By {esc(AUTHOR)} &nbsp;·&nbsp; AI-assisted examples</p></div>
+<nav aria-label="Resources"><a href="figure-size.html">Print tools</a><a href="colorblind-friendly.html#simulator">Color vision</a><a href="python-r.html">Python &amp; R</a><a href="./#cite">Cite Iris</a>{source("CREDITS.md", "Data & credits")}{source("tests/README.md", "Checks")}
 <a href="{GIT}/releases">Releases</a>{source("LICENSE", "MIT")}</nav>
 </footer>
 <dialog aria-label="Enlarged proof" id="viewer">
@@ -184,6 +190,21 @@ def method(slug):
     )
     if slug == "iris":
         links += '<a href="python-r.html">Python and R tutorial</a>'
+    other = {
+        "show-individuals": ("atlas.html#paired", "Paired data template"),
+        "compose-figure": ("atlas.html#time", "Time series template"),
+        "integrate-evidence": ("atlas.html#spatial", "Calibrated image template"),
+        "illustrate-science": ("atlas.html#library", "Editable drawing library"),
+        "prototype-figure": ("atlas.html#mechanism-integrated", "Compare three model layouts"),
+        "stress-test-figure": ("atlas.html#distribution", "Distribution template"),
+        "journal-ready": ("figure-size.html", "Calculate print size"),
+        "improve-figure": ("figure-size.html#resolution", "Check raster resolution"),
+        "colorblind-friendly": ("#simulator", "Try your own image"),
+        "iris": ("atlas.html", "All editable projects"),
+    }
+    if slug in other:
+        url, label = other[slug]
+        links += f'<a href="{url}">{label}</a>'
     return f"""<section class="install notes" id="method">
 <div><span class="eyebrow kicker">Method</span><h2>{esc(item.question)}</h2></div>
 <div><p>{esc(item.answer)}</p><nav class="resources" aria-label="Related skills">{links}</nav></div>
@@ -191,13 +212,13 @@ def method(slug):
 
 
 def tutorial():
-    example = SimpleNamespace(title="Coating and wear", tag="Simulated · 30 specimens", views=TUTORIAL.views)
+    example = SimpleNamespace(slug="python-r", title="Coating and wear", tag="Simulated · 30 specimens", views=TUTORIAL.views)
     py = "skills/iris/templates/rows_template.py"
     r = "skills/iris/templates/rows_template.R"
     python_cmd = f"python -m pip install -r skills/iris/requirements.txt\nmkdir wear-python && (cd wear-python && python ../{py})"
     r_cmd = f"mkdir wear-r && (cd wear-r && Rscript ../{r})"
     return shell(TUTORIAL, f"""
-<nav class="neighbors" aria-label="Tutorial"><a href="index.html#skills">← All skills</a>
+<nav class="neighbors" aria-label="Tutorial"><a href="./#skills">← All skills</a>
 <a href="iris.html">Scientific plotting →</a></nav>
 <div class="heading"><span class="eyebrow">Tutorial &nbsp; / &nbsp; Matplotlib and ggplot2</span>
 <h1>Scientific figures in Python and R</h1>
@@ -251,7 +272,8 @@ def panel(case, start, label, hero=False):
         frame = "view wide" if w / h > 1.5 else "view"
         frames.append(f"""<figure id="view-{i}" class="{frame}" {"hidden" if not selected else ""}>
 {notice}<a class="enlarge" aria-label="Enlarge {esc(v.label)}" href="{proof(v.file, 1640)[0]}" data-label="{esc(case.title + " · " + v.label)}">{img(v, 1640, not selected)}<span aria-hidden="true">⤢</span></a>
-<figcaption>{source(v.file, "Original " + ext)}<span>{esc(case.tag)}</span></figcaption></figure>""")
+<figcaption><span class="takeaway">{esc(CAPTIONS[case.slug][v.label])}</span>
+<span class="proof-links">{source(v.file, "Original " + ext)}<span>{esc(case.tag)}</span></span></figcaption></figure>""")
     tickets = "".join(source(v.file, v.label) for v in case.views)
     return f"""<div class="panel {"feature" if hero else ""}" data-panel>
 <div class="paneltop"><span class="eyebrow">{label}</span>
@@ -294,6 +316,14 @@ def index():
 <input id="search" type="search" autocomplete="off" placeholder="Search skills or studies"></label></div>
 <p id="empty" hidden>No matching skills. <button type="button" data-reset>Clear filters</button></p>
 <ul class="catalog">{cards}</ul></section>
+<section id="workbench" class="install notes">
+<div><span class="eyebrow kicker">Templates and tools</span><h2>From data to print</h2>
+<p>Start with a working project or check your own artwork in the browser.</p></div>
+<nav class="workbench" aria-label="Figure tools">
+<a href="atlas.html">Scientific figure templates {ARROW}<small>Search 22 editable projects and compare column widths.</small></a>
+<a href="figure-size.html">Figure size calculator {ARROW}<small>Check label size and image resolution at print width.</small></a>
+<a href="colorblind-friendly.html#simulator">Color vision simulator {ARROW}<small>Try your image in grayscale and three color vision simulations.</small></a>
+</nav></section>
 <section id="study" class="spotlight">
 <div><span class="eyebrow kicker">Case study &nbsp; / &nbsp; Palmer penguins</span>
 <h2>One dataset, <em>opposite trends.</em></h2>
@@ -385,7 +415,7 @@ def detail(case, i):
     return shell(
         SKILLS[case.slug],
         f"""
-<nav class="neighbors" aria-label="Skill pages"><a href="index.html#skills">← All skills</a>
+<nav class="neighbors" aria-label="Skill pages"><a href="./#skills">← All skills</a>
 <span>{i + 1:02d} / {len(CASES)}</span><div><a href="{prev.slug}.html" aria-label="Previous skill, {esc(prev.title)}">Previous</a>
 <a href="{nxt.slug}.html" aria-label="Next skill, {esc(nxt.title)}">Next →</a></div></nav>
 <div class="heading"><span class="eyebrow">{case.section} &nbsp; / &nbsp; {case.slug}</span>
@@ -397,12 +427,13 @@ def detail(case, i):
 <h3>Check it yourself</h3><p>{esc(case.verify)}</p>
 <div class="resources">{links}{resources}</div>{citations}</div></section>
 {method(case.slug)}
+{simulator() if case.slug == "colorblind-friendly" else ""}
 <section class="try" id="prompt"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
 <p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
 <div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
 <button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plugin" aria-pressed="false">Claude plugin</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
 <div data-skill="{case.slug}" data-command="{esc(case.prompt)}">{copybox(code, "example prompt", "wide")}</div>
-<div class="resources">{source(raw, "Read SKILL.md")}<a href="index.html#install">Installation</a></div></div></section>
+<div class="resources">{source(raw, "Read SKILL.md")}<a href="./#install">Installation</a></div></div></section>
 <nav class="following" aria-label="Continue"><a class="textlink" href="{prev.slug}.html">← {esc(prev.title)}</a><a class="textlink" href="{nxt.slug}.html">{esc(nxt.title)} →</a></nav>""",
     )
 
@@ -431,6 +462,14 @@ def main():
     vision = OUT / "vision/index.html"
     for url, original, output in (("joint.html", joint, OUT / "joint.html"), ("vision/", vision, vision)):
         output.write_text(publish_viewer(url, original.read_text(encoding="utf-8")), encoding="utf-8")
+    publish_projects(OUT)
+    titles = {c.slug: c.title for c in CASES}
+    (OUT / ATLAS_PAGE.path).write_text(
+        shell(ATLAS_PAGE, atlas_html(img, proof, source, titles)), encoding="utf-8"
+    )
+    (OUT / SIZE_PAGE.path).write_text(
+        shell(SIZE_PAGE, calculator(img, source, BY_NAME["journal-ready"])), encoding="utf-8"
+    )
     (OUT / TUTORIAL.path).write_text(tutorial(), encoding="utf-8")
     (OUT / "index.html").write_text(index(), encoding="utf-8")
     for i, c in enumerate(CASES):

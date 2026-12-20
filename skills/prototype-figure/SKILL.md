@@ -26,3 +26,5 @@ Produce actual small proofs or an accessible switcher. Label them neutrally. Com
 Choose a preferred layout with one reason tied to the primary test and one tradeoff. If the user requested all candidates, preserve them with editable sources. Otherwise advance the chosen one and keep the comparison as supporting material.
 
 With the full collection run `python ../iris/scripts/compose.py --journal nature --width-mm 89 --out choices` from this skill's directory, using a writable absolute destination. The example uses simulated receptor data. The optional `--readers` creates local materials. Do not distribute them without permission.
+
+[Worked example · Where should the reader look first?](https://jlsteenwyk.com/iris/prototype-figure.html#example)

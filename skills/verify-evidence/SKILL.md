@@ -20,3 +20,5 @@ For a joint view recover the axes from ticks. Reconstruct the ID set behind each
 Return a short audit table with the location, expected and observed values, tolerance, disposition and consequence. Distinguish verified, contradicted and unresolved claims. Report coverage as checked versus eligible. With only an aggregate or image, state the limits. Avoid assuming missing units.
 
 The optional `../iris/templates/leaf-series/verify.py` demonstrates independent area recovery by triangulation and checks PDF positions and SVG contours. It is specific to the supplied leaf schema. For a different figure derive a matching reader or do a documented manual check.
+
+[Worked example · Did every class reach 80% recall?](https://jlsteenwyk.com/iris/verify-evidence.html#example)

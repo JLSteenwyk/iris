@@ -4,7 +4,7 @@
 
 **Iris is a collection of 17 open-source scientific visualization skills for Claude Code and Codex.** Turn a data table into a scientific figure, draw the anatomy behind a measurement, or build a graphical abstract. Each worked example includes a prompt, source files and a check you can repeat.
 
-[Explore all 17 skills](https://jlsteenwyk.com/iris/) · [Install](#install) · [Download the offline kit or skills only](https://github.com/JLSteenwyk/iris/releases/latest) · [Get 22 editable projects](examples/scientific-plotting/atlas/editable-projects.zip)
+[Explore all 17 skills](https://jlsteenwyk.com/iris/) · [Install](#install) · [Download the offline kit or skills only](https://github.com/JLSteenwyk/iris/releases/latest) · [Browse 22 editable projects](https://jlsteenwyk.com/iris/atlas.html)
 
 [![The pooled association between penguin bill length and depth is negative. It is positive within each of three species, identified by shape and original schematic portraits.](examples/graphical-abstract/figure.png)](examples/graphical-abstract/)
 
@@ -71,7 +71,13 @@ The main skill works on its own. Use a specialist when a particular step needs m
 
 The illustrated cases use original drawings, measured geometry where available and the [ggpubfigs and pypubfigs themes](skills/iris/references/style.md). The [composition guide](skills/iris/references/illustrated-series.md) explains how to borrow reading strategies from a figure reference and build new artwork from the study itself.
 
-Iris preserves the colors in your figure. To make it readable without relying on color alone, use `$colorblind-friendly` in Codex or `/colorblind-friendly` in a direct Claude Code install. [Compare the original and revised curves](https://jlsteenwyk.com/iris/vision/index.html) or [review a saved figure](skills/colorblind-friendly/SKILL.md) in grayscale and three simulated color vision views.
+Iris preserves the colors in your figure. To make it readable without relying on color alone, use `$colorblind-friendly` in Codex or `/colorblind-friendly` in a direct Claude Code install. [Compare the original and revised curves](https://jlsteenwyk.com/iris/vision/) or [review a saved figure](skills/colorblind-friendly/SKILL.md) in grayscale and three simulated color vision views.
+
+## Figure templates and browser tools
+
+[Search the figure atlas](https://jlsteenwyk.com/iris/atlas.html) or [download all 22 editable projects](examples/scientific-plotting/atlas/editable-projects.zip). Each of the 11 layouts has a single-column and a two-column version. These examples use simulations and schematic drawings.
+
+Check [label size](https://jlsteenwyk.com/iris/figure-size.html), [image resolution](https://jlsteenwyk.com/iris/figure-size.html#resolution) and [color vision](https://jlsteenwyk.com/iris/colorblind-friendly.html#simulator) in the browser. The tools run locally and do not upload your image.
 
 ## Rebuild a first figure
 

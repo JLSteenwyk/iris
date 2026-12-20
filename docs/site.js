@@ -10,6 +10,8 @@ const select = (items, selected) => {
   for (const item of items) item.setAttribute('aria-pressed', String(item === selected));
 };
 if (location.protocol === 'file:') {
+  // A directory URL resolves to a folder listing when the kit is opened from disk.
+  for (const link of all('a[href="./"], a[href^="./#"]')) link.href = 'index.html' + link.hash;
   for (const link of all('[data-local]')) link.href = link.dataset.local;
 }
 
@@ -37,7 +39,8 @@ if (filters) {
       if (!card.hidden) total++;
     }
     one('#empty').hidden = total > 0;
-    announce(total + (total === 1 ? ' matching skill' : ' matching skills'));
+    const label = one('.atlas-grid') ? 'layout' : 'skill';
+    announce(total + ' matching ' + label + (total === 1 ? '' : 's'));
   };
   for (const button of buttons) {
     button.addEventListener('click', () => {

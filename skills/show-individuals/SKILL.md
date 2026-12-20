@@ -24,3 +24,5 @@ Offer a readable row index alongside any interactive view. A point should reveal
 Reconcile the displayed multiplicities with source counts, including missing, filtered and censored data. Inspect visible interiors on a raster of the final export. Check that the marks survive a grayscale proof and that no tooltip is necessary to understand a printed result. Provide the key-to-mark table when possible.
 
 A useful test is a pair of different species sharing coordinates. One opaque symbol hides the second species. Split shapes, repeat the identities in a detail view, and retain the common center. The full collection's `../iris/references/observations.md` and `templates/plates/distribution.py` in that skill cover these choices and a lane planner.
+
+[Worked example · How many flowers are hidden by a single point?](https://jlsteenwyk.com/iris/show-individuals.html#example)

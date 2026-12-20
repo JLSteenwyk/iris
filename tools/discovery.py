@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from atlas_pages import LAYOUTS
+from captions import CAPTIONS
 from cases import CASES, View
 from methods import METHODS, SOURCES
 
@@ -84,6 +86,22 @@ SKILLS = {
 }
 
 
+ATLAS_PAGE = Page(
+    "atlas.html",
+    "Editable scientific figure templates | Iris atlas",
+    "Search 22 editable scientific figure projects. Compare 11 layouts at 89 and 183 mm, inspect PDFs and download the inputs, styles and rebuild instructions.",
+    tuple(view for layout in LAYOUTS for view in layout.views),
+    "Atlas",
+)
+SIZE_PAGE = Page(
+    "figure-size.html",
+    "Figure size and image resolution calculator | Iris",
+    "Calculate printed font size, effective image resolution and required pixels for journal figures. Compare scaled and recomposed single-column figures.",
+    SKILLS["journal-ready"].views,
+    "Print tools",
+)
+
+
 def schema(page, images):
     """The collection, software and individual articles have distinct identities."""
     software = {
@@ -129,11 +147,32 @@ def schema(page, images):
                 for i, c in enumerate(CASES, 1)
             ],
         }
+    if page == ATLAS_PAGE:
+        main["@type"] = "CollectionPage"
+        main["mainEntity"] = {
+            "@type": "ItemList",
+            "name": "Scientific figure layouts",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": i,
+                    "name": item.title,
+                    "url": page.url + "#" + item.slug,
+                }
+                for i, item in enumerate(LAYOUTS, 1)
+            ],
+        }
+    if page == SIZE_PAGE:
+        main["citation"] = [
+            {"@type": "CreativeWork", "url": url, "name": name}
+            for name, url in SOURCES["journal-ready"]
+        ]
     return {"@context": "https://schema.org", "@graph": [main, software]}
 
 
 def head(page, proof=None):
     images = []
+    takeaways = CAPTIONS.get(page.path.removesuffix(".html"), {})
     for view in reversed(page.views):
         src, w, h = proof(view.file, 1640)
         images.append(
@@ -142,14 +181,17 @@ def head(page, proof=None):
                 "contentUrl": BASE + src,
                 "width": w,
                 "height": h,
-                "caption": view.alt,
+                "description": view.alt,
+                "caption": takeaways.get(view.label, view.alt),
             }
         )
     data = json.dumps(schema(page, images), ensure_ascii=False, separators=(",", ":"))
     return metadata(
         page,
         page.card,
-        images[0]["caption"]
+        "Scientific figure templates and an example paired measurement plot."
+        if page == ATLAS_PAGE
+        else images[0]["description"]
         if images
         else "Iris. A blue iris beside a plot of petal and sepal lengths.",
     ) + ('\n<script type="application/ld+json">' + data.replace("<", "\\u003c") + "</script>")
@@ -191,6 +233,8 @@ def publish_viewer(path, original):
     end = original.index("</title>", start) + len("</title>")
     link = ("../" if path.endswith("/") else "") + parent.path
     back = f'<p><a href="{link}">Read the Iris study · {html.escape(parent.title.removesuffix(" | Iris"))}</a></p>'
+    if path == "vision/":
+        back += '<p><a href="../colorblind-friendly.html#simulator">Simulate color vision with your own image</a></p>'
     return (original[:start] + markup + original[end:]).replace("</footer>", back + "</footer>")
 
 
@@ -203,7 +247,14 @@ def indexes(out, proof):
         xmlns="http://www.sitemaps.org/schemas/sitemap/0.9",
         attrib={"xmlns:image": "http://www.google.com/schemas/sitemap-image/1.1"},
     )
-    for page in [HOME, *SKILLS.values(), TUTORIAL, *(viewer(p)[0] for p in VIEWERS)]:
+    for page in [
+        HOME,
+        *SKILLS.values(),
+        TUTORIAL,
+        ATLAS_PAGE,
+        SIZE_PAGE,
+        *(viewer(p)[0] for p in VIEWERS),
+    ]:
         node = ET.SubElement(root, "url")
         ET.SubElement(node, "loc").text = page.url
         for view in page.views:
@@ -226,6 +277,10 @@ def indexes(out, proof):
         "",
         f"- [Install Iris]({BASE}#install)",
         f"- [Python and R tutorial]({TUTORIAL.url}): {TUTORIAL.description}",
+        f"- [Editable figure atlas]({ATLAS_PAGE.url}): {ATLAS_PAGE.description}",
+        f"- [Figure size calculator]({SIZE_PAGE.url}): {SIZE_PAGE.description}",
+        f"- [Image resolution calculator]({SIZE_PAGE.url}#resolution)",
+        f"- [Color vision simulator]({SKILLS['colorblind-friendly'].url}#simulator)",
         f"- [Source code]({GIT})",
         f"- [How to cite Iris]({GIT}/blob/main/CITATION.cff)",
         f"- [Dataset and licensing details]({GIT}/blob/main/CREDITS.md)",

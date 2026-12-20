@@ -26,3 +26,5 @@ python scripts/abstract.py --out /path/to/bills
 ```
 
 The example contrasts a pooled association with three within-species associations. A pooled trend alone would give the wrong impression about every species. Three portraits identify the groups. The [full plotting example](https://github.com/JLSteenwyk/iris/blob/main/skills/iris/references/palmer-study.md) adds a measurement schematic, resolves coincident points, and checks the signs by season. The example is specific to this study. Check the grouping and redraft the biological view before transferring it.
+
+[Worked example · When does a downward trend turn upward?](https://jlsteenwyk.com/iris/graphical-abstract.html#example)

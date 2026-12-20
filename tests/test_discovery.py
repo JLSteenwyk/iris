@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
 from xml.etree import ElementTree as ET
+from zipfile import ZipFile
 
 import yaml
 from PIL import Image
@@ -15,7 +16,10 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 sys.path.insert(0, str(ROOT / "tools"))
+from atlas_pages import ARCHIVE, LAYOUTS, WIDTHS, archive_name
+from captions import CAPTIONS
 from cases import CASES
+from discovery import ATLAS_PAGE, SIZE_PAGE, TUTORIAL
 from methods import METHODS, SOURCES
 
 CITATION = yaml.safe_load((ROOT / "CITATION.cff").read_text())
@@ -33,6 +37,7 @@ class Document(HTMLParser):
         self.hrefs = set()
         self.ids = set()
         self.images = {}
+        self.takeaways = []
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
 
@@ -40,6 +45,8 @@ class Document(HTMLParser):
         attr = dict(attrs)
         if "id" in attr:
             self.ids.add(attr["id"])
+        if tag == "span" and attr.get("class") == "takeaway":
+            self.current = "takeaway"
         if tag == "meta" and "content" in attr:
             self.put(attr.get("property", attr.get("name")), attr["content"])
         if tag == "link" and attr["rel"] in ("canonical", "sitemap"):
@@ -56,6 +63,9 @@ class Document(HTMLParser):
     current = None
 
     def handle_data(self, data):
+        if self.current == "takeaway":
+            self.takeaways.append(data)
+            self.current = None
         if self.current:
             self.put(self.current, data)
             self.current = None
@@ -85,7 +95,7 @@ class DiscoveryTest(unittest.TestCase):
         for u in urls:
             doc = self.docs[u.findtext("s:loc", namespaces=NS)]
             expected = {BASE + path for path in doc.images if path.endswith("-1640.webp")}
-            if "example" in doc.ids:
+            if "example" in doc.ids or "layouts" in doc.ids:
                 self.assertCountEqual(
                     [node.text for node in u.findall("i:image/i:loc", NS)], expected
                 )
@@ -119,7 +129,7 @@ class DiscoveryTest(unittest.TestCase):
     def test_structured_data(self):
         listed = set()
         for url, doc in self.docs.items():
-            if url not in self.skills | {BASE, BASE + "python-r.html"}:
+            if url not in self.skills | {BASE, TUTORIAL.url, ATLAS_PAGE.url, SIZE_PAGE.url}:
                 continue
             data = json.loads(doc.tags["schema"])
             main, software = data["@graph"]
@@ -131,8 +141,17 @@ class DiscoveryTest(unittest.TestCase):
             if url == BASE:
                 listed = {i["url"] for i in main["mainEntity"]["itemListElement"]}
                 continue
-            self.assertEqual(main["@type"], "TechArticle")
+            if url == ATLAS_PAGE.url:
+                self.assertEqual(main["@type"], "CollectionPage")
+                items = main["mainEntity"]["itemListElement"]
+                self.assertEqual(
+                    [i["url"] for i in items], [url + "#" + item.slug for item in LAYOUTS]
+                )
+            else:
+                self.assertEqual(main["@type"], "TechArticle")
             slug = url.removeprefix(BASE).removesuffix(".html")
+            if url == SIZE_PAGE.url:
+                slug = "journal-ready"
             references = main.get("citation", [])
             self.assertEqual(len(references), len(SOURCES.get(slug, ())))
             for reference in references:
@@ -140,10 +159,53 @@ class DiscoveryTest(unittest.TestCase):
                 self.assertIn(reference["url"], (ROOT / "CREDITS.md").read_text())
             for item in main["image"]:
                 src = item["contentUrl"].removeprefix(BASE)
-                self.assertEqual(doc.images[src], item["caption"])
+                self.assertEqual(doc.images[src], item["description"])
+                if doc.takeaways:
+                    self.assertIn(item["caption"], doc.takeaways)
                 with Image.open(DOCS / src) as img:
                     self.assertEqual(img.size, (item["width"], item["height"]))
         self.assertEqual(listed, self.skills)
+
+    def test_worked_examples(self):
+        examples = {c.slug: c.views for c in CASES}
+        examples["python-r"] = TUTORIAL.views
+        for slug, views in examples.items():
+            url = BASE + slug + ".html"
+            page = self.docs[url]
+            captions = [CAPTIONS[slug][v.label] for v in views]
+            self.assertEqual(page.takeaways, captions)
+            self.assertEqual(len(set(captions)), len(views))
+            for v, caption in zip(views, captions):
+                self.assertNotIn(caption, (v.alt, v.label, ""))
+            if slug != "python-r":
+                skill = (ROOT / "skills" / slug / "SKILL.md").read_text()
+                self.assertIn("](" + url + "#example)", skill)
+        self.assertEqual(
+            self.docs[BASE].takeaways, self.docs[BASE + "graphical-abstract.html"].takeaways
+        )
+
+    def test_atlas_downloads(self):
+        atlas = self.docs[ATLAS_PAGE.url]
+        self.assertEqual((DOCS / "projects/iris-atlas.zip").read_bytes(), ARCHIVE.read_bytes())
+        self.assertIn("projects/iris-atlas.zip", atlas.hrefs)
+        with ZipFile(ARCHIVE) as bundle:
+            for layout in LAYOUTS:
+                self.assertIn(layout.slug, atlas.ids)
+                for width in WIDTHS:
+                    name = archive_name(layout, width)
+                    prefix = f"{layout.slug}-nature{width}/"
+                    self.assertIn(name, atlas.hrefs)
+                    with ZipFile(DOCS / name) as archive:
+                        self.assertIsNone(archive.testzip())
+                        self.assertIn("START-HERE.txt", archive.namelist())
+                        self.assertCountEqual(
+                            [prefix + f for f in archive.namelist()],
+                            [f for f in bundle.namelist() if f.startswith(prefix)],
+                        )
+                        for f in archive.namelist():
+                            self.assertEqual(
+                                archive.read(f), bundle.read(prefix + f), name + "/" + f
+                            )
 
     def test_reader_paths(self):
         reached = {BASE}
@@ -151,6 +213,7 @@ class DiscoveryTest(unittest.TestCase):
         while queue:
             url = queue.pop()
             for href in self.docs[url].hrefs:
+                self.assertFalse(href.split("#")[0].endswith("index.html"), (url, href))
                 target = urljoin(url, href).split("#")[0].removesuffix("index.html")
                 if target in self.docs and target not in reached:
                     reached.add(target)

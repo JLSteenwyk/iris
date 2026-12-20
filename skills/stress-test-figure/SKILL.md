@@ -25,3 +25,5 @@ Pick cases relevant to the data. Do not synthesize invalid biological values jus
 Check the saved PDF or SVG and its rasterized appearance. A clean exit code or unchanged screenshot alone cannot verify the result. Classify silent misrepresentation above a controlled diagnostic. Give a minimal reproduction for each failure. If repair was requested, retest both the failure and unmodified input, then regenerate the deliverable from the originals. Keep synthetic outputs out of the paper.
 
 In the complete collection see `../iris/references/proof-review.md` for changed-result checks and threshold geometry.
+
+[Worked example · What happens if all 60 values tie?](https://jlsteenwyk.com/iris/stress-test-figure.html#example)

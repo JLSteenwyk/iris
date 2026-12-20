@@ -93,7 +93,7 @@ CASES = [
         "Trace the triangles for L3 from day seven to day twelve. Its leaf span falls to 9 mm. Follow the squares for L2 to 18 mm. The gap at day five is a missing measurement.",
         "Make this figure colorblind-friendly. Keep the data and colors fixed. Repair overlapping symbols, label each series and preserve missing visits. Compare both exports in grayscale and three simulated color vision views.",
         (
-            ("Compare all five views", "@vision/index.html"),
+            ("Compare all five views", "@vision/"),
             ("Study", "examples/colorblind-friendly/README.md"),
             ("Observations", INPUT + "time.csv"),
             ("Editable figure", "examples/colorblind-friendly/with-cues.svg"),
