@@ -3,17 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Turn approved edits into a convention with a clear scope.">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#faf9f4">
-<meta property="og:title" content="Learn a lab style · Iris">
-<meta property="og:description" content="Turn approved edits into a convention with a clear scope.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://jlsteenwyk.com/iris/images/cover.png">
+<title>Build a reusable figure style for a research lab | Iris</title>
+<meta name="description" content="Turn approved edits into a reusable style file. Compare visit labels and symbols while checking that the data, pairing rules and estimates stay intact.">
+<link rel="canonical" href="https://jlsteenwyk.com/iris/learn-figure-style.html">
+<link rel="sitemap" type="application/xml" href="https://jlsteenwyk.com/iris/sitemap.xml">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="Iris">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jlsteenwyk.com/iris/learn-figure-style.html">
+<meta property="og:title" content="Build a reusable figure style for a research lab | Iris">
+<meta property="og:description" content="Turn approved edits into a reusable style file. Compare visit labels and symbols while checking that the data, pairing rules and estimates stay intact.">
+<meta property="og:image" content="https://jlsteenwyk.com/iris/images/learn-figure-style.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Iris. A blue iris beside a plot of petal and sepal lengths.">
+<meta property="og:image:alt" content="The visits now read First visit and Return visit, with open circles and filled diamonds. The mean paired increase is still 2.81 mm.">
 <meta name="twitter:card" content="summary_large_image">
-<title>Learn a lab style · Iris</title>
+<meta name="twitter:title" content="Build a reusable figure style for a research lab | Iris">
+<meta name="twitter:description" content="Turn approved edits into a reusable style file. Compare visit labels and symbols while checking that the data, pairing rules and estimates stay intact.">
+<meta name="twitter:image" content="https://jlsteenwyk.com/iris/images/learn-figure-style.png">
+<meta name="twitter:image:alt" content="The visits now read First visit and Return visit, with open circles and filled diamonds. The mean paired increase is still 2.81 mm.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://jlsteenwyk.com/iris/learn-figure-style.html#page","url":"https://jlsteenwyk.com/iris/learn-figure-style.html","name":"Build a reusable figure style for a research lab | Iris","description":"Turn approved edits into a reusable style file. Compare visit labels and symbols while checking that the data, pairing rules and estimates stay intact.","inLanguage":"en","author":{"@type":"Person","name":"Jacob L. Steenwyk"},"about":{"@id":"https://jlsteenwyk.com/iris/#software"},"image":[{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/restyled-figure-1640.webp","width":1439,"height":2198,"caption":"The visits now read First visit and Return visit, with open circles and filled diamonds. The mean paired increase is still 2.81 mm."},{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/paired-89-1640.webp","width":1439,"height":2198,"caption":"Open circles identify early measurements and triangles identify late measurements."}],"headline":"Build a reusable figure style for a research lab","isPartOf":{"@id":"https://jlsteenwyk.com/iris/#page"},"articleSection":"Guide"},{"@type":"SoftwareSourceCode","@id":"https://jlsteenwyk.com/iris/#software","name":"Iris","description":"Explore 17 open-source AI agent skills for scientific plotting, illustration, graphical abstracts and figure review. Get Python and R code, data and editable examples.","codeRepository":"https://github.com/JLSteenwyk/iris","url":"https://jlsteenwyk.com/iris/","version":"2.1.0","license":"https://github.com/JLSteenwyk/iris/blob/main/LICENSE","programmingLanguage":["Python","R"],"author":{"@type":"Person","name":"Jacob L. Steenwyk"}}]}</script>
 <link rel="apple-touch-icon" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/svg+xml" href="emblem.svg">
@@ -32,7 +44,7 @@
 <a href="ask-viz.html" aria-label="Next skill, Choose a skill">Next →</a></div></nav>
 <div class="heading"><span class="eyebrow">Guide &nbsp; / &nbsp; learn-figure-style</span>
 <h1>Learn a lab style</h1><p>Turn approved edits into a convention with a clear scope.</p></div>
-<section class="study" aria-label="Worked example">
+<section class="study" id="example" aria-label="Worked example">
 <div class="panel " data-panel>
 <div class="paneltop"><span class="eyebrow">Compare</span>
 <div class="switch" role="group" aria-label="Compare versions" hidden><button type="button" aria-pressed="false" aria-controls="view-0" data-view="0">Starting key</button><button type="button" aria-pressed="true" aria-controls="view-1" data-view="1">Project key</button></div></div>
@@ -45,7 +57,11 @@
 <h2>Which changes belong in a shared style file?</h2><p>Suppose a lab requests visit names and a diamond for the return visit. Save those choices under the condition IDs. Keep the axis range and pairing rules local to the analysis.</p>
 <h3>Check it yourself</h3><p>Rebuilding with the example style file leaves every point in place. Seven complete pairs contribute to the estimate. P7 remains incomplete.</p>
 <div class="resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/comparisons/style.json" data-local="../examples/comparisons/style.json">Style file</a><a href="https://github.com/JLSteenwyk/iris/blob/main/skills/iris/templates/plates/inputs/paired.csv" data-local="../skills/iris/templates/plates/inputs/paired.csv">Measurements</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/comparisons/proof/restyled/marks.json" data-local="../examples/comparisons/proof/restyled/marks.json">Marks</a><a href="https://github.com/JLSteenwyk/iris/blob/main/skills/iris/references/manuscripts.md" data-local="../skills/iris/references/manuscripts.md">Style guide</a></div></div></section>
-<section class="try"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
+<section class="install notes" id="method">
+<div><span class="eyebrow kicker">Method</span><h2>Which plotting choices can a lab reuse?</h2></div>
+<div><p>Save approved names, symbols and line styles under stable condition IDs. Reorder the input and check that the same visit keeps its symbol. Define exclusions, transformations and axis limits for each analysis so a style update cannot silently change the comparison.</p><nav class="resources" aria-label="Related skills"><a href="figure-series.html">Figure series</a><a href="stress-test-figure.html">Stress-test a figure</a></nav></div>
+</section>
+<section class="try" id="prompt"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
 <p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
 <div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
 <button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plugin" aria-pressed="false">Claude plugin</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
@@ -55,7 +71,7 @@
 <nav class="following" aria-label="Continue"><a class="textlink" href="journal-ready.html">← Journal preflight</a><a class="textlink" href="ask-viz.html">Choose a skill →</a></nav></main>
 <footer class="wrap">
 <div><a class="brand" href="index.html"><img class="emblem" width="44" height="44" src="iris-logo.svg" alt=""/>Iris</a><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
-<nav aria-label="Resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
+<nav aria-label="Resources"><a href="python-r.html">Python &amp; R</a><a href="index.html#cite">Cite Iris</a><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
 <a href="https://github.com/JLSteenwyk/iris/releases">Releases</a><a href="https://github.com/JLSteenwyk/iris/blob/main/LICENSE" data-local="../LICENSE">MIT</a></nav>
 </footer>
 <dialog aria-label="Enlarged proof" id="viewer">

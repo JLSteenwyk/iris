@@ -3,17 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Reveal ties, repeated measurements and missing observations.">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#faf9f4">
-<meta property="og:title" content="Show individuals · Iris">
-<meta property="og:description" content="Reveal ties, repeated measurements and missing observations.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://jlsteenwyk.com/iris/images/cover.png">
+<title>How to show overlapping points in a scatterplot | Iris</title>
+<meta name="description" content="Explore 150 flowers at 123 positions in the UCI Iris dataset. Compare split symbols with opaque points and trace records without shifting measured values.">
+<link rel="canonical" href="https://jlsteenwyk.com/iris/show-individuals.html">
+<link rel="sitemap" type="application/xml" href="https://jlsteenwyk.com/iris/sitemap.xml">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="Iris">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jlsteenwyk.com/iris/show-individuals.html">
+<meta property="og:title" content="How to show overlapping points in a scatterplot | Iris">
+<meta property="og:description" content="Explore 150 flowers at 123 positions in the UCI Iris dataset. Compare split symbols with opaque points and trace records without shifting measured values.">
+<meta property="og:image" content="https://jlsteenwyk.com/iris/images/show-individuals.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Iris. A blue iris beside a plot of petal and sepal lengths.">
+<meta property="og:image:alt" content="An iris, dimension keys and four marginal distributions trace the three flowers 102, 115 and 143. Two remain tied on all four measures.">
 <meta name="twitter:card" content="summary_large_image">
-<title>Show individuals · Iris</title>
+<meta name="twitter:title" content="How to show overlapping points in a scatterplot | Iris">
+<meta name="twitter:description" content="Explore 150 flowers at 123 positions in the UCI Iris dataset. Compare split symbols with opaque points and trace records without shifting measured values.">
+<meta name="twitter:image" content="https://jlsteenwyk.com/iris/images/show-individuals.png">
+<meta name="twitter:image:alt" content="An iris, dimension keys and four marginal distributions trace the three flowers 102, 115 and 143. Two remain tied on all four measures.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://jlsteenwyk.com/iris/show-individuals.html#page","url":"https://jlsteenwyk.com/iris/show-individuals.html","name":"How to show overlapping points in a scatterplot | Iris","description":"Explore 150 flowers at 123 positions in the UCI Iris dataset. Compare split symbols with opaque points and trace records without shifting measured values.","inLanguage":"en","author":{"@type":"Person","name":"Jacob L. Steenwyk"},"about":{"@id":"https://jlsteenwyk.com/iris/#software"},"image":[{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/183-figure-1640.webp","width":1640,"height":995,"caption":"An iris, dimension keys and four marginal distributions trace the three flowers 102, 115 and 143. Two remain tied on all four measures."},{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/iris-figure-1640.webp","width":1640,"height":1345,"caption":"Split symbols show 21 pairs and three triples. A ring marks two flowers of different species sharing both lengths."},{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/opaque-1640.webp","width":1640,"height":1266,"caption":"A scatterplot of 150 iris flowers appears to have only 123 points. Shared coordinates obscure records."}],"headline":"How to show overlapping points in a scatterplot","isPartOf":{"@id":"https://jlsteenwyk.com/iris/#page"},"articleSection":"Draw","citation":[{"@type":"CreativeWork","url":"https://doi.org/10.24432/C56C76","name":"Fisher, UCI Iris (1936)"}]},{"@type":"SoftwareSourceCode","@id":"https://jlsteenwyk.com/iris/#software","name":"Iris","description":"Explore 17 open-source AI agent skills for scientific plotting, illustration, graphical abstracts and figure review. Get Python and R code, data and editable examples.","codeRepository":"https://github.com/JLSteenwyk/iris","url":"https://jlsteenwyk.com/iris/","version":"2.1.0","license":"https://github.com/JLSteenwyk/iris/blob/main/LICENSE","programmingLanguage":["Python","R"],"author":{"@type":"Person","name":"Jacob L. Steenwyk"}}]}</script>
 <link rel="apple-touch-icon" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/svg+xml" href="emblem.svg">
@@ -32,7 +44,7 @@
 <a href="compose-figure.html" aria-label="Next skill, Compose a figure">Next →</a></div></nav>
 <div class="heading"><span class="eyebrow">Draw &nbsp; / &nbsp; show-individuals</span>
 <h1>Show individuals</h1><p>Reveal ties, repeated measurements and missing observations.</p></div>
-<section class="study" aria-label="Worked example">
+<section class="study" id="example" aria-label="Worked example">
 <div class="panel " data-panel>
 <div class="paneltop"><span class="eyebrow">Compare</span>
 <div class="switch" role="group" aria-label="Compare versions" hidden><button type="button" aria-pressed="false" aria-controls="view-0" data-view="0">Opaque points</button><button type="button" aria-pressed="false" aria-controls="view-1" data-view="1">Split symbols</button><button type="button" aria-pressed="true" aria-controls="view-2" data-view="2">Check widths</button></div></div>
@@ -46,8 +58,12 @@
 <div class="reason"><span class="eyebrow">UCI Iris · 150 flowers</span>
 <h2>How many flowers are hidden by a single point?</h2><p>The 150 flowers occupy 123 positions. Twenty-one positions hold pairs and three hold triples. A split symbol keeps each piece centered on the same measured pair of lengths.</p>
 <h3>Check it yourself</h3><p>Find 073 and 124. Their petal and sepal lengths coincide at 4.9 and 6.3 cm, but both widths differ. Switch to Check widths. In the record explorer, choose 102 and match by widths to see why only 115 separates.</p>
-<div class="resources"><a href="joint.html">Explore both plots</a><a href="iris.svg">Interactive SVG</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/iris/joint/89/figure.pdf" data-local="../examples/scientific-plotting/iris/joint/89/figure.pdf">Narrow PDF</a><a href="https://github.com/JLSteenwyk/iris/blob/main/skills/iris/references/joint-plots.md" data-local="../skills/iris/references/joint-plots.md">Render and verify</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/iris/iris.csv" data-local="../examples/scientific-plotting/iris/iris.csv">Flowers</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/iris/README.md" data-local="../examples/scientific-plotting/iris/README.md">Study</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/iris/verify.py" data-local="../examples/scientific-plotting/iris/verify.py">Verifier</a></div></div></section>
-<section class="try"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
+<div class="resources"><a href="joint.html">Explore both plots</a><a href="iris.svg">Interactive SVG</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/iris/joint/89/figure.pdf" data-local="../examples/scientific-plotting/iris/joint/89/figure.pdf">Narrow PDF</a><a href="https://github.com/JLSteenwyk/iris/blob/main/skills/iris/references/joint-plots.md" data-local="../skills/iris/references/joint-plots.md">Render and verify</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/iris/iris.csv" data-local="../examples/scientific-plotting/iris/iris.csv">Flowers</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/iris/README.md" data-local="../examples/scientific-plotting/iris/README.md">Study</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/iris/verify.py" data-local="../examples/scientific-plotting/iris/verify.py">Verifier</a></div><p class="citations">Data from <a href="https://doi.org/10.24432/C56C76">Fisher, UCI Iris (1936)</a></p></div></section>
+<section class="install notes" id="method">
+<div><span class="eyebrow kicker">Method</span><h2>How can I reveal exact ties without jitter?</h2></div>
+<div><p>Count records at each coordinate pair before plotting. Split a symbol into one segment per record for small ties, or use a count label for larger groups. Keep the center at the measured position. Here, 99 singles, 21 pairs and 3 triples account for all 150 flowers.</p><nav class="resources" aria-label="Related skills"><a href="stress-test-figure.html">Stress-test a figure</a><a href="colorblind-friendly.html">Colorblind-friendly figures</a></nav></div>
+</section>
+<section class="try" id="prompt"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
 <p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
 <div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
 <button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plugin" aria-pressed="false">Claude plugin</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
@@ -57,7 +73,7 @@
 <nav class="following" aria-label="Continue"><a class="textlink" href="integrate-evidence.html">← Illustrate the evidence</a><a class="textlink" href="compose-figure.html">Compose a figure →</a></nav></main>
 <footer class="wrap">
 <div><a class="brand" href="index.html"><img class="emblem" width="44" height="44" src="iris-logo.svg" alt=""/>Iris</a><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
-<nav aria-label="Resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
+<nav aria-label="Resources"><a href="python-r.html">Python &amp; R</a><a href="index.html#cite">Cite Iris</a><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
 <a href="https://github.com/JLSteenwyk/iris/releases">Releases</a><a href="https://github.com/JLSteenwyk/iris/blob/main/LICENSE" data-local="../LICENSE">MIT</a></nav>
 </footer>
 <dialog aria-label="Enlarged proof" id="viewer">

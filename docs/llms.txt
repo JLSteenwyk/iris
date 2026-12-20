@@ -1,0 +1,50 @@
+# Iris
+
+> Explore 17 open-source AI agent skills for scientific plotting, illustration, graphical abstracts and figure review. Get Python and R code, data and editable examples.
+
+Each skill page includes a worked example, a check, source files and a prompt. Examples distinguish observed data, simulations and schematic drawings.
+
+## Getting started
+
+- [Install Iris](https://jlsteenwyk.com/iris/#install)
+- [Python and R tutorial](https://jlsteenwyk.com/iris/python-r.html): Rebuild the same illustrated bar chart with Matplotlib or ggplot2. Compare downloadable PDFs, inspect the scripts and check the counts behind each percentage.
+- [Source code](https://github.com/JLSteenwyk/iris)
+- [How to cite Iris](https://github.com/JLSteenwyk/iris/blob/main/CITATION.cff)
+- [Dataset and licensing details](https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md)
+
+## Draw
+
+- [Scientific plotting](https://jlsteenwyk.com/iris/iris.html): Turn a data table into a figure someone can check. Darwin’s maize · 15 pairs.
+- [Colorblind-friendly figures](https://jlsteenwyk.com/iris/colorblind-friendly.html): Make a figure readable without relying on color alone. Leaf development · simulated.
+- [Scientific illustration](https://jlsteenwyk.com/iris/illustrate-science.html): Draw a subject from its anatomy and attach labels to the right structures. Iris · Schematic.
+- [Illustrate the evidence](https://jlsteenwyk.com/iris/integrate-evidence.html): Put a proposed explanation beside the observation that tests it. Receptor models · Simulated.
+- [Show individuals](https://jlsteenwyk.com/iris/show-individuals.html): Reveal ties, repeated measurements and missing observations. UCI Iris · 150 flowers.
+
+## Arrange
+
+- [Compose a figure](https://jlsteenwyk.com/iris/compose-figure.html): Fit a multipanel comparison to its real placement width. Leaf growth · Simulated.
+- [Prototype a figure](https://jlsteenwyk.com/iris/prototype-figure.html): Try different reading orders on a fixed set of measurements. Receptor models · Simulated.
+- [Figure series](https://jlsteenwyk.com/iris/figure-series.html): Carry identities, scales and evidence across a main figure and supplement. UCI Leaf · 70 specimens.
+
+## Explain
+
+- [Graphical abstract](https://jlsteenwyk.com/iris/graphical-abstract.html): Condense a paper to one comparison and its essential qualification. Palmer penguins · 342 records.
+- [Scientific infographic](https://jlsteenwyk.com/iris/infographic.html): Explain unfamiliar numbers with a drawing and a scale. Venus · NASA/JPL periods.
+
+## Check
+
+- [Review a figure](https://jlsteenwyk.com/iris/review-figure.html): Read a draft and prioritize the errors before making edits. Object diameters · Simulated.
+- [Improve a figure](https://jlsteenwyk.com/iris/improve-figure.html): Make a targeted revision while preserving the analysis. Acoustics · Simulated.
+- [Verify evidence](https://jlsteenwyk.com/iris/verify-evidence.html): Trace a printed value back to the counts that support it. Shoreline map · Simulated.
+- [Stress-test a figure](https://jlsteenwyk.com/iris/stress-test-figure.html): Check how plotting code handles difficult inputs. Growth rate · Simulated.
+- [Journal preflight](https://jlsteenwyk.com/iris/journal-ready.html): Inspect a manuscript figure at final size and flag outstanding checks. Palmer penguins · Example placements.
+
+## Guide
+
+- [Learn a lab style](https://jlsteenwyk.com/iris/learn-figure-style.html): Turn approved edits into a convention with a clear scope. Plant visits · Simulated.
+- [Choose a skill](https://jlsteenwyk.com/iris/ask-viz.html): Start with the reader’s question and get one concrete next step. Flowers, maize and oak · Field guide.
+
+## Interactive examples
+
+- [Trace individual flowers in the UCI Iris dataset](https://jlsteenwyk.com/iris/joint.html)
+- [Color vision simulator examples for line charts](https://jlsteenwyk.com/iris/vision/)

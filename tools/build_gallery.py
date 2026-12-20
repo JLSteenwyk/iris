@@ -10,18 +10,30 @@ import sys
 import tempfile
 from functools import cache
 from pathlib import Path
+from types import SimpleNamespace
 from xml.etree import ElementTree as ET
 
 import pymupdf
 from cases import CASES
+from discovery import (
+    AUTHOR,
+    GIT,
+    HOME,
+    PLUGIN,
+    SKILLS,
+    TUTORIAL,
+    head,
+    indexes,
+    publish_viewer,
+)
 from frontispiece import plate
 from icon import build as build_icons
+from methods import METHODS, SOURCES
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
-REPO = "JLSteenwyk/iris"
-GIT = f"https://github.com/{REPO}"
+REPO = GIT.removeprefix("https://github.com/")
 RELEASE = f"{GIT}/releases/latest"
 COMMAND = f"npx skills@latest add {REPO}"
 CLAUDE = f"/plugin marketplace add {REPO}\n/plugin install iris@iris"
@@ -87,23 +99,16 @@ ARROW = '<svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="non
 GITHUB = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.78-.25.78-.55v-2.17c-3.22.71-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.26.74-1.55-2.58-.3-5.29-1.3-5.29-5.76 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.48.11-3.09 0 0 .97-.31 3.19 1.19a11.1 11.1 0 0 1 5.79 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.61.23 2.8.12 3.09a4.55 4.55 0 0 1 1.19 3.12c0 4.47-2.72 5.46-5.31 5.75.42.36.79 1.08.79 2.18v3.16c0 .3.21.66.8.55A11.6 11.6 0 0 0 12 .7Z"/></svg>'
 
 
-def shell(title, description, content):
+def shell(page, content):
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{esc(description)}">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#faf9f4">
-<meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(description)}">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://jlsteenwyk.com/iris/images/cover.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Iris. A blue iris beside a plot of petal and sepal lengths.">
-<meta name="twitter:card" content="summary_large_image">
-<title>{esc(title)}</title>
+{head(page, proof)}
 <link rel="apple-touch-icon" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/svg+xml" href="emblem.svg">
@@ -118,8 +123,8 @@ def shell(title, description, content):
 <a class="nav-install" href="index.html#install">Install {ARROW}</a></nav></header>
 <main id="main" class="wrap">{content}</main>
 <footer class="wrap">
-<div><a class="brand" href="index.html">{EMBLEM}Iris</a><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
-<nav aria-label="Resources">{source("CREDITS.md", "Data & credits")}{source("tests/README.md", "Checks")}
+<div><a class="brand" href="index.html">{EMBLEM}Iris</a><p>By {esc(AUTHOR)} &nbsp;·&nbsp; AI-assisted examples</p></div>
+<nav aria-label="Resources"><a href="python-r.html">Python &amp; R</a><a href="index.html#cite">Cite Iris</a>{source("CREDITS.md", "Data & credits")}{source("tests/README.md", "Checks")}
 <a href="{GIT}/releases">Releases</a>{source("LICENSE", "MIT")}</nav>
 </footer>
 <dialog aria-label="Enlarged proof" id="viewer">
@@ -156,10 +161,73 @@ def install():
 <p>For the R starters, use <code>ggplot2</code> and <code>ggpubfigs</code>. {source("skills/iris/references/style.md", "See the setup guide")}.</p></details></div></section>"""
 
 
+def getting_started():
+    return f"""<section class="install notes" id="about">
+<div><span class="eyebrow kicker">Field notes</span><h2>Using Iris</h2>
+<p>Iris is a collection of agent skills for Claude Code and Codex. Each skill gives your assistant instructions for a specific part of making or reviewing a scientific figure.</p>
+<a href="python-r.html" class="textlink">Build a first figure in Python or R {ARROW}</a></div>
+<div>
+<h3>What should I give the assistant?</h3>
+<p>Start with your table, the units, a record ID and the question the reader should be able to answer. For paired data, include the pairing key. See how <a href="iris.html#example">one maize seedling pair changes the story</a> or <a href="ask-viz.html">choose a skill for your task</a>.</p>
+<h3>Can I use Iris without an AI assistant?</h3>
+<p>Yes. Download the <a href="{RELEASE}">offline kit</a> to read the examples in a browser and run the plotting scripts yourself. The {source("LICENSE", "MIT license")} covers the original code and skill instructions. The {source("CREDITS.md", "datasets have their own terms")}.</p>
+<h3 id="cite">How do I cite Iris?</h3>
+<p>{esc(AUTHOR)}. <i>Iris</i>, version {esc(PLUGIN["version"])}. <a href="{GIT}">GitHub</a>. Use the version you actually ran and cite the dataset and plotting libraries separately.</p>
+<div class="resources">{source("CITATION.cff", "Citation file")}{source("skills/iris/references.bib", "Software references")}<a href="llms.txt">Plain text index</a><a href="sitemap.xml">Sitemap</a></div>
+</div></section>"""
+
+
+def method(slug):
+    item = METHODS[slug]
+    links = "".join(
+        f'<a href="{name}.html">{esc(BY_NAME[name].title)}</a>' for name in item.related
+    )
+    if slug == "iris":
+        links += '<a href="python-r.html">Python and R tutorial</a>'
+    return f"""<section class="install notes" id="method">
+<div><span class="eyebrow kicker">Method</span><h2>{esc(item.question)}</h2></div>
+<div><p>{esc(item.answer)}</p><nav class="resources" aria-label="Related skills">{links}</nav></div>
+</section>"""
+
+
+def tutorial():
+    example = SimpleNamespace(title="Coating and wear", tag="Simulated · 30 specimens", views=TUTORIAL.views)
+    py = "skills/iris/templates/rows_template.py"
+    r = "skills/iris/templates/rows_template.R"
+    python_cmd = f"python -m pip install -r skills/iris/requirements.txt\nmkdir wear-python && (cd wear-python && python ../{py})"
+    r_cmd = f"mkdir wear-r && (cd wear-r && Rscript ../{r})"
+    return shell(TUTORIAL, f"""
+<nav class="neighbors" aria-label="Tutorial"><a href="index.html#skills">← All skills</a>
+<a href="iris.html">Scientific plotting →</a></nav>
+<div class="heading"><span class="eyebrow">Tutorial &nbsp; / &nbsp; Matplotlib and ggplot2</span>
+<h1>Scientific figures in Python and R</h1>
+<p>Build the same illustrated bar chart in either language. The sketches identify the groups. The bars show how often a specimen had visible wear.</p></div>
+<section class="study" id="example" aria-label="Compare plotting libraries">
+{panel(example, 1, "Compare")}
+<div class="reason"><span class="eyebrow">Reading the chart</span>
+<h2>Why keep the counts beside the bars?</h2>
+<p>The two groups differ in size. Among specimens with a continuous coating, 2 of 18 show wear (11%). For a broken coating, 7 of 12 show wear (58%). Both scripts divide the count by the total for that row.</p>
+<h3>What does the drawing tell us?</h3>
+<p>The gap marks a broken coating. Its width is schematic. These simulated counts illustrate a comparison and cannot establish that a break caused wear.</p>
+<div class="resources">{source(py, "Python source")}{source(r, "R source")}</div></div></section>
+<section class="install notes" id="rebuild">
+<div><span class="eyebrow kicker">Reproduce the chart</span><h2>Choose a language</h2>
+<p>Start in the root of the <a href="{GIT}">Iris repository</a> or extracted <a href="{RELEASE}">offline kit</a>. Run one set of shell commands in a Unix terminal. Each creates a new folder for <code>rows.pdf</code> and <code>rows.png</code>.</p></div>
+<div><h3 id="python">Python with Matplotlib</h3>
+<p>Activate a fresh Python 3.12 or newer virtual environment. The script positions the sketches in the left margin and shares each bar’s vertical coordinate.</p>
+{copybox(python_cmd, "Python example")}
+<h3 id="r">R with ggplot2</h3>
+<p>Install <code>ggplot2</code> and <code>ggpubfigs</code> using the {source("skills/iris/references/style.md", "package setup guide")}. The script matches each sketch to the bar by coating name.</p>
+{copybox(r_cmd, "R example")}</div></section>
+<section class="install notes" id="check"><div><span class="eyebrow kicker">Check the result</span><h2>Try a change</h2></div>
+<div><p>In a working copy of the script, change the worn count for the broken group from 7 to 6. Keep the total at 12 and run it in a new folder. Only the broken bar should change length. It should end at 50% and read <code>6/12 (50%)</code>.</p>
+<nav class="resources" aria-label="Next steps"><a href="integrate-evidence.html">Align diagrams with evidence</a><a href="verify-evidence.html">Check denominators</a><a href="journal-ready.html">Inspect the PDF</a></nav></div></section>""")
+
+
 def card(case, i):
     slug = case.slug
     cover = case.views[{"figure-series": 0, "prototype-figure": 1}.get(slug, -1)]
-    keys = f"{slug} {case.title} {case.brief} {case.tag} {case.question} {case.finding} {case.verify} {cover.alt}"
+    keys = f"{METHODS[slug].question} {METHODS[slug].title} {slug} {case.title} {case.brief} {case.tag} {case.question} {case.finding} {case.verify} {cover.alt}"
     return f"""<li data-section="{case.section}" data-search="{esc(keys)}">
 <a href="{slug}.html" class="case-link"><div class="thumbnail">{img(cover, 680, True)}<span class="enter">{ARROW}</span></div>
 <div class="meta"><span>{i + 1:02d} &nbsp; / &nbsp; {case.section}</span><span>{esc(case.tag)}</span></div>
@@ -199,15 +267,14 @@ def index():
     )
     cards = "".join(card(item, i) for i, item in enumerate(CASES))
     return shell(
-        "Iris · The art of scientific visualization",
-        "Agent skills for scientific plotting, illustration, graphical abstracts and infographics. Explore worked comparisons and trace figures to their data.",
+        HOME,
         f"""
 <section class="hero" aria-labelledby="title">
 <div class="intro">
 <span class="eyebrow kicker">For Codex &amp; Claude Code</span>
 <h1 id="title"><span>Iris</span></h1>
 <p class="tagline">The art of <em>scientific visualization.</em></p>
-<p>Turn data into figures, illustrations and graphical abstracts with {len(CASES)} open-source AI skills.</p>
+<p>Iris brings {len(CASES)} open-source AI skills to scientific plotting, illustration and graphical abstracts.</p>
 <div class="actions"><a class="primary" href="#skills">Explore skills {ARROW}</a><a class="textlink" href="#install">How to install {ARROW}</a></div>
 </div>
 <div class="botanical">
@@ -233,7 +300,8 @@ def index():
 <p>Longer bills look shallower when the species are pooled. Within each species, the trend reverses. Compare the three views, then trace an individual penguin across both plots.</p>
 <a class="textlink" href="{c.slug}.html#trace">Explore the study {ARROW}</a></div>
 {panel(c, 2, "Graphical abstract", True)}</section>
-{install()}""",
+{install()}
+{getting_started()}""",
     )
 
 
@@ -302,6 +370,11 @@ def worked_panel(case):
 def detail(case, i):
     prev, nxt = CASES[i - 1], CASES[(i + 1) % len(CASES)]
     resources = "".join(source(path, label) for label, path in case.resources)
+    citations = " · ".join(
+        f'<a href="{esc(url)}">{esc(name)}</a>' for name, url in SOURCES.get(case.slug, ())
+    )
+    if citations:
+        citations = f'<p class="citations">Data from {citations}</p>'
     code = f"Use ${case.slug} with my files. {case.prompt}"
     raw = "skills/" + case.slug + "/SKILL.md"
     links = (
@@ -310,21 +383,21 @@ def detail(case, i):
         else ""
     )
     return shell(
-        case.title + " · Iris",
-        case.brief,
+        SKILLS[case.slug],
         f"""
 <nav class="neighbors" aria-label="Skill pages"><a href="index.html#skills">← All skills</a>
 <span>{i + 1:02d} / {len(CASES)}</span><div><a href="{prev.slug}.html" aria-label="Previous skill, {esc(prev.title)}">Previous</a>
 <a href="{nxt.slug}.html" aria-label="Next skill, {esc(nxt.title)}">Next →</a></div></nav>
 <div class="heading"><span class="eyebrow">{case.section} &nbsp; / &nbsp; {case.slug}</span>
 <h1>{esc(case.title)}</h1><p>{esc(case.brief)}</p></div>
-<section class="study" aria-label="Worked example">
+<section class="study" id="example" aria-label="Worked example">
 {worked_panel(case)}
 <div class="reason"><span class="eyebrow">{esc(case.tag)}</span>
 <h2>{esc(case.question)}</h2><p>{esc(case.finding)}</p>
 <h3>Check it yourself</h3><p>{esc(case.verify)}</p>
-<div class="resources">{links}{resources}</div></div></section>
-<section class="try"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
+<div class="resources">{links}{resources}</div>{citations}</div></section>
+{method(case.slug)}
+<section class="try" id="prompt"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
 <p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
 <div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
 <button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plugin" aria-pressed="false">Claude plugin</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
@@ -342,22 +415,27 @@ def main():
     build_icons()
     study = ROOT / "examples/colorblind-friendly"
     with tempfile.TemporaryDirectory() as temp:
-        proof = Path(temp) / "vision"
+        review_dir = Path(temp) / "vision"
         subprocess.run(
             [
                 sys.executable, ROOT / "skills/colorblind-friendly/scripts/figure_proof.py",
                 study / "color-only.pdf", "--after", study / "with-cues.pdf",
-                "--width-mm", "125", "--dpi", "240", "--out", proof,
+                "--width-mm", "125", "--dpi", "240", "--out", review_dir,
                 "--task", "Which two plants meet at 14 mm on day seven? Follow each to day twelve, then check your answer in grayscale.",
             ],
             check=True,
         )
-        shutil.copytree(proof, OUT / "vision", dirs_exist_ok=True)
+        shutil.copytree(review_dir, OUT / "vision", dirs_exist_ok=True)
     shutil.copyfile(ROOT / IRIS, OUT / "iris.svg")
-    shutil.copyfile(ROOT / "examples/scientific-plotting/iris/joint/index.html", OUT / "joint.html")
+    joint = ROOT / "examples/scientific-plotting/iris/joint/index.html"
+    vision = OUT / "vision/index.html"
+    for url, original, output in (("joint.html", joint, OUT / "joint.html"), ("vision/", vision, vision)):
+        output.write_text(publish_viewer(url, original.read_text(encoding="utf-8")), encoding="utf-8")
+    (OUT / TUTORIAL.path).write_text(tutorial(), encoding="utf-8")
     (OUT / "index.html").write_text(index(), encoding="utf-8")
     for i, c in enumerate(CASES):
         (OUT / f"{c.slug}.html").write_text(detail(c, i), encoding="utf-8")
+    indexes(OUT, proof)
     print(f"{len(CASES)} cases and {len(USED)} previews written to docs/.")
 
 

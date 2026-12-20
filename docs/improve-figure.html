@@ -3,17 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Make a targeted revision while preserving the analysis.">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#faf9f4">
-<meta property="og:title" content="Improve a figure · Iris">
-<meta property="og:description" content="Make a targeted revision while preserving the analysis.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://jlsteenwyk.com/iris/images/cover.png">
+<title>Revise a scientific plot without changing the data | Iris</title>
+<meta name="description" content="See how to label a point just below zero in a simulated acoustics plot. Compare both exports and verify that the estimates and intervals stay fixed.">
+<link rel="canonical" href="https://jlsteenwyk.com/iris/improve-figure.html">
+<link rel="sitemap" type="application/xml" href="https://jlsteenwyk.com/iris/sitemap.xml">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="Iris">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jlsteenwyk.com/iris/improve-figure.html">
+<meta property="og:title" content="Revise a scientific plot without changing the data | Iris">
+<meta property="og:description" content="See how to label a point just below zero in a simulated acoustics plot. Compare both exports and verify that the estimates and intervals stay fixed.">
+<meta property="og:image" content="https://jlsteenwyk.com/iris/images/improve-figure.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Iris. A blue iris beside a plot of petal and sepal lengths.">
+<meta property="og:image:alt" content="A new label identifies the near-zero value as −0.009 dB. The point remains in the same location.">
 <meta name="twitter:card" content="summary_large_image">
-<title>Improve a figure · Iris</title>
+<meta name="twitter:title" content="Revise a scientific plot without changing the data | Iris">
+<meta name="twitter:description" content="See how to label a point just below zero in a simulated acoustics plot. Compare both exports and verify that the estimates and intervals stay fixed.">
+<meta name="twitter:image" content="https://jlsteenwyk.com/iris/images/improve-figure.png">
+<meta name="twitter:image:alt" content="A new label identifies the near-zero value as −0.009 dB. The point remains in the same location.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://jlsteenwyk.com/iris/improve-figure.html#page","url":"https://jlsteenwyk.com/iris/improve-figure.html","name":"Revise a scientific plot without changing the data | Iris","description":"See how to label a point just below zero in a simulated acoustics plot. Compare both exports and verify that the estimates and intervals stay fixed.","inLanguage":"en","author":{"@type":"Person","name":"Jacob L. Steenwyk"},"about":{"@id":"https://jlsteenwyk.com/iris/#software"},"image":[{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/solutions-attenuation-1640.webp","width":1640,"height":1752,"caption":"A new label identifies the near-zero value as −0.009 dB. The point remains in the same location."},{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/acoustic-attenuation-1640.webp","width":1640,"height":1752,"caption":"A housing at 125 Hz appears to sit on the zero line."}],"headline":"Revise a scientific plot without changing the data","isPartOf":{"@id":"https://jlsteenwyk.com/iris/#page"},"articleSection":"Check"},{"@type":"SoftwareSourceCode","@id":"https://jlsteenwyk.com/iris/#software","name":"Iris","description":"Explore 17 open-source AI agent skills for scientific plotting, illustration, graphical abstracts and figure review. Get Python and R code, data and editable examples.","codeRepository":"https://github.com/JLSteenwyk/iris","url":"https://jlsteenwyk.com/iris/","version":"2.1.0","license":"https://github.com/JLSteenwyk/iris/blob/main/LICENSE","programmingLanguage":["Python","R"],"author":{"@type":"Person","name":"Jacob L. Steenwyk"}}]}</script>
 <link rel="apple-touch-icon" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/svg+xml" href="emblem.svg">
@@ -32,7 +44,7 @@
 <a href="verify-evidence.html" aria-label="Next skill, Verify evidence">Next →</a></div></nav>
 <div class="heading"><span class="eyebrow">Check &nbsp; / &nbsp; improve-figure</span>
 <h1>Improve a figure</h1><p>Make a targeted revision while preserving the analysis.</p></div>
-<section class="study" aria-label="Worked example">
+<section class="study" id="example" aria-label="Worked example">
 <div class="panel " data-panel>
 <div class="paneltop"><span class="eyebrow">Compare</span>
 <div class="switch" role="group" aria-label="Compare versions" hidden><button type="button" aria-pressed="false" aria-controls="view-0" data-view="0">Original</button><button type="button" aria-pressed="true" aria-controls="view-1" data-view="1">Revised</button></div></div>
@@ -45,7 +57,11 @@
 <h2>Is that dot really zero?</h2><p>A housing is only 0.061 mm from the zero line on paper. Moving the mark would change the result. A direct label makes the sign legible.</p>
 <h3>Check it yourself</h3><p>Look at 125 Hz. The stored value for BX-68 is −0.009411840 dB. All nine housings have negative values there. The six band means and intervals stay the same.</p>
 <div class="resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/benchmark/README.md" data-local="../examples/scientific-plotting/benchmark/README.md">Study</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/benchmark/first-pass/acoustic/housings.csv" data-local="../examples/scientific-plotting/benchmark/first-pass/acoustic/housings.csv">Housing values</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/benchmark/solutions/acoustic.py" data-local="../examples/scientific-plotting/benchmark/solutions/acoustic.py">Revised code</a></div></div></section>
-<section class="try"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
+<section class="install notes" id="method">
+<div><span class="eyebrow kicker">Method</span><h2>How do I make a near-zero value legible?</h2></div>
+<div><p>Read the unrounded value in the table. If the mark overlaps the zero line at the intended size, add a signed label with a leader. Check the revised export against the original coordinates and summary statistics. Keep enough decimal places to preserve the sign.</p><nav class="resources" aria-label="Related skills"><a href="review-figure.html">Review a figure</a><a href="journal-ready.html">Journal preflight</a></nav></div>
+</section>
+<section class="try" id="prompt"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
 <p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
 <div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
 <button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plugin" aria-pressed="false">Claude plugin</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
@@ -55,7 +71,7 @@
 <nav class="following" aria-label="Continue"><a class="textlink" href="review-figure.html">← Review a figure</a><a class="textlink" href="verify-evidence.html">Verify evidence →</a></nav></main>
 <footer class="wrap">
 <div><a class="brand" href="index.html"><img class="emblem" width="44" height="44" src="iris-logo.svg" alt=""/>Iris</a><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
-<nav aria-label="Resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
+<nav aria-label="Resources"><a href="python-r.html">Python &amp; R</a><a href="index.html#cite">Cite Iris</a><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
 <a href="https://github.com/JLSteenwyk/iris/releases">Releases</a><a href="https://github.com/JLSteenwyk/iris/blob/main/LICENSE" data-local="../LICENSE">MIT</a></nav>
 </footer>
 <dialog aria-label="Enlarged proof" id="viewer">

@@ -3,17 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Fit a multipanel comparison to its real placement width.">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#faf9f4">
-<meta property="og:title" content="Compose a figure · Iris">
-<meta property="og:description" content="Fit a multipanel comparison to its real placement width.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://jlsteenwyk.com/iris/images/cover.png">
+<title>Multipanel figure layout for one or two columns | Iris</title>
+<meta name="description" content="Compare a time series at 183 mm and 89 mm. Reflow panels, keep scales aligned and check that missing visits remain visible at the final print width.">
+<link rel="canonical" href="https://jlsteenwyk.com/iris/compose-figure.html">
+<link rel="sitemap" type="application/xml" href="https://jlsteenwyk.com/iris/sitemap.xml">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="Iris">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jlsteenwyk.com/iris/compose-figure.html">
+<meta property="og:title" content="Multipanel figure layout for one or two columns | Iris">
+<meta property="og:description" content="Compare a time series at 183 mm and 89 mm. Reflow panels, keep scales aligned and check that missing visits remain visible at the final print width.">
+<meta property="og:image" content="https://jlsteenwyk.com/iris/images/compose-figure.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Iris. A blue iris beside a plot of petal and sepal lengths.">
+<meta property="og:image:alt" content="Individuals are below the median. Three plants contribute on day five. L3 declines after day seven.">
 <meta name="twitter:card" content="summary_large_image">
-<title>Compose a figure · Iris</title>
+<meta name="twitter:title" content="Multipanel figure layout for one or two columns | Iris">
+<meta name="twitter:description" content="Compare a time series at 183 mm and 89 mm. Reflow panels, keep scales aligned and check that missing visits remain visible at the final print width.">
+<meta name="twitter:image" content="https://jlsteenwyk.com/iris/images/compose-figure.png">
+<meta name="twitter:image:alt" content="Individuals are below the median. Three plants contribute on day five. L3 declines after day seven.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://jlsteenwyk.com/iris/compose-figure.html#page","url":"https://jlsteenwyk.com/iris/compose-figure.html","name":"Multipanel figure layout for one or two columns | Iris","description":"Compare a time series at 183 mm and 89 mm. Reflow panels, keep scales aligned and check that missing visits remain visible at the final print width.","inLanguage":"en","author":{"@type":"Person","name":"Jacob L. Steenwyk"},"about":{"@id":"https://jlsteenwyk.com/iris/#software"},"image":[{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/time-89-1640.webp","width":1166,"height":2198,"caption":"Individuals are below the median. Three plants contribute on day five. L3 declines after day seven."},{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/time-183-1640.webp","width":1640,"height":982,"caption":"Four plant trajectories sit beside a median curve. One observation is missing on day five."}],"headline":"Multipanel figure layout for one or two columns","isPartOf":{"@id":"https://jlsteenwyk.com/iris/#page"},"articleSection":"Arrange"},{"@type":"SoftwareSourceCode","@id":"https://jlsteenwyk.com/iris/#software","name":"Iris","description":"Explore 17 open-source AI agent skills for scientific plotting, illustration, graphical abstracts and figure review. Get Python and R code, data and editable examples.","codeRepository":"https://github.com/JLSteenwyk/iris","url":"https://jlsteenwyk.com/iris/","version":"2.1.0","license":"https://github.com/JLSteenwyk/iris/blob/main/LICENSE","programmingLanguage":["Python","R"],"author":{"@type":"Person","name":"Jacob L. Steenwyk"}}]}</script>
 <link rel="apple-touch-icon" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/svg+xml" href="emblem.svg">
@@ -32,7 +44,7 @@
 <a href="prototype-figure.html" aria-label="Next skill, Prototype a figure">Next →</a></div></nav>
 <div class="heading"><span class="eyebrow">Arrange &nbsp; / &nbsp; compose-figure</span>
 <h1>Compose a figure</h1><p>Fit a multipanel comparison to its real placement width.</p></div>
-<section class="study" aria-label="Worked example">
+<section class="study" id="example" aria-label="Worked example">
 <div class="panel " data-panel>
 <div class="paneltop"><span class="eyebrow">Compare</span>
 <div class="switch" role="group" aria-label="Compare versions" hidden><button type="button" aria-pressed="false" aria-controls="view-0" data-view="0">183 mm</button><button type="button" aria-pressed="true" aria-controls="view-1" data-view="1">89 mm</button></div></div>
@@ -45,7 +57,11 @@
 <h2>Can you still see the missing visit at 89 mm?</h2><p>The narrow version moves the trajectories below the median. The gap, sample count and label for each plant have room to stay distinct.</p>
 <h3>Check it yourself</h3><p>Check the gap for L2 on day five. Between days seven and ten L3 drops from 14 to 11 mm while the median rises. These previews fit your screen. Use the PDFs to compare placed sizes.</p>
 <div class="resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/atlas/README.md" data-local="../examples/scientific-plotting/atlas/README.md">Study</a><a href="https://github.com/JLSteenwyk/iris/blob/main/skills/iris/templates/plates/inputs/time.csv" data-local="../skills/iris/templates/plates/inputs/time.csv">Time series</a><a href="https://github.com/JLSteenwyk/iris/blob/main/skills/iris/templates/plates/inputs/time.json" data-local="../skills/iris/templates/plates/inputs/time.json">Settings</a><a href="https://github.com/JLSteenwyk/iris/blob/main/skills/iris/templates/plates/timeline.py" data-local="../skills/iris/templates/plates/timeline.py">Renderer</a></div></div></section>
-<section class="try"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
+<section class="install notes" id="method">
+<div><span class="eyebrow kicker">Method</span><h2>How do I fit a wide figure into one column?</h2></div>
+<div><p>Set the target page width before arranging panels. Move the individual trajectories below the summary and align the time axes. Print the PDF at actual size and follow a single plant across the panels. Check that a line never bridges an unobserved visit.</p><nav class="resources" aria-label="Related skills"><a href="prototype-figure.html">Prototype a figure</a><a href="journal-ready.html">Journal preflight</a></nav></div>
+</section>
+<section class="try" id="prompt"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
 <p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
 <div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
 <button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plugin" aria-pressed="false">Claude plugin</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
@@ -55,7 +71,7 @@
 <nav class="following" aria-label="Continue"><a class="textlink" href="show-individuals.html">← Show individuals</a><a class="textlink" href="prototype-figure.html">Prototype a figure →</a></nav></main>
 <footer class="wrap">
 <div><a class="brand" href="index.html"><img class="emblem" width="44" height="44" src="iris-logo.svg" alt=""/>Iris</a><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
-<nav aria-label="Resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
+<nav aria-label="Resources"><a href="python-r.html">Python &amp; R</a><a href="index.html#cite">Cite Iris</a><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
 <a href="https://github.com/JLSteenwyk/iris/releases">Releases</a><a href="https://github.com/JLSteenwyk/iris/blob/main/LICENSE" data-local="../LICENSE">MIT</a></nav>
 </footer>
 <dialog aria-label="Enlarged proof" id="viewer">

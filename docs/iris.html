@@ -3,17 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Turn a data table into a figure someone can check.">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#faf9f4">
-<meta property="og:title" content="Scientific plotting · Iris">
-<meta property="og:description" content="Turn a data table into a figure someone can check.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://jlsteenwyk.com/iris/images/cover.png">
+<title>Scientific plotting with Claude Code and Codex | Iris</title>
+<meta name="description" content="Build a scientific figure from paired data with Iris. Compare means with 15 pairs of maize seedlings, inspect the Python code and download the editable SVG.">
+<link rel="canonical" href="https://jlsteenwyk.com/iris/iris.html">
+<link rel="sitemap" type="application/xml" href="https://jlsteenwyk.com/iris/sitemap.xml">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="Iris">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jlsteenwyk.com/iris/iris.html">
+<meta property="og:title" content="Scientific plotting with Claude Code and Codex | Iris">
+<meta property="og:description" content="Build a scientific figure from paired data with Iris. Compare means with 15 pairs of maize seedlings, inspect the Python code and download the editable SVG.">
+<meta property="og:image" content="https://jlsteenwyk.com/iris/images/iris.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Iris. A blue iris beside a plot of petal and sepal lengths.">
+<meta property="og:image:alt" content="The crossed seedling is taller in 13 of 15 pairs. Pot I has two positive differences but a negative mean.">
 <meta name="twitter:card" content="summary_large_image">
-<title>Scientific plotting · Iris</title>
+<meta name="twitter:title" content="Scientific plotting with Claude Code and Codex | Iris">
+<meta name="twitter:description" content="Build a scientific figure from paired data with Iris. Compare means with 15 pairs of maize seedlings, inspect the Python code and download the editable SVG.">
+<meta name="twitter:image" content="https://jlsteenwyk.com/iris/images/iris.png">
+<meta name="twitter:image:alt" content="The crossed seedling is taller in 13 of 15 pairs. Pot I has two positive differences but a negative mean.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://jlsteenwyk.com/iris/iris.html#page","url":"https://jlsteenwyk.com/iris/iris.html","name":"Scientific plotting with Claude Code and Codex | Iris","description":"Build a scientific figure from paired data with Iris. Compare means with 15 pairs of maize seedlings, inspect the Python code and download the editable SVG.","inLanguage":"en","author":{"@type":"Person","name":"Jacob L. Steenwyk"},"about":{"@id":"https://jlsteenwyk.com/iris/#software"},"image":[{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/botany-figure-1640.webp","width":1640,"height":1282,"caption":"The crossed seedling is taller in 13 of 15 pairs. Pot I has two positive differences but a negative mean."},{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/means-1640.webp","width":1640,"height":1055,"caption":"Mean heights of 51.29 and 44.64 cm for crossed and self-fertilised seedlings."}],"headline":"Scientific plotting with Claude Code and Codex","isPartOf":{"@id":"https://jlsteenwyk.com/iris/#page"},"articleSection":"Draw","citation":[{"@type":"CreativeWork","url":"https://darwin-online.org.uk/converted/pdf/1876_Fertilisation_F1249.pdf#page=251","name":"Darwin (1876), table XCVII"}]},{"@type":"SoftwareSourceCode","@id":"https://jlsteenwyk.com/iris/#software","name":"Iris","description":"Explore 17 open-source AI agent skills for scientific plotting, illustration, graphical abstracts and figure review. Get Python and R code, data and editable examples.","codeRepository":"https://github.com/JLSteenwyk/iris","url":"https://jlsteenwyk.com/iris/","version":"2.1.0","license":"https://github.com/JLSteenwyk/iris/blob/main/LICENSE","programmingLanguage":["Python","R"],"author":{"@type":"Person","name":"Jacob L. Steenwyk"}}]}</script>
 <link rel="apple-touch-icon" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/svg+xml" href="emblem.svg">
@@ -32,7 +44,7 @@
 <a href="colorblind-friendly.html" aria-label="Next skill, Colorblind-friendly figures">Next →</a></div></nav>
 <div class="heading"><span class="eyebrow">Draw &nbsp; / &nbsp; iris</span>
 <h1>Scientific plotting</h1><p>Turn a data table into a figure someone can check.</p></div>
-<section class="study" aria-label="Worked example">
+<section class="study" id="example" aria-label="Worked example">
 <div class="panel " data-panel>
 <div class="paneltop"><span class="eyebrow">Compare</span>
 <div class="switch" role="group" aria-label="Compare versions" hidden><button type="button" aria-pressed="false" aria-controls="view-0" data-view="0">Means</button><button type="button" aria-pressed="true" aria-controls="view-1" data-view="1">Paired heights</button></div></div>
@@ -44,8 +56,12 @@
 <div class="reason"><span class="eyebrow">Darwin’s maize · 15 pairs</span>
 <h2>Did the taller group win every pair?</h2><p>Two bars give the difference between the means. The rows show where it breaks down. In pot I, one difference of −21.27 cm outweighs two positive differences.</p>
 <h3>Check it yourself</h3><p>Follow pair 02 in pot I from the soil line to the two leaf tips. The marked heights are 30.48 and 51.75 cm. Only the heights are measured. The plant shapes are schematic.</p>
-<div class="resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/benchmark/botany/README.md" data-local="../examples/scientific-plotting/benchmark/botany/README.md">Study</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/benchmark/botany/brief/maize.csv" data-local="../examples/scientific-plotting/benchmark/botany/brief/maize.csv">Heights</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/benchmark/botany/figure.py" data-local="../examples/scientific-plotting/benchmark/botany/figure.py">Code</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/benchmark/botany/proof/figure.svg" data-local="../examples/scientific-plotting/benchmark/botany/proof/figure.svg">Editable SVG</a></div></div></section>
-<section class="try"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
+<div class="resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/benchmark/botany/README.md" data-local="../examples/scientific-plotting/benchmark/botany/README.md">Study</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/benchmark/botany/brief/maize.csv" data-local="../examples/scientific-plotting/benchmark/botany/brief/maize.csv">Heights</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/benchmark/botany/figure.py" data-local="../examples/scientific-plotting/benchmark/botany/figure.py">Code</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/benchmark/botany/proof/figure.svg" data-local="../examples/scientific-plotting/benchmark/botany/proof/figure.svg">Editable SVG</a></div><p class="citations">Data from <a href="https://darwin-online.org.uk/converted/pdf/1876_Fertilisation_F1249.pdf#page=251">Darwin (1876), table XCVII</a></p></div></section>
+<section class="install notes" id="method">
+<div><span class="eyebrow kicker">Method</span><h2>How should I plot paired measurements?</h2></div>
+<div><p>Keep one identifier for each pair and define the direction of subtraction in the caption. Show both measurements beside their signed difference. If pair numbers restart in each pot, join by pot and pair together. Check whether weighting each pot equally changes the estimate.</p><nav class="resources" aria-label="Related skills"><a href="show-individuals.html">Show individuals</a><a href="integrate-evidence.html">Illustrate the evidence</a><a href="python-r.html">Python and R tutorial</a></nav></div>
+</section>
+<section class="try" id="prompt"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
 <p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
 <div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
 <button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plugin" aria-pressed="false">Claude plugin</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
@@ -55,7 +71,7 @@
 <nav class="following" aria-label="Continue"><a class="textlink" href="ask-viz.html">← Choose a skill</a><a class="textlink" href="colorblind-friendly.html">Colorblind-friendly figures →</a></nav></main>
 <footer class="wrap">
 <div><a class="brand" href="index.html"><img class="emblem" width="44" height="44" src="iris-logo.svg" alt=""/>Iris</a><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
-<nav aria-label="Resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
+<nav aria-label="Resources"><a href="python-r.html">Python &amp; R</a><a href="index.html#cite">Cite Iris</a><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
 <a href="https://github.com/JLSteenwyk/iris/releases">Releases</a><a href="https://github.com/JLSteenwyk/iris/blob/main/LICENSE" data-local="../LICENSE">MIT</a></nav>
 </footer>
 <dialog aria-label="Enlarged proof" id="viewer">

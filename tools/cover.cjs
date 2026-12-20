@@ -1,4 +1,4 @@
-// Render the social preview directly from the same SVG and self-hosted type as the site.
+// Render previews from the opening plate, visible proofs and self-hosted type.
 // Run "node tools/cover.cjs" after regenerating docs/index.html.
 'use strict';
 const { chromium } = require('playwright');
@@ -37,6 +37,45 @@ async function cover() {
         throw new Error('Cover font failed to load');
     });
     await page.screenshot({ path: path.join(docs, 'images', 'cover.png') });
+    const pages = await page.locator('.case-link, #about .textlink').evaluateAll((links) =>
+      links.map((a) => a.href),
+    );
+    for (const url of pages) {
+      await page.goto(url);
+      const output = await page.evaluate(async () => {
+        const brand = document.querySelector('.brand');
+        const heading = document.querySelector('.heading h1');
+        const question = document.querySelector('.reason h2');
+        const caption = document.querySelector('.reason .eyebrow');
+        const proof = document.querySelector('.view:not([hidden]) img');
+        const text = document.createElement('section');
+        text.append(brand, heading, question, caption);
+        document.body.replaceChildren(text, proof);
+        await Promise.all([proof.decode(), document.fonts.ready]);
+        return new URL(document.querySelector('[property="og:image"]').content).pathname;
+      });
+      await page.addStyleTag({
+        content: `
+          body {display:grid; grid-template-columns:44% 56%; align-items:center;
+            padding:44px 42px 44px 56px; height:630px;}
+          section {padding-right:35px;}
+          .brand {font-size:38px; margin-bottom:48px;}
+          .emblem {width:54px; height:54px;}
+          h1 {font-size:65px; line-height:1; margin:0;}
+          h2 {font:400 28px/1.3 var(--sans); color:var(--muted); margin:24px 0 38px;
+            text-wrap:pretty; letter-spacing:-.015em;}
+          .eyebrow {font-size:14px; line-height:1.5; color:var(--blue);}
+          body > img {display:block; width:100%; height:auto; max-height:540px; object-fit:contain;}
+        `,
+      });
+      const fits = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const box = document.querySelector('section').getBoundingClientRect();
+        return box.top >= 24 && box.bottom <= 606 && document.body.scrollWidth === 1200;
+      });
+      if (!fits) throw Error('Text exceeds preview bounds on ' + url);
+      await page.screenshot({ path: path.join(docs, 'images', path.basename(output)) });
+    }
     await context.close();
   } finally {
     await browser.close();

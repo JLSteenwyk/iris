@@ -3,17 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Start with the reader’s question and get one concrete next step.">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#faf9f4">
-<meta property="og:title" content="Choose a skill · Iris">
-<meta property="og:description" content="Start with the reader’s question and get one concrete next step.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://jlsteenwyk.com/iris/images/cover.png">
+<title>Which Iris skill should I use for my figure? | Iris</title>
+<meta name="description" content="Choose a scientific visualization skill for Claude Code or Codex. Start with a data table, an illustration brief or a draft figure that needs checking.">
+<link rel="canonical" href="https://jlsteenwyk.com/iris/ask-viz.html">
+<link rel="sitemap" type="application/xml" href="https://jlsteenwyk.com/iris/sitemap.xml">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="Iris">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jlsteenwyk.com/iris/ask-viz.html">
+<meta property="og:title" content="Which Iris skill should I use for my figure? | Iris">
+<meta property="og:description" content="Choose a scientific visualization skill for Claude Code or Codex. Start with a data table, an illustration brief or a draft figure that needs checking.">
+<meta property="og:image" content="https://jlsteenwyk.com/iris/images/ask-viz.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Iris. A blue iris beside a plot of petal and sepal lengths.">
+<meta property="og:image:alt" content="A flower tie, a pair of seedlings and two oak leaves lead to different quantitative comparisons in three aligned columns.">
 <meta name="twitter:card" content="summary_large_image">
-<title>Choose a skill · Iris</title>
+<meta name="twitter:title" content="Which Iris skill should I use for my figure? | Iris">
+<meta name="twitter:description" content="Choose a scientific visualization skill for Claude Code or Codex. Start with a data table, an illustration brief or a draft figure that needs checking.">
+<meta name="twitter:image" content="https://jlsteenwyk.com/iris/images/ask-viz.png">
+<meta name="twitter:image:alt" content="A flower tie, a pair of seedlings and two oak leaves lead to different quantitative comparisons in three aligned columns.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://jlsteenwyk.com/iris/ask-viz.html#page","url":"https://jlsteenwyk.com/iris/ask-viz.html","name":"Which Iris skill should I use for my figure? | Iris","description":"Choose a scientific visualization skill for Claude Code or Codex. Start with a data table, an illustration brief or a draft figure that needs checking.","inLanguage":"en","author":{"@type":"Person","name":"Jacob L. Steenwyk"},"about":{"@id":"https://jlsteenwyk.com/iris/#software"},"image":[{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/three-studies-figure-1640.webp","width":1640,"height":915,"caption":"A flower tie, a pair of seedlings and two oak leaves lead to different quantitative comparisons in three aligned columns."},{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/iris-figure-1640.webp","width":1640,"height":1345,"caption":"One study uses split symbols to recover flowers with identical measurements."}],"headline":"Which Iris skill should I use for my figure?","isPartOf":{"@id":"https://jlsteenwyk.com/iris/#page"},"articleSection":"Guide","citation":[{"@type":"CreativeWork","url":"https://doi.org/10.24432/C56C76","name":"Fisher, UCI Iris (1936)"},{"@type":"CreativeWork","url":"https://darwin-online.org.uk/converted/pdf/1876_Fertilisation_F1249.pdf#page=251","name":"Darwin (1876), table XCVII"},{"@type":"CreativeWork","url":"https://doi.org/10.24432/C53C78","name":"Silva and Marçal, UCI Leaf (2013)"}]},{"@type":"SoftwareSourceCode","@id":"https://jlsteenwyk.com/iris/#software","name":"Iris","description":"Explore 17 open-source AI agent skills for scientific plotting, illustration, graphical abstracts and figure review. Get Python and R code, data and editable examples.","codeRepository":"https://github.com/JLSteenwyk/iris","url":"https://jlsteenwyk.com/iris/","version":"2.1.0","license":"https://github.com/JLSteenwyk/iris/blob/main/LICENSE","programmingLanguage":["Python","R"],"author":{"@type":"Person","name":"Jacob L. Steenwyk"}}]}</script>
 <link rel="apple-touch-icon" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/svg+xml" href="emblem.svg">
@@ -32,7 +44,7 @@
 <a href="iris.html" aria-label="Next skill, Scientific plotting">Next →</a></div></nav>
 <div class="heading"><span class="eyebrow">Guide &nbsp; / &nbsp; ask-viz</span>
 <h1>Choose a skill</h1><p>Start with the reader’s question and get one concrete next step.</p></div>
-<section class="study" aria-label="Worked example">
+<section class="study" id="example" aria-label="Worked example">
 <div class="panel " data-panel>
 <div class="paneltop"><span class="eyebrow">Compare</span>
 <div class="switch" role="group" aria-label="Compare versions" hidden><button type="button" aria-pressed="false" aria-controls="view-0" data-view="0">One study</button><button type="button" aria-pressed="true" aria-controls="view-1" data-view="1">Three studies</button></div></div>
@@ -44,8 +56,12 @@
 <div class="reason"><span class="eyebrow">Flowers, maize and oak · Field guide</span>
 <h2>One observation or several linked comparisons?</h2><p>For hidden records in a scatterplot, start with Show individuals. For a page connecting three finished studies, start with Compose a figure. Each column can keep its own measurement units.</p>
 <h3>Check it yourself</h3><p>These are different briefs. In the composite, follow 073 and 124 to the counts, I-02 to the negative difference, and 05-03 and 05-05 to the two crossing ranks.</p>
-<div class="resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/skills/ask-viz/SKILL.md" data-local="../skills/ask-viz/SKILL.md">Decision guide</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/three-studies/README.md" data-local="../examples/scientific-plotting/three-studies/README.md">Three studies</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/three-studies/proof/records.csv" data-local="../examples/scientific-plotting/three-studies/proof/records.csv">Records</a></div></div></section>
-<section class="try"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
+<div class="resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/skills/ask-viz/SKILL.md" data-local="../skills/ask-viz/SKILL.md">Decision guide</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/three-studies/README.md" data-local="../examples/scientific-plotting/three-studies/README.md">Three studies</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/three-studies/proof/records.csv" data-local="../examples/scientific-plotting/three-studies/proof/records.csv">Records</a></div><p class="citations">Data from <a href="https://doi.org/10.24432/C56C76">Fisher, UCI Iris (1936)</a> · <a href="https://darwin-online.org.uk/converted/pdf/1876_Fertilisation_F1249.pdf#page=251">Darwin (1876), table XCVII</a> · <a href="https://doi.org/10.24432/C53C78">Silva and Marçal, UCI Leaf (2013)</a></p></div></section>
+<section class="install notes" id="method">
+<div><span class="eyebrow kicker">Method</span><h2>Where should I start with Iris?</h2></div>
+<div><p>For a raw table, start with Scientific plotting and name the comparison the reader should make. For a drawing, supply a reference and identify the structures that matter. For an existing draft, start with Review a figure and supply the source table, caption and intended width.</p><nav class="resources" aria-label="Related skills"><a href="iris.html">Scientific plotting</a><a href="review-figure.html">Review a figure</a></nav></div>
+</section>
+<section class="try" id="prompt"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
 <p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
 <div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
 <button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plugin" aria-pressed="false">Claude plugin</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
@@ -55,7 +71,7 @@
 <nav class="following" aria-label="Continue"><a class="textlink" href="learn-figure-style.html">← Learn a lab style</a><a class="textlink" href="iris.html">Scientific plotting →</a></nav></main>
 <footer class="wrap">
 <div><a class="brand" href="index.html"><img class="emblem" width="44" height="44" src="iris-logo.svg" alt=""/>Iris</a><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
-<nav aria-label="Resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
+<nav aria-label="Resources"><a href="python-r.html">Python &amp; R</a><a href="index.html#cite">Cite Iris</a><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
 <a href="https://github.com/JLSteenwyk/iris/releases">Releases</a><a href="https://github.com/JLSteenwyk/iris/blob/main/LICENSE" data-local="../LICENSE">MIT</a></nav>
 </footer>
 <dialog aria-label="Enlarged proof" id="viewer">

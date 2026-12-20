@@ -3,17 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Try different reading orders on a fixed set of measurements.">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#faf9f4">
-<meta property="og:title" content="Prototype a figure · Iris">
-<meta property="og:description" content="Try different reading orders on a fixed set of measurements.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://jlsteenwyk.com/iris/images/cover.png">
+<title>Compare scientific figure layouts on the same data | Iris</title>
+<meta name="description" content="Test three layouts at 89 mm using the same simulated observations. See how the reading order affects the comparison between two model predictions.">
+<link rel="canonical" href="https://jlsteenwyk.com/iris/prototype-figure.html">
+<link rel="sitemap" type="application/xml" href="https://jlsteenwyk.com/iris/sitemap.xml">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="Iris">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jlsteenwyk.com/iris/prototype-figure.html">
+<meta property="og:title" content="Compare scientific figure layouts on the same data | Iris">
+<meta property="og:description" content="Test three layouts at 89 mm using the same simulated observations. See how the reading order affects the comparison between two model predictions.">
+<meta property="og:image" content="https://jlsteenwyk.com/iris/images/prototype-figure.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Iris. A blue iris beside a plot of petal and sepal lengths.">
+<meta property="og:image:alt" content="Each state is paired directly with its outcomes and predictions.">
 <meta name="twitter:card" content="summary_large_image">
-<title>Prototype a figure · Iris</title>
+<meta name="twitter:title" content="Compare scientific figure layouts on the same data | Iris">
+<meta name="twitter:description" content="Test three layouts at 89 mm using the same simulated observations. See how the reading order affects the comparison between two model predictions.">
+<meta name="twitter:image" content="https://jlsteenwyk.com/iris/images/prototype-figure.png">
+<meta name="twitter:image:alt" content="Each state is paired directly with its outcomes and predictions.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://jlsteenwyk.com/iris/prototype-figure.html#page","url":"https://jlsteenwyk.com/iris/prototype-figure.html","name":"Compare scientific figure layouts on the same data | Iris","description":"Test three layouts at 89 mm using the same simulated observations. See how the reading order affects the comparison between two model predictions.","inLanguage":"en","author":{"@type":"Person","name":"Jacob L. Steenwyk"},"about":{"@id":"https://jlsteenwyk.com/iris/#software"},"image":[{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/mechanism-integrated-89-1640.webp","width":1640,"height":2098,"caption":"Each state is paired directly with its outcomes and predictions."},{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/mechanism-evidence-89-1640.webp","width":1425,"height":2198,"caption":"Observed and predicted values lead. A separate panel explains the three states."},{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/mechanism-mechanism-89-1640.webp","width":1629,"height":2198,"caption":"Proposed states lead, followed by responses."}],"headline":"Compare scientific figure layouts on the same data","isPartOf":{"@id":"https://jlsteenwyk.com/iris/#page"},"articleSection":"Arrange"},{"@type":"SoftwareSourceCode","@id":"https://jlsteenwyk.com/iris/#software","name":"Iris","description":"Explore 17 open-source AI agent skills for scientific plotting, illustration, graphical abstracts and figure review. Get Python and R code, data and editable examples.","codeRepository":"https://github.com/JLSteenwyk/iris","url":"https://jlsteenwyk.com/iris/","version":"2.1.0","license":"https://github.com/JLSteenwyk/iris/blob/main/LICENSE","programmingLanguage":["Python","R"],"author":{"@type":"Person","name":"Jacob L. Steenwyk"}}]}</script>
 <link rel="apple-touch-icon" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/svg+xml" href="emblem.svg">
@@ -32,7 +44,7 @@
 <a href="figure-series.html" aria-label="Next skill, Figure series">Next →</a></div></nav>
 <div class="heading"><span class="eyebrow">Arrange &nbsp; / &nbsp; prototype-figure</span>
 <h1>Prototype a figure</h1><p>Try different reading orders on a fixed set of measurements.</p></div>
-<section class="study" aria-label="Worked example">
+<section class="study" id="example" aria-label="Worked example">
 <div class="panel " data-panel>
 <div class="paneltop"><span class="eyebrow">Compare</span>
 <div class="switch" role="group" aria-label="Compare versions" hidden><button type="button" aria-pressed="false" aria-controls="view-0" data-view="0">States first</button><button type="button" aria-pressed="false" aria-controls="view-1" data-view="1">Data first</button><button type="button" aria-pressed="true" aria-controls="view-2" data-view="2">Aligned</button></div></div>
@@ -47,7 +59,11 @@
 <h2>Where should the reader look first?</h2><p>The question is which control separates the models. With states and predictions on one row, a reader can follow the capped site to its seven observations without looking up the condition again.</p>
 <h3>Check it yourself</h3><p>Switch between all three 89 mm layouts. In each, the response scale runs from 0 to 100 percent and the capped-site predictions are 10 and 80 percent. A different reading task could favor a different order.</p>
 <div class="resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/skills/iris/references/art-direction.md" data-local="../skills/iris/references/art-direction.md">Comparison guide</a><a href="https://github.com/JLSteenwyk/iris/blob/main/skills/iris/templates/plates/inputs/mechanism.csv" data-local="../skills/iris/templates/plates/inputs/mechanism.csv">Inputs</a><a href="https://github.com/JLSteenwyk/iris/blob/main/skills/iris/scripts/compose.py" data-local="../skills/iris/scripts/compose.py">Code</a></div></div></section>
-<section class="try"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
+<section class="install notes" id="method">
+<div><span class="eyebrow kicker">Method</span><h2>How do I choose between figure layouts?</h2></div>
+<div><p>Give a reader one question with a checkable answer. Keep the observations, scales and page width fixed, then change the order of the panels. Record where the reader has to look back to recover a label. Choose the arrangement that keeps the decisive comparison together.</p><nav class="resources" aria-label="Related skills"><a href="compose-figure.html">Compose a figure</a><a href="integrate-evidence.html">Illustrate the evidence</a></nav></div>
+</section>
+<section class="try" id="prompt"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
 <p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
 <div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
 <button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plugin" aria-pressed="false">Claude plugin</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
@@ -57,7 +73,7 @@
 <nav class="following" aria-label="Continue"><a class="textlink" href="compose-figure.html">← Compose a figure</a><a class="textlink" href="figure-series.html">Figure series →</a></nav></main>
 <footer class="wrap">
 <div><a class="brand" href="index.html"><img class="emblem" width="44" height="44" src="iris-logo.svg" alt=""/>Iris</a><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
-<nav aria-label="Resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
+<nav aria-label="Resources"><a href="python-r.html">Python &amp; R</a><a href="index.html#cite">Cite Iris</a><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
 <a href="https://github.com/JLSteenwyk/iris/releases">Releases</a><a href="https://github.com/JLSteenwyk/iris/blob/main/LICENSE" data-local="../LICENSE">MIT</a></nav>
 </footer>
 <dialog aria-label="Enlarged proof" id="viewer">

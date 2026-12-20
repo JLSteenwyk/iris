@@ -3,17 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Make a figure readable without relying on color alone.">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#faf9f4">
-<meta property="og:title" content="Colorblind-friendly figures · Iris">
-<meta property="og:description" content="Make a figure readable without relying on color alone.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://jlsteenwyk.com/iris/images/cover.png">
+<title>How to make scientific figures colorblind-friendly | Iris</title>
+<meta name="description" content="Compare color alone with symbols, line patterns and labels on the same growth curves. Test a figure in grayscale and three simulated color vision views.">
+<link rel="canonical" href="https://jlsteenwyk.com/iris/colorblind-friendly.html">
+<link rel="sitemap" type="application/xml" href="https://jlsteenwyk.com/iris/sitemap.xml">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="Iris">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jlsteenwyk.com/iris/colorblind-friendly.html">
+<meta property="og:title" content="How to make scientific figures colorblind-friendly | Iris">
+<meta property="og:description" content="Compare color alone with symbols, line patterns and labels on the same growth curves. Test a figure in grayscale and three simulated color vision views.">
+<meta property="og:image" content="https://jlsteenwyk.com/iris/images/colorblind-friendly.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Iris. A blue iris beside a plot of petal and sepal lengths.">
+<meta property="og:image:alt" content="A triangle inside a square identifies L3 and L2 at 14 mm. Their next measurements diverge.">
 <meta name="twitter:card" content="summary_large_image">
-<title>Colorblind-friendly figures · Iris</title>
+<meta name="twitter:title" content="How to make scientific figures colorblind-friendly | Iris">
+<meta name="twitter:description" content="Compare color alone with symbols, line patterns and labels on the same growth curves. Test a figure in grayscale and three simulated color vision views.">
+<meta name="twitter:image" content="https://jlsteenwyk.com/iris/images/colorblind-friendly.png">
+<meta name="twitter:image:alt" content="A triangle inside a square identifies L3 and L2 at 14 mm. Their next measurements diverge.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://jlsteenwyk.com/iris/colorblind-friendly.html#page","url":"https://jlsteenwyk.com/iris/colorblind-friendly.html","name":"How to make scientific figures colorblind-friendly | Iris","description":"Compare color alone with symbols, line patterns and labels on the same growth curves. Test a figure in grayscale and three simulated color vision views.","inLanguage":"en","author":{"@type":"Person","name":"Jacob L. Steenwyk"},"about":{"@id":"https://jlsteenwyk.com/iris/#software"},"image":[{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/with-cues-1640.webp","width":1640,"height":1116,"caption":"A triangle inside a square identifies L3 and L2 at 14 mm. Their next measurements diverge."},{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/color-only-1640.webp","width":1640,"height":1116,"caption":"Four colored curves use identical circles. At day seven one circle hides another at 14 mm."}],"headline":"How to make scientific figures colorblind-friendly","isPartOf":{"@id":"https://jlsteenwyk.com/iris/#page"},"articleSection":"Draw"},{"@type":"SoftwareSourceCode","@id":"https://jlsteenwyk.com/iris/#software","name":"Iris","description":"Explore 17 open-source AI agent skills for scientific plotting, illustration, graphical abstracts and figure review. Get Python and R code, data and editable examples.","codeRepository":"https://github.com/JLSteenwyk/iris","url":"https://jlsteenwyk.com/iris/","version":"2.1.0","license":"https://github.com/JLSteenwyk/iris/blob/main/LICENSE","programmingLanguage":["Python","R"],"author":{"@type":"Person","name":"Jacob L. Steenwyk"}}]}</script>
 <link rel="apple-touch-icon" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/svg+xml" href="emblem.svg">
@@ -32,7 +44,7 @@
 <a href="illustrate-science.html" aria-label="Next skill, Scientific illustration">Next →</a></div></nav>
 <div class="heading"><span class="eyebrow">Draw &nbsp; / &nbsp; colorblind-friendly</span>
 <h1>Colorblind-friendly figures</h1><p>Make a figure readable without relying on color alone.</p></div>
-<section class="study" aria-label="Worked example">
+<section class="study" id="example" aria-label="Worked example">
 <div class="panel " data-panel>
 <div class="paneltop"><span class="eyebrow">Compare</span>
 <div class="switch" role="group" aria-label="Compare versions" hidden><button type="button" aria-pressed="false" aria-controls="view-0" data-view="0">Color alone</button><button type="button" aria-pressed="true" aria-controls="view-1" data-view="1">With symbols</button></div></div>
@@ -45,7 +57,11 @@
 <h2>Which two plants meet at day seven?</h2><p>L2 and L3 both reach 14 mm at day seven. The original mark hides a second observation. Distinct symbols, dash patterns and direct labels let you follow each plant while keeping the same colors.</p>
 <h3>Check it yourself</h3><p>Trace the triangles for L3 from day seven to day twelve. Its leaf span falls to 9 mm. Follow the squares for L2 to 18 mm. The gap at day five is a missing measurement.</p>
 <div class="resources"><a href="vision/index.html">Compare all five views</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/colorblind-friendly/README.md" data-local="../examples/colorblind-friendly/README.md">Study</a><a href="https://github.com/JLSteenwyk/iris/blob/main/skills/iris/templates/plates/inputs/time.csv" data-local="../skills/iris/templates/plates/inputs/time.csv">Observations</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/colorblind-friendly/with-cues.svg" data-local="../examples/colorblind-friendly/with-cues.svg">Editable figure</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/colorblind-friendly/render.py" data-local="../examples/colorblind-friendly/render.py">Source code</a><a href="https://github.com/JLSteenwyk/iris/blob/main/skills/colorblind-friendly/scripts/figure_proof.py" data-local="../skills/colorblind-friendly/scripts/figure_proof.py">Proof tool</a></div></div></section>
-<section class="try"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
+<section class="install notes" id="method">
+<div><span class="eyebrow kicker">Method</span><h2>How do I check a plot without changing its colors?</h2></div>
+<div><p>Choose a task that requires following one series through a crossing. Give each line a distinct pattern, repeat its symbol at measured visits and label its endpoint. Try the task at print size in grayscale and in each simulated view. A simulation can reveal a conflict. Ask readers to check whether they can follow the line.</p><nav class="resources" aria-label="Related skills"><a href="show-individuals.html">Show individuals</a><a href="journal-ready.html">Journal preflight</a></nav></div>
+</section>
+<section class="try" id="prompt"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
 <p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
 <div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
 <button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plugin" aria-pressed="false">Claude plugin</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
@@ -55,7 +71,7 @@
 <nav class="following" aria-label="Continue"><a class="textlink" href="iris.html">← Scientific plotting</a><a class="textlink" href="illustrate-science.html">Scientific illustration →</a></nav></main>
 <footer class="wrap">
 <div><a class="brand" href="index.html"><img class="emblem" width="44" height="44" src="iris-logo.svg" alt=""/>Iris</a><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
-<nav aria-label="Resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
+<nav aria-label="Resources"><a href="python-r.html">Python &amp; R</a><a href="index.html#cite">Cite Iris</a><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
 <a href="https://github.com/JLSteenwyk/iris/releases">Releases</a><a href="https://github.com/JLSteenwyk/iris/blob/main/LICENSE" data-local="../LICENSE">MIT</a></nav>
 </footer>
 <dialog aria-label="Enlarged proof" id="viewer">

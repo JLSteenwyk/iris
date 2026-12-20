@@ -3,17 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Check how plotting code handles difficult inputs.">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#faf9f4">
-<meta property="og:title" content="Stress-test a figure · Iris">
-<meta property="og:description" content="Check how plotting code handles difficult inputs.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://jlsteenwyk.com/iris/images/cover.png">
+<title>Test plotting code for ties and constant values | Iris</title>
+<meta name="description" content="Stress-test a distribution plot with 60 identical values. Inspect the counts and verify that every original record survives when quartiles coincide.">
+<link rel="canonical" href="https://jlsteenwyk.com/iris/stress-test-figure.html">
+<link rel="sitemap" type="application/xml" href="https://jlsteenwyk.com/iris/sitemap.xml">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="Iris">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jlsteenwyk.com/iris/stress-test-figure.html">
+<meta property="og:title" content="Test plotting code for ties and constant values | Iris">
+<meta property="og:description" content="Stress-test a distribution plot with 60 identical values. Inspect the counts and verify that every original record survives when quartiles coincide.">
+<meta property="og:image" content="https://jlsteenwyk.com/iris/images/stress-test-figure.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Iris. A blue iris beside a plot of petal and sepal lengths.">
+<meta property="og:image:alt" content="Every value has been set to one. Each of three counted marks represents 20 observations.">
 <meta name="twitter:card" content="summary_large_image">
-<title>Stress-test a figure · Iris</title>
+<meta name="twitter:title" content="Test plotting code for ties and constant values | Iris">
+<meta name="twitter:description" content="Stress-test a distribution plot with 60 identical values. Inspect the counts and verify that every original record survives when quartiles coincide.">
+<meta name="twitter:image" content="https://jlsteenwyk.com/iris/images/stress-test-figure.png">
+<meta name="twitter:image:alt" content="Every value has been set to one. Each of three counted marks represents 20 observations.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://jlsteenwyk.com/iris/stress-test-figure.html#page","url":"https://jlsteenwyk.com/iris/stress-test-figure.html","name":"Test plotting code for ties and constant values | Iris","description":"Stress-test a distribution plot with 60 identical values. Inspect the counts and verify that every original record survives when quartiles coincide.","inLanguage":"en","author":{"@type":"Person","name":"Jacob L. Steenwyk"},"about":{"@id":"https://jlsteenwyk.com/iris/#software"},"image":[{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/ties-figure-1640.webp","width":1640,"height":1184,"caption":"Every value has been set to one. Each of three counted marks represents 20 observations."},{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/images/typical-figure-1640.webp","width":1640,"height":1184,"caption":"Ordinary distributions with 20 observations in each of three simulated groups."}],"headline":"Test plotting code for ties and constant values","isPartOf":{"@id":"https://jlsteenwyk.com/iris/#page"},"articleSection":"Check"},{"@type":"SoftwareSourceCode","@id":"https://jlsteenwyk.com/iris/#software","name":"Iris","description":"Explore 17 open-source AI agent skills for scientific plotting, illustration, graphical abstracts and figure review. Get Python and R code, data and editable examples.","codeRepository":"https://github.com/JLSteenwyk/iris","url":"https://jlsteenwyk.com/iris/","version":"2.1.0","license":"https://github.com/JLSteenwyk/iris/blob/main/LICENSE","programmingLanguage":["Python","R"],"author":{"@type":"Person","name":"Jacob L. Steenwyk"}}]}</script>
 <link rel="apple-touch-icon" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/svg+xml" href="emblem.svg">
@@ -32,7 +44,7 @@
 <a href="journal-ready.html" aria-label="Next skill, Journal preflight">Next →</a></div></nav>
 <div class="heading"><span class="eyebrow">Check &nbsp; / &nbsp; stress-test-figure</span>
 <h1>Stress-test a figure</h1><p>Check how plotting code handles difficult inputs.</p></div>
-<section class="study" aria-label="Worked example">
+<section class="study" id="example" aria-label="Worked example">
 <div class="panel " data-panel>
 <div class="paneltop"><span class="eyebrow">Compare</span>
 <div class="switch" role="group" aria-label="Compare versions" hidden><button type="button" aria-pressed="false" aria-controls="view-0" data-view="0">Varied values</button><button type="button" aria-pressed="true" aria-controls="view-1" data-view="1">All tied</button></div></div>
@@ -45,7 +57,11 @@
 <h2>What happens if all 60 values tie?</h2><p>On a copy, change all 60 measurements to one. With no spread, the quartiles coincide. A counted mark shows how many observations remain in each group.</p>
 <h3>Check it yourself</h3><p>Each output mark must retain exactly 20 member IDs. Across the three groups the ID sets must match the unmodified input, without omissions or duplicates.</p>
 <div class="resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/comparisons/proof/typical/records.csv" data-local="../examples/comparisons/proof/typical/records.csv">Original values</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/comparisons/proof/ties.csv" data-local="../examples/comparisons/proof/ties.csv">Changed input</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/comparisons/proof/ties/marks.json" data-local="../examples/comparisons/proof/ties/marks.json">Member IDs</a><a href="https://github.com/JLSteenwyk/iris/blob/main/examples/scientific-plotting/atlas/test_density.py" data-local="../examples/scientific-plotting/atlas/test_density.py">Tests</a></div></div></section>
-<section class="try"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
+<section class="install notes" id="method">
+<div><span class="eyebrow kicker">Method</span><h2>How do I test whether a plot drops observations?</h2></div>
+<div><p>Work on a copy of the table. Keep group and record identifiers fixed while setting all values to a constant. Compare the list of IDs behind the rendered marks with the original list, including multiplicity. A matching total alone can hide a duplicate and an omission.</p><nav class="resources" aria-label="Related skills"><a href="show-individuals.html">Show individuals</a><a href="verify-evidence.html">Verify evidence</a></nav></div>
+</section>
+<section class="try" id="prompt"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
 <p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
 <div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
 <button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plugin" aria-pressed="false">Claude plugin</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
@@ -55,7 +71,7 @@
 <nav class="following" aria-label="Continue"><a class="textlink" href="verify-evidence.html">← Verify evidence</a><a class="textlink" href="journal-ready.html">Journal preflight →</a></nav></main>
 <footer class="wrap">
 <div><a class="brand" href="index.html"><img class="emblem" width="44" height="44" src="iris-logo.svg" alt=""/>Iris</a><p>By Jacob L. Steenwyk &nbsp;·&nbsp; AI-assisted examples</p></div>
-<nav aria-label="Resources"><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
+<nav aria-label="Resources"><a href="python-r.html">Python &amp; R</a><a href="index.html#cite">Cite Iris</a><a href="https://github.com/JLSteenwyk/iris/blob/main/CREDITS.md" data-local="../CREDITS.md">Data &amp; credits</a><a href="https://github.com/JLSteenwyk/iris/blob/main/tests/README.md" data-local="../tests/README.md">Checks</a>
 <a href="https://github.com/JLSteenwyk/iris/releases">Releases</a><a href="https://github.com/JLSteenwyk/iris/blob/main/LICENSE" data-local="../LICENSE">MIT</a></nav>
 </footer>
 <dialog aria-label="Enlarged proof" id="viewer">

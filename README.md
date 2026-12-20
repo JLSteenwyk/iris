@@ -2,7 +2,7 @@
 
 *The art of scientific visualization.*
 
-**Make a figure a reader can check.** Start from a measurement, draw the relevant anatomy, show the individual observations and follow the result back to its source.
+**Iris is a collection of 17 open-source scientific visualization skills for Claude Code and Codex.** Turn a data table into a scientific figure, draw the anatomy behind a measurement, or build a graphical abstract. Each worked example includes a prompt, source files and a check you can repeat.
 
 [Explore all 17 skills](https://jlsteenwyk.com/iris/) · [Install](#install) · [Download the offline kit or skills only](https://github.com/JLSteenwyk/iris/releases/latest) · [Get 22 editable projects](examples/scientific-plotting/atlas/editable-projects.zip)
 
@@ -75,6 +75,8 @@ Iris preserves the colors in your figure. To make it readable without relying on
 
 ## Rebuild a first figure
 
+[Compare Python and R on the same illustrated bar chart](https://jlsteenwyk.com/iris/python-r.html). Switch between Matplotlib and ggplot2, run either script, then change a single count to check the result.
+
 In a checkout or the extracted kit, use Python 3.12 or later. With a fresh virtual environment active, run
 
 ```sh
@@ -93,6 +95,8 @@ Open `first-proof/figure.pdf`. The example is simulated. Find plant L2 at day fi
 [Journal checks](skills/iris/references/journals.md) cover technical properties such as dimensions, type, fonts and resolution. Check the current venue’s rules, scientific interpretation, permissions and AI disclosure separately. The Cell profile is provisional. These examples have not undergone human comprehension testing or editorial clearance.
 
 ## Credits and license
+
+[Cite Iris](CITATION.cff) by Jacob L. Steenwyk with the version you used. Cite the original dataset and plotting libraries separately.
 
 The blue iris is the official logo of Iris. [Get the logo](brand/) in SVG and PNG, including small and dark-background versions.
 

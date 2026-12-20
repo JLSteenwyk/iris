@@ -11,6 +11,7 @@ from urllib.parse import unquote, urlparse
 
 import yaml
 from cases import CASES
+from discovery import publish_viewer
 from markdown_it import MarkdownIt
 from PIL import Image
 
@@ -199,7 +200,9 @@ def links():
         if path.name == "joint.html":
             study = ROOT / "examples/scientific-plotting/iris/joint"
             check(
-                path.read_bytes() == (study / "index.html").read_bytes(),
+                path.read_text(encoding="utf-8") == publish_viewer(
+                    "joint.html", (study / "index.html").read_text(encoding="utf-8")
+                ),
                 "Rebuild the record explorer.",
             )
             check(

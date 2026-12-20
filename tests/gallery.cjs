@@ -412,6 +412,15 @@ async function run() {
           throw error;
         }
       }
+      await page.goto(base + 'python-r.html');
+      await settle(page);
+      await layout(page, audit);
+      assert.equal(await page.locator('#rebuild .copybox').count(), 2);
+      for (const [label, proof] of [['Python', 'rows_python'], ['R', 'rows_r']]) {
+        await page.getByRole('button', {name: label, exact: true}).click();
+        await settle(page);
+        assert((await page.locator('.view:not([hidden]) img').getAttribute('src')).includes(proof));
+      }
       await colorReview(page);
       await page.goto(base + 'graphical-abstract.html#trace');
       await visibleTogether(page);
