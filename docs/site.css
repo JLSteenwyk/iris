@@ -697,6 +697,18 @@ footer {
   padding: 62px 0 72px;
   align-items: start;
 }
+#opencode {
+  margin-bottom: 28px;
+}
+#opencode p {
+  margin: 8px 0;
+}
+#opencode .copybox {
+  margin-bottom: 12px;
+}
+#opencode code span {
+  white-space: nowrap;
+}
 .install h3 {
   font-size: 1.08rem;
 }
@@ -1133,11 +1145,18 @@ dialog::backdrop {
     padding-inline: 7px;
   }
 }
-@media (max-width: 470px) {
+@media (max-width: 550px) {
   .prompt .switch:not([hidden]) {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(6, 1fr);
     width: 100%;
+  }
+  .prompt .switch button {
+    grid-column: span 2;
+    min-height: 42px;
+  }
+  .prompt .switch button:nth-last-child(-n+2) {
+    grid-column: span 3;
   }
 }
 @media print {
@@ -1396,13 +1415,6 @@ dialog::backdrop {
   .move button {
     font-size: 1rem;
     padding-inline: 9px;
-  }
-}
-@media (max-width: 470px) {
-  .prompt .switch:not([hidden]) {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 100%;
   }
 }
 @media print {
@@ -1963,13 +1975,6 @@ dialog::backdrop {
   .glass-help {
     font-size: clamp(11px, 3vw, 13px);
     bottom: -1em;
-  }
-}
-@media (max-width: 470px) {
-  .prompt .switch:not([hidden]) {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 100%;
   }
 }
 @media print {

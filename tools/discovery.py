@@ -65,8 +65,8 @@ class Page:
 
 HOME = Page(
     "",
-    "Iris · Scientific visualization skills for Claude Code and Codex",
-    f"Explore {len(CASES)} open-source AI agent skills for scientific plotting, illustration, graphical abstracts and figure review. Get Python and R code, data and editable examples.",
+    "Iris · Scientific visualization for Claude Code, Codex and OpenCode",
+    f"Explore {len(CASES)} open-source skills for Claude Code, Codex and OpenCode. Create scientific plots, illustrations and graphical abstracts with editable Python and R examples.",
 )
 TUTORIAL = Page(
     GUIDE + ".html",
@@ -301,6 +301,7 @@ def indexes(out, proof):
         "## Getting started",
         "",
         f"- [Install Iris]({BASE}#install)",
+        f"- [Install all {len(CASES)} skills in OpenCode]({BASE}#opencode)",
         f"- [Python and R tutorial]({TUTORIAL.url}): {TUTORIAL.description}",
         f"- [Editable figure atlas]({ATLAS_PAGE.url}): {ATLAS_PAGE.description}",
         f"- [Figure size calculator]({SIZE_PAGE.url}): {SIZE_PAGE.description}",

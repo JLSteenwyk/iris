@@ -84,21 +84,28 @@ const promptBox = one('[data-skill]');
 if (promptBox) {
   const { skill, command } = promptBox.dataset;
   const modes = all('[data-mode]');
+  const code = one('code', promptBox);
   const variants = {
     codex: 'Use $' + skill + ' with my files. ' + command,
     claude: '/' + skill + ' ' + command,
+    opencode: 'Use the ' + skill + ' skill with my files. ' + command,
     plugin: '/iris:' + skill + ' ' + command,
     plain: command,
   };
+  const setMode = (button) => {
+    select(modes, button);
+    code.textContent = variants[button.dataset.mode];
+    one('.copy', promptBox).textContent = 'Copy';
+  };
   for (const button of modes) {
     button.addEventListener('click', () => {
-      select(modes, button);
-      one('code', promptBox).textContent = variants[button.dataset.mode];
-      one('.copy', promptBox).textContent = 'Copy';
+      setMode(button);
       announce('Showing ' + button.textContent + ' prompt.');
     });
   }
   one('.prompt .switch').hidden = false;
+  const initial = location.hash === '#opencode-prompt' ? 'opencode' : 'codex';
+  setMode(one('[data-mode="' + initial + '"]'));
 }
 
 for (const button of all('.copy')) {

@@ -43,6 +43,7 @@ OUT = ROOT / "docs"
 REPO = GIT.removeprefix("https://github.com/")
 RELEASE = f"{GIT}/releases/latest"
 COMMAND = f"npx skills@latest add {REPO}"
+OPENCODE = (*COMMAND.rsplit(" ", 1), "-a opencode", "--skill '*' -y")
 CLAUDE = f"/plugin marketplace add {REPO}\n/plugin install iris@iris"
 BY_NAME = {c.slug: c for c in CASES}
 SECTIONS = ("Draw", "Arrange", "Explain", "Check", "Guide")
@@ -149,30 +150,44 @@ def shell(page, content):
 
 
 def copybox(code, desc, kind=""):
-    return f"""<div class="copybox {kind}"><pre><code>{esc(code)}</code></pre>
+    # Keep command flags together across line breaks without changing the clipboard text.
+    snippet = (
+        " ".join(f"<span>{esc(part)}</span>" for part in code)
+        if isinstance(code, tuple)
+        else esc(code)
+    )
+    return f"""<div class="copybox {kind}"><pre><code>{snippet}</code></pre>
 <button type="button" class="copy" aria-label="Copy {esc(desc)}" hidden>Copy</button></div>"""
 
 
 def install():
     return f"""<section id="install" class="install">
 <div><span class="eyebrow kicker">Get started</span><h2>Install Iris</h2>
-<p>Choose the skills you need or install all {len(CASES)}. For direct installs, start with <code>/iris</code> in Claude Code or <code>$iris</code> in Codex.</p>
+<p>Run the Skills CLI in your project to choose your assistant and skills. Start with <code>/iris</code> in Claude Code, <code>$iris</code> in Codex or “Use the iris skill” in <a href="#opencode">OpenCode</a>.</p>
 <a class="textlink" href="{RELEASE}">Get the offline kit {ARROW}</a></div>
 <div class="setup">
 <h3>Skills CLI</h3>
 {copybox(COMMAND, "Skills CLI command")}
+<div id="opencode">
+<h3>OpenCode</h3>
+<p>Install all {len(CASES)} skills in this project with one command.</p>
+{copybox(OPENCODE, "OpenCode install command")}
+<p>Start a new OpenCode session in the same project. Ask for a skill by name or <a href="iris.html#opencode-prompt">copy a plotting prompt</a>.</p>
+</div>
 <h3>Claude Code plugin</h3>
 {copybox(CLAUDE, "Claude Code plugin commands")}
 <p>Run the two slash commands in Claude Code. Start with <code>/iris:iris</code> or ask <code>/iris:ask-viz</code> which skill to use.</p>
 <details><summary>Rebuild figures with Python or R</summary><p>Install the rendering packages separately in your project. From a checkout with Python 3.12 or later, use a fresh virtual environment and run</p>
 {copybox("python -m pip install -r skills/iris/requirements.txt", "Python dependencies")}
+<p>For the project install above, <a href="https://opencode.ai/docs/skills/">OpenCode discovers skills</a> in <code>.agents/skills/</code>. Use this path in your virtual environment instead.</p>
+{copybox("python -m pip install -r .agents/skills/iris/requirements.txt", "OpenCode Python dependencies")}
 <p>For the R starters, use <code>ggplot2</code> and <code>ggpubfigs</code>. {source("skills/iris/references/style.md", "See the setup guide")}.</p></details></div></section>"""
 
 
 def getting_started():
     return f"""<section class="install notes" id="about">
 <div><span class="eyebrow kicker">Field notes</span><h2>Using Iris</h2>
-<p>Iris is a collection of agent skills for Claude Code and Codex. Each skill gives your assistant instructions for a specific part of making or reviewing a scientific figure.</p>
+<p>Iris is a collection of agent skills for Claude Code, Codex and OpenCode. Each skill gives your assistant instructions for a specific part of making or reviewing a scientific figure.</p>
 <a href="python-r.html" class="textlink">Build a first figure in Python or R {ARROW}</a></div>
 <div>
 <h3>What should I give the assistant?</h3>
@@ -295,7 +310,7 @@ def index():
         f"""
 <section class="hero" aria-labelledby="title">
 <div class="intro">
-<span class="eyebrow kicker">For Codex &amp; Claude Code</span>
+<span class="eyebrow kicker">Claude Code · Codex · OpenCode</span>
 <h1 id="title"><span>Iris</span></h1>
 <p class="tagline">The art of <em>scientific visualization.</em></p>
 <p>Iris brings {len(CASES)} open-source AI skills to scientific plotting, illustration and graphical abstracts.</p>
@@ -408,7 +423,7 @@ def detail(case, i):
     )
     if citations:
         citations = f'<p class="citations">Data from {citations}</p>'
-    code = f"Use ${case.slug} with my files. {case.prompt}"
+    code = f"Use the {case.slug} skill with my files. {case.prompt}"
     raw = "skills/" + case.slug + "/SKILL.md"
     links = (
         '<a href="#trace" id="trace-link" hidden>Trace a record</a>'
@@ -433,8 +448,12 @@ def detail(case, i):
 {simulator() if case.slug == "colorblind-friendly" else ""}
 <section class="try" id="prompt"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
 <p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
-<div class="prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
-<button data-mode="codex" type="button" aria-pressed="true">Codex</button><button type="button" data-mode="claude" aria-pressed="false">Claude Code</button><button type="button" data-mode="plugin" aria-pressed="false">Claude plugin</button><button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
+<div class="prompt" id="opencode-prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
+<button data-mode="codex" type="button" aria-pressed="true">Codex</button>
+<button type="button" data-mode="claude" aria-pressed="false">Claude Code</button>
+<button type="button" data-mode="opencode" aria-pressed="false">OpenCode</button>
+<button type="button" data-mode="plugin" aria-pressed="false">Claude plugin</button>
+<button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
 <div data-skill="{case.slug}" data-command="{esc(case.prompt)}">{copybox(code, "example prompt", "wide")}</div>
 <div class="resources">{source(raw, "Read SKILL.md")}<a href="./#install">Installation</a></div></div></section>
 <nav class="following" aria-label="Continue"><a class="textlink" href="{prev.slug}.html">← {esc(prev.title)}</a><a class="textlink" href="{nxt.slug}.html">{esc(nxt.title)} →</a></nav>""",

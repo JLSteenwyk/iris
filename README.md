@@ -2,9 +2,9 @@
 
 *The art of scientific visualization.*
 
-**Iris is a collection of 17 open-source scientific visualization skills for Claude Code and Codex.** Turn a data table into a scientific figure, draw the anatomy behind a measurement, or build a graphical abstract. Each worked example includes a prompt, source files and a check you can repeat.
+**Iris is a collection of 17 open-source scientific visualization skills for Claude Code, Codex and OpenCode.** Turn a data table into a scientific figure, draw the anatomy behind a measurement, or build a graphical abstract. Each worked example includes a prompt, source files and a check you can repeat.
 
-[Explore all 17 skills](https://jlsteenwyk.com/iris/) · [Install](#install) · [Download the offline kit or skills only](https://github.com/JLSteenwyk/iris/releases/latest) · [Browse 22 editable projects](https://jlsteenwyk.com/iris/atlas.html)
+[Explore all 17 skills](https://jlsteenwyk.com/iris/) · [Install](#install) · [OpenCode quick start](#opencode) · [Download the offline kit or skills only](https://github.com/JLSteenwyk/iris/releases/latest) · [Browse 22 editable projects](https://jlsteenwyk.com/iris/atlas.html)
 
 [![The pooled association between penguin bill length and depth is negative. It is positive within each of three species, identified by shape and original schematic portraits.](examples/graphical-abstract/figure.png)](examples/graphical-abstract/)
 
@@ -30,9 +30,25 @@ Use the [Skills CLI](https://github.com/vercel-labs/skills) in your project to s
 npx skills@latest add JLSteenwyk/iris
 ```
 
-To install only the main skill, append `--skill iris`. Use `/iris` in Claude Code or `$iris` in Codex after a direct skill install. The full set includes 16 specialist skills. To install only the color accessibility skill, use `--skill colorblind-friendly`.
+To install only the main skill, append `--skill iris`. The full set includes 16 specialist skills. To install only the color accessibility skill, use `--skill colorblind-friendly`.
 
-Alternatively, install the plugin in **Claude Code** by running these two commands in order.
+### OpenCode
+
+To install all 17 skills for [OpenCode](https://opencode.ai/docs/skills/), run this in your project directory.
+
+```sh
+npx skills@latest add JLSteenwyk/iris -a opencode --skill '*' -y
+```
+
+OpenCode discovers the skills in `.agents/skills/`. Start a new session in the same project and ask for a skill by name.
+
+> Use the iris skill to plot paired measurements from measurements.csv. Show each subject, flag missing pairs and export an editable SVG.
+
+Choose **OpenCode** on any [skill page](https://jlsteenwyk.com/iris/iris.html#opencode-prompt) to copy a prompt for that skill. The [Python and R dependencies](#rebuild-a-first-figure) are separate. For the Python renderer, activate a virtual environment with Python 3.12 or newer and run `python -m pip install -r .agents/skills/iris/requirements.txt`.
+
+### Claude Code and Codex
+
+After a direct install, start with `/iris` in Claude Code or `$iris` in Codex. To use the Claude Code plugin instead, run these commands in order.
 
 ```text
 /plugin marketplace add JLSteenwyk/iris
@@ -47,7 +63,7 @@ Iris was previously called Scientific Visualization Skills. Install Iris using o
 
 ## Start with your question
 
-> Use $iris with measurements.csv and my sampling diagram. Show each subject and the paired change at 89 mm. Draw how the measurement was taken. Identify missing visits and the subject moving against the trend. Return the code, a vector proof, a caption and alt text.
+> Use the iris skill with measurements.csv and my sampling diagram. Show each subject and the paired change at 89 mm. Draw how the measurement was taken. Identify missing visits and the subject moving against the trend. Return the code, a vector proof, a caption and alt text.
 
 The main skill works on its own. Use a specialist when a particular step needs more attention. Every page in the [gallery](https://jlsteenwyk.com/iris/) has an example, a prompt and a check you can try.
 
@@ -83,7 +99,7 @@ The main skill works on its own. Use a specialist when a particular step needs m
 
 The illustrated cases use original drawings, measured geometry where available and the [ggpubfigs and pypubfigs themes](skills/iris/references/style.md). The [composition guide](skills/iris/references/illustrated-series.md) explains how to borrow reading strategies from a figure reference and build new artwork from the study itself.
 
-Iris preserves the colors in your figure. To make it readable without relying on color alone, use `$colorblind-friendly` in Codex or `/colorblind-friendly` in a direct Claude Code install. [Compare the original and revised curves](https://jlsteenwyk.com/iris/vision/) or [review a saved figure](skills/colorblind-friendly/SKILL.md) in grayscale and three simulated color vision views.
+Iris preserves the colors in your figure. To make it readable without relying on color alone, ask OpenCode to use the `colorblind-friendly` skill, use `$colorblind-friendly` in Codex or run `/colorblind-friendly` in a direct Claude Code install. [Compare the original and revised curves](https://jlsteenwyk.com/iris/vision/) or [review a saved figure](skills/colorblind-friendly/SKILL.md) in grayscale and three simulated color vision views.
 
 ## Figure templates and browser tools
 

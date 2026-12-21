@@ -4,15 +4,15 @@ This compact edition contains the complete set of skills, including the renderin
 
 ## Use the skills in a project
 
-Extract the archive. Choose one way to install the skills. For direct installs, start with `/iris` in Claude Code or `$iris` in Codex.
+Extract the archive. Choose one way to install the skills. For direct installs, start with `/iris` in Claude Code, `$iris` in Codex or “Use the iris skill” in [OpenCode](https://opencode.ai/docs/skills/).
 
-- **Local files.** Copy the folders inside [skills](skills/) into your project's `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Keep each folder intact. To start with a single skill, choose [iris](skills/iris/SKILL.md).
+- **Local files.** Copy the folders inside [skills](skills/) into your project's `.agents/skills/` for Codex or OpenCode, or `.claude/skills/` for Claude Code. Keep each folder intact. To start with a single skill, choose [iris](skills/iris/SKILL.md).
 - **Skills CLI.** In your project, run `npx skills@latest add /path/to/Iris` with the actual path to this extracted directory. Choose your assistant and the skills you want.
 - **Claude Code plugin.** In Claude Code, run `/plugin marketplace add /path/to/Iris`, then `/plugin install iris@iris`. Invoke `/iris:iris`. The other plugin skills use the same prefix.
 
-Start a new session after installation. Try this request in Codex with a measurement file of your own.
+Start a new session after installation. Try this request with a measurement file of your own.
 
-> Use $iris to show the paired observations in measurements.csv at 89 mm. Identify missing pairs. Include a schematic of the measurement if the protocol supports it. Return the editable source, a vector proof, a caption and alt text.
+> Use the iris skill to show the paired observations in measurements.csv at 89 mm. Identify missing pairs. Include a schematic of the measurement if the protocol supports it. Return the editable source, a vector proof, a caption and alt text.
 
 ## Try a simulated figure
 

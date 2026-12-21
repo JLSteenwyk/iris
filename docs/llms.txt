@@ -1,12 +1,13 @@
 # Iris
 
-> Explore 17 open-source AI agent skills for scientific plotting, illustration, graphical abstracts and figure review. Get Python and R code, data and editable examples.
+> Explore 17 open-source skills for Claude Code, Codex and OpenCode. Create scientific plots, illustrations and graphical abstracts with editable Python and R examples.
 
 Each skill page includes a worked example, a check, source files and a prompt. Examples distinguish observed data, simulations and schematic drawings.
 
 ## Getting started
 
 - [Install Iris](https://jlsteenwyk.com/iris/#install)
+- [Install all 17 skills in OpenCode](https://jlsteenwyk.com/iris/#opencode)
 - [Python and R tutorial](https://jlsteenwyk.com/iris/python-r.html): Rebuild the same illustrated bar chart with Matplotlib or ggplot2. Compare downloadable PDFs, inspect the scripts and check the counts behind each percentage.
 - [Editable figure atlas](https://jlsteenwyk.com/iris/atlas.html): Search 22 editable scientific figure projects. Compare 11 layouts at 89 and 183 mm, inspect PDFs and download the inputs, styles and rebuild instructions.
 - [Figure size calculator](https://jlsteenwyk.com/iris/figure-size.html): Calculate printed font size, effective image resolution and required pixels for journal figures. Compare scaled and recomposed single-column figures.

@@ -241,6 +241,16 @@ class DiscoveryTest(unittest.TestCase):
                                 archive.read(f), bundle.read(prefix + f), name + "/" + f
                             )
 
+    def test_opencode_quick_start(self):
+        command = "npx skills@latest add JLSteenwyk/iris -a opencode --skill '*' -y"
+        self.assertIn(command, (ROOT / "README.md").read_text())
+        self.assertIn("opencode", self.docs[BASE].ids)
+        self.assertIn("OpenCode", self.docs[BASE].tags["title"])
+        self.assertIn(BASE + "#opencode", (DOCS / "llms.txt").read_text())
+        self.assertIn("iris.html#opencode-prompt", self.docs[BASE].hrefs)
+        for url in self.skills:
+            self.assertIn("opencode-prompt", self.docs[url].ids)
+
     def test_reader_paths(self):
         reached = {BASE}
         queue = [BASE]

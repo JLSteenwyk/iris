@@ -137,9 +137,12 @@ async function catalog(page) {
   await opening(page);
   assert.equal(await page.locator('.top .brand').textContent(), 'Iris');
   assert.equal(await page.locator('.intro h1').textContent(), 'Iris');
+  assert.match(await page.locator('.intro .kicker').textContent(), /OpenCode/);
   const installs = await page.locator('#install .copybox code').allTextContents();
   assert.equal(installs[0], 'npx skills@latest add JLSteenwyk/iris');
-  assert.equal(installs[1], '/plugin marketplace add JLSteenwyk/iris\n/plugin install iris@iris');
+  assert.equal(installs[1], "npx skills@latest add JLSteenwyk/iris -a opencode --skill '*' -y");
+  assert.equal(installs[2], '/plugin marketplace add JLSteenwyk/iris\n/plugin install iris@iris');
+  assert(installs.includes('python -m pip install -r .agents/skills/iris/requirements.txt'));
   const links = await page.locator('a.case-link').evaluateAll((els) => els.map((a) => a.href));
   assert.deepEqual(links.slice().sort(), slugs.map((s) => base + s + '.html').sort());
   await page.locator('[data-filter=Check]').click();
@@ -155,6 +158,10 @@ async function catalog(page) {
   assert.equal(await page.locator('.feature .view:visible').getAttribute('id'), 'view-0');
   await page.locator('.feature [data-view="2"]').click();
   await page.locator('summary').click();
+  await page.locator('#opencode .copy').click();
+  await page.locator('#opencode .copy').filter({ hasText: /Copied|Selected/ }).waitFor();
+  if (!offline)
+    assert.equal(installs[1], await page.evaluate(() => navigator.clipboard.readText()));
   await page.locator('#install .copy').first().click();
   if (!offline)
     assert.match(
@@ -297,6 +304,10 @@ async function casePage(page, slug, audit) {
     assert.equal(await code.textContent(), await page.evaluate(() => navigator.clipboard.readText()));
   await page.locator('[data-mode=plain]').click();
   assert(!(await code.textContent()).startsWith('/iris:'));
+  const plain = await code.textContent();
+  await page.locator('[data-mode=opencode]').click();
+  assert.equal(await code.textContent(), 'Use the ' + slug + ' skill with my files. ' + plain);
+  assert.equal(await page.locator('[data-mode=opencode]').getAttribute('aria-pressed'), 'true');
   await page.locator('[data-mode=codex]').click();
   assert((await code.textContent()).startsWith('Use $' + slug));
   return n;
@@ -525,6 +536,9 @@ async function run() {
       await checkTools(page, audit);
       await catalog(page);
       await layout(page, audit);
+      await page.locator('#opencode a[href="iris.html#opencode-prompt"]').click();
+      await page.locator('[data-mode=opencode][aria-pressed=true]').waitFor();
+      assert.match(await page.locator('.prompt code').textContent(), /^Use the iris skill /);
       let views = 0;
       for (const slug of slugs) {
         try {
