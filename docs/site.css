@@ -2731,3 +2731,55 @@ dialog::backdrop {
   .cns-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cns-jump, .cns-under nav { display: none; }
 }
+
+.cns-data {
+  border-top: 1px solid var(--rule);
+  margin-top: 24px;
+  font-size: .96rem;
+}
+.cns-data summary {
+  padding: 15px 0 6px;
+}
+.cns-data summary span {
+  float: right;
+  color: var(--muted);
+  font-weight: 450;
+  font-size: .86rem;
+}
+.cns-data > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px clamp(24px, 3vw, 52px);
+  padding: 18px 0 8px;
+}
+.cns-data table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+}
+.cns-data caption, .cns-data h3 {
+  font: 500 1.5rem/1.15 var(--serif);
+  text-align: left;
+  margin: 0 0 14px;
+}
+.cns-data :is(td, th) {
+  border-bottom: 1px solid var(--rule);
+  padding: 6px 4px;
+  text-align: right;
+}
+.cns-data th:first-child { text-align: left; }
+.cns-data tr > :first-child { padding-left: 0; }
+.cns-data tr > :last-child { padding-right: 0; }
+.cns-data tbody th { font-weight: 500; }
+#science-data tbody tr:not(:last-child) td:nth-child(4) { font-style: italic; }
+.cns-data > div { scroll-margin-top: 46px; }
+.cns-data p { margin-bottom: 15px; }
+.cns-data:has(:target) summary { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 990px) {
+  .cns-data > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .cns-data table { font-size: clamp(.77rem, 3.55vw, .95rem); }
+  .cns-data :is(td, th) { padding-inline: 2px; }
+  .cns-data summary span { float: none; display: block; margin: 4px 0 0 17px; }
+}

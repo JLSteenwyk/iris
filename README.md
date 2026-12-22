@@ -4,13 +4,15 @@
 
 **Iris is a collection of 17 open-source scientific visualization skills for Claude Code, Codex and OpenCode.** Turn a data table into a scientific figure, draw the anatomy behind a measurement, or build a graphical abstract. Each worked example includes a prompt, source files and a check you can repeat.
 
-[Explore all 17 skills](https://jlsteenwyk.com/iris/) · [Install](#install) · [OpenCode quick start](#opencode) · [Download the offline kit or skills only](https://github.com/JLSteenwyk/iris/releases/latest) · [Browse 22 editable projects](https://jlsteenwyk.com/iris/atlas.html)
+[Explore all 17 skills](https://jlsteenwyk.com/iris/) · [Install](#install) · [OpenCode quick start](#opencode) · [Release downloads](https://github.com/JLSteenwyk/iris/releases/latest) · [Browse 22 editable projects](https://jlsteenwyk.com/iris/atlas.html)
 
 [![The pooled association between penguin bill length and depth is negative. It is positive within each of three species, identified by shape and original schematic portraits.](examples/graphical-abstract/figure.png)](examples/graphical-abstract/)
 
 **Try reading the pooled panel first.** The other panel uses the same 342 records. Separating the species reverses the sign of the association in every group. [Compare the versions](https://jlsteenwyk.com/iris/graphical-abstract.html) · [Trace an individual record](https://jlsteenwyk.com/iris/graphical-abstract.html#trace) · [Check the data](examples/graphical-abstract/) · [Inspect the full research figure](examples/scientific-plotting/journals/)
 
-## Three papers, redrawn with Iris
+## Published data and interactive examples
+
+[Compare original panels from Cell, Nature and Science with Iris redraws](https://jlsteenwyk.com/iris/cns.html). Each comparison includes [how to replot a paper](https://jlsteenwyk.com/iris/cns.html#replot), the source, a numerical check and editable downloads. The CNS workflow is part of the main `iris` skill. For all current examples, [download the main branch](https://github.com/JLSteenwyk/iris/archive/refs/heads/main.zip) and open `docs/index.html` after extraction.
 
 [Explore the interactive figures](https://jlsteenwyk.com/iris/#studies) or [download the reader, data and code](https://jlsteenwyk.com/iris/studies/Iris-studies-source.zip).
 

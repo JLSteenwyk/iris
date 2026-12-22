@@ -37,33 +37,67 @@ async function cover() {
         throw new Error('Cover font failed to load');
     });
     const cnsOnly = process.argv.includes('--cns');
-    if (!cnsOnly) await page.screenshot({ path: path.join(docs, 'images', 'cover.png') });
+    const viewersOnly = process.argv.includes('--viewers');
+    if (!cnsOnly && !viewersOnly) await page.screenshot({ path: path.join(docs, 'images', 'cover.png') });
     const pages = await page.locator('.case-link, .paper-card, #about .textlink, #workbench a[href$=".html"]').evaluateAll((links) =>
       links.map((a) => a.href),
     );
     const cns = pathToFileURL(path.join(docs, 'cns.html')).href;
-    for (const url of cnsOnly ? [cns] : [...pages, cns]) {
+    const readers = new Map([
+      ['flowers.html', ['Paired measurements', 'Is the sepal longer than the petal in all 150 iris flowers?', 'UCI Iris · Fisher · CC BY 4.0']],
+      ['joint.html', ['Overlapping points', 'Follow 150 flowers through 123 length pairs and 98 width pairs.', 'UCI Iris · Fisher · CC BY 4.0']],
+      ['vision/index.html', ['Color vision', 'Can you follow two lines through a crossing in grayscale?', 'Simulated growth curves']],
+    ].map(([file, labels]) => [pathToFileURL(path.join(docs, file)).href, labels]));
+    const batch = viewersOnly ? readers.keys() : cnsOnly ? [cns] : [...pages, cns, ...readers.keys()];
+    for (const url of batch) {
       await page.goto(url);
-      const output = await page.evaluate(async () => {
-        const brand = document.querySelector('.brand');
-        const heading = document.querySelector('.heading h1, .paper-opening h1, .cns-opening h1');
-        const atlas = document.querySelector('.atlas-grid');
-        const measure = document.querySelector('.measure-example');
-        const question = document.querySelector('.reason h2, .paper-opening h2') || document.createElement('h2');
-        if (atlas) question.textContent = 'Compare 11 layouts at one and two columns.';
-        if (measure) question.textContent = 'What happens to labels and resolution at print size?';
-        const caption = document.querySelector('.reason .eyebrow, .paper-opening .eyebrow, .atlas-heading .eyebrow, .measure-heading .eyebrow, .cns-opening .eyebrow');
-        const proof = document.querySelector('.view:not([hidden]) img, #figure #img, .proof-pair figure:last-child img, #cell .cns-pane:last-child img');
-        if (document.querySelector('.cns-opening')) {
-          question.textContent = 'Compare original figures from Cell, Nature and Science with Iris redraws.';
-          caption.textContent = 'Hansen et al. · Cell 3C · CC BY 4.0';
-        }
-        const text = document.createElement('section');
-        text.append(brand, heading, question, caption);
-        document.body.replaceChildren(text, proof);
-        await Promise.all([proof.decode(), document.fonts.ready]);
-        return new URL(document.querySelector('[property="og:image"]').content).pathname;
-      });
+      const reader = readers.get(url);
+      let output;
+      if (reader) {
+        // Use the actual structured preview, with the same fonts as the gallery cards.
+        const file = await page.evaluate(() => {
+          const graph = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
+          return graph['@graph'][0].image.at(-1).contentUrl.split('/iris/')[1];
+        });
+        const image = pathToFileURL(path.join(docs, file)).href;
+        output = new URL(await page.locator('[property="og:image"]').getAttribute('content')).pathname;
+        await page.goto(pathToFileURL(path.join(docs, 'index.html')).href);
+        await page.evaluate(({ image, reader }) => {
+          const brand = document.querySelector('.top .brand');
+          const heading = document.createElement('h1');
+          const question = document.createElement('h2');
+          const caption = document.createElement('span');
+          [heading.textContent, question.textContent, caption.textContent] = reader;
+          caption.className = 'eyebrow';
+          const section = document.createElement('section');
+          section.append(brand, heading, question, caption);
+          const img = new Image();
+          img.src = image;
+          document.body.replaceChildren(section, img);
+        }, { image, reader });
+        await page.waitForFunction(() => document.querySelector('body > img').naturalWidth > 0);
+      } else {
+        output = await page.evaluate(async () => {
+          const brand = document.querySelector('.brand');
+          const heading = document.querySelector('.heading h1, .paper-opening h1, .cns-opening h1');
+          const atlas = document.querySelector('.atlas-grid');
+          const measure = document.querySelector('.measure-example');
+          const question = document.querySelector('.reason h2, .paper-opening h2') || document.createElement('h2');
+          if (atlas) question.textContent = 'Compare 11 layouts at one and two columns.';
+          if (measure) question.textContent = 'What happens to labels and resolution at print size?';
+          const caption = document.querySelector('.reason .eyebrow, .paper-opening .eyebrow, .atlas-heading .eyebrow, .measure-heading .eyebrow, .cns-opening .eyebrow');
+          const proof = document.querySelector('.view:not([hidden]) img, #figure #img, .proof-pair figure:last-child img, #cell .cns-pane:last-child img');
+          if (document.querySelector('.cns-opening')) {
+            question.textContent = 'Compare original figures from Cell, Nature and Science with Iris redraws.';
+            caption.textContent = 'Hansen et al. · Cell 3C · CC BY 4.0';
+          }
+          const text = document.createElement('section');
+          text.append(brand, heading, question, caption);
+          document.body.replaceChildren(text, proof);
+          await Promise.all([proof.decode(), document.fonts.ready]);
+          return new URL(document.querySelector('[property="og:image"]').content).pathname;
+        });
+      }
       await page.addStyleTag({
         content: `
           body {display:grid; grid-template-columns:44% 56%; align-items:center;

@@ -22,7 +22,7 @@ python examples/published-studies/verify.py
 
 [The landmark tests](test_landmarks.py) check rotation, scale, reflection, missing points and the standalone review report. They do not assess anatomy.
 
-[The discovery tests](test_discovery.py) read the static HTML with JavaScript off. They check crawlable links from the homepage, canonical addresses, metadata, preview dimensions, structured citations and sitemap coverage. Each atlas download must contain the same files and bytes as its folder in the full archive. Every skill must link to the right worked example. These checks cannot measure search rankings or referrals.
+[The discovery tests](test_discovery.py) read the static HTML with JavaScript off. They check crawlable links from the homepage, canonical addresses, distinct share previews, structured citations, paper summaries, the CSV shared by both flower readers, plain text index destinations and sitemap coverage. Each atlas download must contain the same files and bytes as its folder in the full archive. Every skill must link to the right worked example. These checks cannot measure search rankings or referrals.
 
 [The export reader](test_exports.py) parses saved vector graphics independently of the drawing scripts. It verifies public penguin IDs, position and multiplicity of each symbol, correlations, slopes, line endpoints, group counts and identical plot pixels after removing the portraits. The Venus checks reconstruct all three locations, the lit side, spin and orbit directions, angular positions and durations. It checks the files and deliberately supplies wrong signs, units, IDs and scale to the renderers. To read fresh exports, set `IRIS_EXAMPLES` to the directory containing rebuilt `graphical-abstract/` and `infographic/` folders.
 
@@ -36,9 +36,12 @@ Use a checkout or the extracted full kit. Install these test dependencies locall
 npm install --no-save --package-lock=false playwright@1.66.1 axe-core@4.14.1
 npx playwright install chromium --only-shell
 node tests/gallery.cjs
+node tests/discovery.cjs
 ```
 
-The default test runs with the network disabled in fresh headless Chromium contexts. To exercise the published pages instead, run `node tests/gallery.cjs https://jlsteenwyk.com/iris/` against the corresponding checkout.
+[The script-free reader tests](discovery.cjs) check that the three interactive examples still show their figures, measurements and data links when JavaScript is disabled. They also follow each CNS table link at phone and desktop sizes. Run `node tests/discovery.cjs https://jlsteenwyk.com/iris/` for the live website.
+
+The default gallery test runs with the network disabled in fresh headless Chromium contexts. To exercise the published pages instead, run `node tests/gallery.cjs https://jlsteenwyk.com/iris/` against the corresponding checkout.
 
 The test covers all 17 cases, the Python and R tutorial, the editable atlas and both print calculators at five viewport widths. It checks filtering, controls, input validation, resets and local image handling. At desktop width it compares every color simulation pixel against the Python renders within one 8-bit step. It switches 37 skill views, opens the detail viewer, checks local links or the online clipboard, and exercises filters and keyboard controls. It checks each of the 344 penguin rows against the CSV and reconstructs the selected point locations from the axes. It also counts the 123 keyboard targets in the iris SVG. The landing-page checks exercise the opening sequence, replay, reduced motion, the keyboard magnifier and the 150 records behind the iris inset. It follows a three-way tie through both iris projections, checks keyboard selection, and exercises every marker and marginal count against the source table at desktop width. An axe-core scan runs at desktop width. Review screenshots, actual-size exports, reading order and assistive technology behavior separately. These checks cannot establish accessibility or comprehension on their own.
 

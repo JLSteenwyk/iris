@@ -39,6 +39,7 @@ from methods import METHODS, SOURCES
 from PIL import Image
 from print_tools import calculator, simulator
 from studies import publish_files, related, studies_section, study_html
+from viewer_pages import IRIS_CSV
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
@@ -134,7 +135,7 @@ def shell(page, content):
 <a class="nav-install" href="./#install">Install {ARROW}</a></nav></header>
 <main id="main" class="wrap">{content}</main>
 <footer class="wrap">
-<div><a class="brand" href="./">{EMBLEM}Iris</a><p>By {esc(AUTHOR)} &nbsp;·&nbsp; AI-assisted examples</p></div>
+<div><a class="brand" href="./">{EMBLEM}Iris</a><p>By <a id="author" href="https://jlsteenwyk.com/">{esc(AUTHOR)}</a> &nbsp;·&nbsp; AI-assisted examples</p></div>
 <nav aria-label="Resources"><a href="figure-size.html">Print tools</a><a href="colorblind-friendly.html#simulator">Color vision</a><a href="python-r.html">Python &amp; R</a><a href="./#cite">Cite Iris</a>{source("CREDITS.md", "Data & credits")}{source("tests/README.md", "Checks")}
 <a href="{GIT}/releases">Releases</a>{source("LICENSE", "MIT")}</nav>
 </footer>
@@ -166,7 +167,7 @@ def install():
     return f"""<section id="install" class="install">
 <div><span class="eyebrow kicker">Get started</span><h2>Install Iris</h2>
 <p>Run the Skills CLI in your project to choose your assistant and skills. Start with <code>/iris</code> in Claude Code, <code>$iris</code> in Codex or “Use the iris skill” in <a href="#opencode">OpenCode</a>.</p>
-<a class="textlink" href="{RELEASE}">Get the offline kit {ARROW}</a></div>
+<a class="textlink" href="{GIT}/archive/refs/heads/main.zip">Download current source (ZIP) {ARROW}</a></div>
 <div class="setup">
 <h3>Skills CLI</h3>
 {copybox(COMMAND, "Skills CLI command")}
@@ -192,12 +193,14 @@ def getting_started():
 <p>Iris is a collection of agent skills for Claude Code, Codex and OpenCode. Each skill gives your assistant instructions for a specific part of making or reviewing a scientific figure.</p>
 <a href="python-r.html" class="textlink">Build a first figure in Python or R {ARROW}</a></div>
 <div>
-<h3>What should I give the assistant?</h3>
+<h3 id="inputs">What should I give the assistant?</h3>
 <p>Start with your table, the units, a record ID and the question the reader should be able to answer. For paired data, include the pairing key. See how <a href="iris.html#example">one maize seedling pair changes the story</a> or <a href="ask-viz.html">choose a skill for your task</a>.</p>
-<h3>Can I use Iris without an AI assistant?</h3>
-<p>Yes. Download the <a href="{RELEASE}">offline kit</a> to read the examples in a browser and run the plotting scripts yourself. The {source("LICENSE", "MIT license")} covers the original code and skill instructions. The {source("CREDITS.md", "datasets have their own terms")}.</p>
+<h3 id="published">Can Iris replot a published figure?</h3>
+<p>Yes. Give the <a href="iris.html">Iris plotting skill</a> the original panel and source data. Its CNS workflow covers <a href="cns.html#cell">published rates in Cell</a>, <a href="cns.html#nature">individual weights in Nature</a> and <a href="cns.html#science">grouped counts in Science</a>. <a href="cns.html#replot">See how to check a redraw</a>.</p>
+<h3 id="offline">Can I use Iris without an AI assistant?</h3>
+<p>Yes. Download the <a href="{GIT}/archive/refs/heads/main.zip">current source ZIP</a> for the CNS examples. Extract it and open <code>docs/index.html</code>. The <a href="{RELEASE}">versioned release kit</a> may contain earlier examples. The {source("LICENSE", "MIT license")} covers the original code and skill instructions. The {source("CREDITS.md", "datasets have their own terms")}.</p>
 <h3 id="cite">How do I cite Iris?</h3>
-<p>{esc(AUTHOR)}. <i>Iris</i>, version {esc(PLUGIN["version"])}. <a href="{GIT}">GitHub</a>. Use the version you actually ran and cite the dataset and plotting libraries separately.</p>
+<p>{esc(AUTHOR)}. <i>Iris</i>, version {esc(PLUGIN["version"])}. <a href="{GIT}">GitHub</a>. For work from the main branch, record the commit. Cite the dataset and plotting libraries separately.</p>
 <div class="resources">{source("CITATION.cff", "Citation file")}{source("skills/iris/references.bib", "Software references")}<a href="llms.txt">Plain text index</a><a href="sitemap.xml">Sitemap</a></div>
 </div></section>"""
 
@@ -221,6 +224,12 @@ def method(slug):
         "colorblind-friendly": ("#simulator", "Try your own image"),
         "iris": ("atlas.html", "All editable projects"),
     }
+    if slug == "iris":
+        links += '<a href="flowers.html">Compare 150 paired measurements</a>'
+    if slug == "verify-evidence":
+        links += '<a href="cns.html#science">Check the neuron pair counts</a>'
+    if slug == "show-individuals":
+        links += '<a href="cns.html#nature">See all 180 fly weights</a>'
     if slug in other:
         url, label = other[slug]
         links += f'<a href="{url}">{label}</a>'
@@ -487,12 +496,6 @@ def main():
         )
         shutil.copytree(review_dir, OUT / "vision", dirs_exist_ok=True)
     shutil.copyfile(ROOT / IRIS, OUT / "iris.svg")
-    joint = ROOT / "examples/scientific-plotting/iris/joint/index.html"
-    vision = OUT / "vision/index.html"
-    for url, original, output in (("joint.html", joint, OUT / "joint.html"), ("vision/", vision, vision)):
-        output.write_text(publish_viewer(url, original.read_text(encoding="utf-8")), encoding="utf-8")
-    viewer = (ROOT / "examples/cns/flowers.html").read_text(encoding="utf-8")
-    (OUT / "flowers.html").write_text(publish_viewer("flowers.html", viewer), encoding="utf-8")
     cns_gallery.publish(OUT)
     comparisons = cns_gallery.gallery(img, proof, source, copybox, ARROW)
     (OUT / CNS.path).write_text(shell(CNS, comparisons), encoding="utf-8")
@@ -512,6 +515,16 @@ def main():
     (OUT / "index.html").write_text(index(), encoding="utf-8")
     for i, c in enumerate(CASES):
         (OUT / f"{c.slug}.html").write_text(detail(c, i), encoding="utf-8")
+    # The interactive readers also need narrow, script-free print views.
+    proof("examples/cns/flowers-89.pdf", 1640)
+    proof("examples/scientific-plotting/iris/joint/89/figure.pdf", 1640)
+    joint = ROOT / "examples/scientific-plotting/iris/joint/index.html"
+    vision = OUT / "vision/index.html"
+    for url, original, output in (("joint.html", joint, OUT / "joint.html"), ("vision/", vision, vision)):
+        output.write_text(publish_viewer(url, original.read_text(encoding="utf-8")), encoding="utf-8")
+    viewer = (ROOT / "examples/cns/flowers.html").read_text(encoding="utf-8")
+    (OUT / "flowers.html").write_text(publish_viewer("flowers.html", viewer), encoding="utf-8")
+    shutil.copyfile(IRIS_CSV, OUT / "iris.csv")
     indexes(OUT, proof)
     print(f"{len(CASES)} cases and {len(USED)} previews written to docs/.")
 

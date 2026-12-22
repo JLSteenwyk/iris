@@ -287,11 +287,23 @@
   </url>
   <url>
     <loc>https://jlsteenwyk.com/iris/flowers.html</loc>
+    <image:image>
+      <image:loc>https://jlsteenwyk.com/iris/images/flowers-1640.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://jlsteenwyk.com/iris/joint.html</loc>
+    <image:image>
+      <image:loc>https://jlsteenwyk.com/iris/images/183-figure-1640.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://jlsteenwyk.com/iris/vision/</loc>
+    <image:image>
+      <image:loc>https://jlsteenwyk.com/iris/vision/before-original.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://jlsteenwyk.com/iris/vision/after-original.png</image:loc>
+    </image:image>
   </url>
 </urlset>

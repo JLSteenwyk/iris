@@ -20,9 +20,11 @@ sys.path.insert(0, str(ROOT / "tools"))
 from atlas_pages import ARCHIVE, LAYOUTS, WIDTHS, archive_name
 from captions import CAPTIONS
 from cases import CASES
+from cns_gallery import PAPERS as COMPARISONS
 from discovery import ATLAS_PAGE, CNS, SIZE_PAGE, STUDY_PAGES, TUTORIAL
 from methods import METHODS, SOURCES
 from studies import EXAMPLES, PAPERS
+from viewer_pages import PLOTS, READERS
 
 CITATION = yaml.safe_load((ROOT / "CITATION.cff").read_text())
 BASE = CITATION["url"]
@@ -91,22 +93,43 @@ class DiscoveryTest(unittest.TestCase):
     def test_index(self):
         sitemap = ET.parse(DOCS / "sitemap.xml")
         urls = sitemap.findall("s:url", NS)
-        self.assertCountEqual([u.findtext("s:loc", namespaces=NS) for u in urls], self.docs)
+        self.assertCountEqual(
+            [u.findtext("s:loc", namespaces=NS) for u in urls], self.docs
+        )
         text = (DOCS / "llms.txt").read_text()
         links = re.findall(r"\]\((https://[^)]+)\)", text)
-        self.assertEqual(set(self.docs), {u.split("#")[0] for u in links if u.startswith(BASE)})
+        self.assertEqual(
+            set(self.docs), {u.split("#")[0] for u in links if u.startswith(BASE)}
+        )
         for u in urls:
             doc = self.docs[u.findtext("s:loc", namespaces=NS)]
-            expected = {BASE + path for path in doc.images if path.endswith("-1640.webp")}
-            if "cell" in doc.ids or "example" in doc.ids or "layouts" in doc.ids or "study-data" in doc.ids:
+            expected = {
+                BASE + path for path in doc.images if path.endswith("-1640.webp")
+            }
+            path = u.findtext("s:loc", namespaces=NS).removeprefix(BASE)
+            if path in READERS:
+                self.assertCountEqual(
+                    [node.text for node in u.findall("i:image/i:loc", NS)],
+                    [BASE + file for file, _ in PLOTS[path]],
+                )
+            if (
+                "cell" in doc.ids
+                or "example" in doc.ids
+                or "layouts" in doc.ids
+                or "study-data" in doc.ids
+            ):
                 self.assertCountEqual(
                     [node.text for node in u.findall("i:image/i:loc", NS)], expected
                 )
-                self.assertGreaterEqual(len(expected), 1 if "study-data" in doc.ids else 2)
+                self.assertGreaterEqual(
+                    len(expected), 1 if "study-data" in doc.ids else 2
+                )
 
     def test_previews(self):
         for key in ("title", "description"):
-            self.assertEqual(len({doc.tags[key] for doc in self.docs.values()}), len(self.docs))
+            self.assertEqual(
+                len({doc.tags[key] for doc in self.docs.values()}), len(self.docs)
+            )
         cards = set()
         for url, doc in self.docs.items():
             with self.subTest(url=url):
@@ -125,15 +148,13 @@ class DiscoveryTest(unittest.TestCase):
                 with Image.open(DOCS / card.removeprefix(BASE)) as img:
                     self.assertEqual(img.size, (1200, 630))
                     img.verify()
-                if url in self.skills | self.studies:
-                    self.assertNotIn(card, cards)
-                    cards.add(card)
+                self.assertNotIn(card, cards)
+                cards.add(card)
 
     def test_structured_data(self):
         listed = set()
         for url, doc in self.docs.items():
-            if url not in self.skills | self.studies | {BASE, CNS.url, TUTORIAL.url, ATLAS_PAGE.url, SIZE_PAGE.url}:
-                continue
+            path = url.removeprefix(BASE)
             data = json.loads(doc.tags["schema"])
             main, software = data["@graph"]
             self.assertEqual(main["url"], url)
@@ -144,11 +165,14 @@ class DiscoveryTest(unittest.TestCase):
             if url == BASE:
                 listed = {i["url"] for i in main["mainEntity"]["itemListElement"]}
                 continue
-            if url == ATLAS_PAGE.url:
+            if path in READERS:
+                self.assertEqual(main["@type"], "WebPage")
+            elif url == ATLAS_PAGE.url:
                 self.assertEqual(main["@type"], "CollectionPage")
                 items = main["mainEntity"]["itemListElement"]
                 self.assertEqual(
-                    [i["url"] for i in items], [url + "#" + item.slug for item in LAYOUTS]
+                    [i["url"] for i in items],
+                    [url + "#" + item.slug for item in LAYOUTS],
                 )
             else:
                 self.assertEqual(main["@type"], "TechArticle")
@@ -156,18 +180,102 @@ class DiscoveryTest(unittest.TestCase):
             if url == SIZE_PAGE.url:
                 slug = "journal-ready"
             references = main.get("citation", [])
-            self.assertEqual(len(references), 1 if slug in PAPERS else len(SOURCES.get(slug, ())))
+            expected = (
+                1
+                if slug in PAPERS or path in ("joint.html", "flowers.html")
+                else len(SOURCES.get(slug, ()))
+            )
+            self.assertEqual(len(references), expected)
+            if url in self.skills:
+                (element,) = main["hasPart"]
+                self.assertEqual(element["url"], url + "#method")
+                self.assertEqual(element["name"], METHODS[slug].question)
+                self.assertEqual(element["text"], METHODS[slug].answer)
             for reference in references:
                 self.assertIn(reference["url"], doc.hrefs)
                 self.assertIn(reference["url"], (ROOT / "CREDITS.md").read_text())
             for item in main["image"]:
                 src = item["contentUrl"].removeprefix(BASE)
-                self.assertEqual(doc.images[src], item["description"])
+                local = src.removeprefix("vision/") if path == "vision/" else src
+                self.assertEqual(doc.images[local], item["description"])
                 if doc.takeaways:
                     self.assertIn(item["caption"], doc.takeaways)
                 with Image.open(DOCS / src) as img:
                     self.assertEqual(img.size, (item["width"], item["height"]))
         self.assertEqual(listed, self.skills)
+
+    def test_paper_tables(self):
+        doc = self.docs[CNS.url]
+        main = json.loads(doc.tags["schema"])["@graph"][0]
+        panels = main["isBasedOn"]
+        self.assertEqual(len(panels), 3)
+        for paper, table in zip(COMPARISONS, panels, strict=True):
+            key = paper.slug
+            self.assertIn(key + "-data", doc.ids)
+            self.assertEqual(table["@type"], "Dataset")
+            self.assertEqual(table["url"], CNS.url + "#" + key + "-data")
+            self.assertEqual(table["citation"]["identifier"], paper.doi)
+            self.assertIn(table["citation"], main["citation"])
+            self.assertIn(table["license"], doc.hrefs)
+            self.assertIn(table["isBasedOn"], doc.hrefs)
+            self.assertEqual(
+                table["distribution"]["contentUrl"], BASE + "cns/" + key + ".csv"
+            )
+            self.assertIn("cns/" + key + ".csv", doc.hrefs)
+            (image,) = [
+                img for img in main["image"] if img.get("url") == CNS.url + "#" + key
+            ]
+            self.assertEqual(image["isBasedOn"]["@id"], table["@id"])
+            self.assertEqual(image["license"], table["license"])
+            self.assertIn(paper.authors, image["creditText"])
+        source = (DOCS / "cns.html").read_text()
+
+        def body(name):
+            fragment = source.split(f'id="{name}-data"', 1)[1].split("</table>", 1)[0]
+            return [
+                re.findall(r"<td>([^<]*)</td>", row)
+                for row in re.findall(r"<tr>(.*?)</tr>", fragment)
+                if "<td>" in row
+            ]
+
+        self.assertEqual(body("cell")[-1], ["2024", "2.4", "3.5"])
+        self.assertEqual(
+            [r[2] for r in body("nature")],
+            ["1349.0", "1266.7", "974.5", "761.9", "740.9", "641.4"],
+        )
+        self.assertEqual(sum(int(r[1]) for r in body("nature")), 180)
+        self.assertEqual(sum(int(r[0]) for r in body("science")), 2219)
+        self.assertEqual(body("science")[-1], ["786", "0", "Shared", "786"])
+
+    def test_plain_text_destinations(self):
+        text = (DOCS / "llms.txt").read_text()
+        for link in re.findall(r"\]\((https://[^)]+)\)", text):
+            if link.startswith(BASE) and "#" in link:
+                path, anchor = link.split("#", 1)
+                self.assertIn(anchor, self.docs[path].ids, link)
+        for url in self.skills:
+            self.assertIn(url + "#method", text)
+        for paper in COMPARISONS:
+            self.assertIn(paper.doi, text)
+            self.assertIn(CNS.url + "#" + paper.slug + "-data", text)
+
+    def test_flower_readers(self):
+        csv_bytes = (DOCS / "iris.csv").read_bytes()
+        for file in [
+            "skills/iris/templates/joint/iris.csv",
+            "examples/scientific-plotting/iris/iris.csv",
+        ]:
+            self.assertEqual(csv_bytes, (ROOT / file).read_bytes())
+        for key in ("joint", "flowers"):
+            doc = self.docs[BASE + key + ".html"]
+            self.assertIn("iris.csv", doc.hrefs)
+            dataset = json.loads(doc.tags["schema"])["@graph"][0]["isBasedOn"]
+            self.assertEqual(dataset["distribution"]["contentUrl"], BASE + "iris.csv")
+            self.assertIn(dataset["isBasedOn"], doc.hrefs)
+            self.assertIn(dataset["license"], doc.hrefs)
+        page = (DOCS / "flowers.html").read_text().split('<script id="data"')[0]
+        self.assertIn("Is the sepal longer in every flower?", page)
+        self.assertIn("150 of 150 complete pairs", page)
 
     def test_published_studies(self):
         graph = json.loads(self.docs[BASE].tags["schema"])["@graph"][0]
@@ -189,16 +297,30 @@ class DiscoveryTest(unittest.TestCase):
                 self.assertEqual(dataset["citation"]["identifier"], study.source["doi"])
                 self.assertIn(dataset["citation"]["name"], study.source["credit"])
                 self.assertEqual(dataset.get("license", ""), study.license)
-                self.assertEqual(dataset["distribution"]["contentUrl"], BASE + f"studies/{key}.csv")
+                self.assertEqual(
+                    dataset["distribution"]["contentUrl"], BASE + f"studies/{key}.csv"
+                )
                 for ext in ("csv", "pdf", "png", "svg"):
                     link = f"studies/{key}.{ext}"
                     self.assertIn(link, doc.hrefs)
-                    project = EXAMPLES / ("data" if ext == "csv" else "figures") / f"{key}.{ext}"
+                    project = (
+                        EXAMPLES
+                        / ("data" if ext == "csv" else "figures")
+                        / f"{key}.{ext}"
+                    )
                     self.assertEqual(project.read_bytes(), (DOCS / link).read_bytes())
-                    entry = "Iris-studies-source/" + project.relative_to(ROOT).as_posix()
+                    entry = (
+                        "Iris-studies-source/" + project.relative_to(ROOT).as_posix()
+                    )
                     self.assertEqual(project.read_bytes(), kit.read(entry))
-                rows = list(csv.DictReader((DOCS / f"studies/{key}.csv").read_text().splitlines()))
-                self.assertEqual(len(rows), {"yeast": 853, "flight": 9, "transit": 7}[key])
+                rows = list(
+                    csv.DictReader(
+                        (DOCS / f"studies/{key}.csv").read_text().splitlines()
+                    )
+                )
+                self.assertEqual(
+                    len(rows), {"yeast": 853, "flight": 9, "transit": 7}[key]
+                )
 
     def test_worked_examples(self):
         examples = {c.slug: c.views for c in CASES}
@@ -215,12 +337,15 @@ class DiscoveryTest(unittest.TestCase):
                 skill = (ROOT / "skills" / slug / "SKILL.md").read_text()
                 self.assertIn("](" + url + "#example)", skill)
         self.assertEqual(
-            self.docs[BASE].takeaways, self.docs[BASE + "graphical-abstract.html"].takeaways
+            self.docs[BASE].takeaways,
+            self.docs[BASE + "graphical-abstract.html"].takeaways,
         )
 
     def test_atlas_downloads(self):
         atlas = self.docs[ATLAS_PAGE.url]
-        self.assertEqual((DOCS / "projects/iris-atlas.zip").read_bytes(), ARCHIVE.read_bytes())
+        self.assertEqual(
+            (DOCS / "projects/iris-atlas.zip").read_bytes(), ARCHIVE.read_bytes()
+        )
         self.assertIn("projects/iris-atlas.zip", atlas.hrefs)
         with ZipFile(ARCHIVE) as bundle:
             for layout in LAYOUTS:
@@ -272,7 +397,10 @@ class DiscoveryTest(unittest.TestCase):
             for slug in related:
                 self.assertIn(slug + ".html", page.hrefs)
             self.assertIn(
-                CITATION["repository-code"] + "/blob/main/skills/" + case.slug + "/SKILL.md",
+                CITATION["repository-code"]
+                + "/blob/main/skills/"
+                + case.slug
+                + "/SKILL.md",
                 page.hrefs,
             )
 

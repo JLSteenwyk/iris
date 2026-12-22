@@ -1,12 +1,14 @@
 # Iris
 
-> Explore 17 open-source skills for Claude Code, Codex and OpenCode. Create scientific plots, illustrations and graphical abstracts with editable Python and R examples.
+> Iris is a collection of 17 open-source skills for scientific figures in Claude Code, Codex and OpenCode. Explore editable plots, illustrations and graphical abstracts.
 
 Each skill page includes a worked example, a check, source files and a prompt. Examples distinguish observed data, simulations and schematic drawings.
 
 ## Getting started
 
-- [Install Iris](https://jlsteenwyk.com/iris/#install)
+- [Install Iris](https://jlsteenwyk.com/iris/#install) — Choose assistant and skills with `npx skills@latest add JLSteenwyk/iris`.
+- [What to supply](https://jlsteenwyk.com/iris/#inputs) — Provide a table, units, the record or pairing key and the reader’s question.
+- [Citing Iris](https://jlsteenwyk.com/iris/#cite) — Cite the software version, data and plotting libraries separately.
 - [Install all 17 skills in OpenCode](https://jlsteenwyk.com/iris/#opencode)
 - [Python and R tutorial](https://jlsteenwyk.com/iris/python-r.html): Rebuild the same illustrated bar chart with Matplotlib or ggplot2. Compare downloadable PDFs, inspect the scripts and check the counts behind each percentage.
 - [Editable figure atlas](https://jlsteenwyk.com/iris/atlas.html): Search 22 editable scientific figure projects. Compare 11 layouts at 89 and 183 mm, inspect PDFs and download the inputs, styles and rebuild instructions.
@@ -20,44 +22,64 @@ Each skill page includes a worked example, a check, source files and a prompt. E
 ## Figures from published studies
 
 - [Cell, Nature and Science figures](https://jlsteenwyk.com/iris/cns.html) — Compare original Cell, Nature and Science panels with Iris redraws. Inspect the source data and download editable figures, captions, PDFs and plotting code.
-- [Carbon niche breadth in 853 yeast records](https://jlsteenwyk.com/iris/yeast-carbon-breadth.html) — Explore 853 yeast growth records from Opulente, LaBella et al. (2024). Of 64 records at five carbon sources, only three were classified as specialists. [Paper](https://doi.org/10.1126/science.adj4503)
-- [Bar-tailed godwit migration across the Pacific](https://jlsteenwyk.com/iris/godwit-migration.html) — Compare nine satellite tracks from Gill et al. (2009). Godwit E7 flew 11,680 km from Alaska to New Zealand in 8.1 days. E8 had the longest tracked duration. [Paper](https://doi.org/10.1098/rspb.2008.1142)
-- [TRAPPIST-1 planet transits and densities](https://jlsteenwyk.com/iris/trappist-1-transits.html) — Explore the seven TRAPPIST-1 planets using Agol et al. (2021). Density estimates for b and c overlap Earth’s density within the reported uncertainties. [Paper](https://doi.org/10.3847/PSJ/abd022)
+- [How to replot a figure](https://jlsteenwyk.com/iris/cns.html#replot) — CNS is a workflow within the iris skill. Check journal requirements separately.
+- [Insertion and deletion errors per megabase in five genome assemblies](https://jlsteenwyk.com/iris/cns.html#cell) — 10 published rates. Only ONT/LC24 has more deletions than insertions, 3.5 versus 2.4 errors per megabase. [Table and source notes](https://jlsteenwyk.com/iris/cns.html#cell-data). [Hansen et al. (2026), Cell, Fig. 3C](https://doi.org/10.1016/j.cell.2026.06.016)
+- [Day-one adult fruit fly weight by sex and larval yeast concentration](https://jlsteenwyk.com/iris/cns.html#nature) — 180 fly weights. Mean weight at 1% yeast is lower than at 8% for both sexes. The individual measurements overlap across diets. [Table and source notes](https://jlsteenwyk.com/iris/cns.html#nature-data). [Kosakamoto et al. (2026), Nature, Fig. 1d,e](https://doi.org/10.1038/s41586-026-11031-3)
+- [Neuron pair adjacency across 11 nematode datasets](https://jlsteenwyk.com/iris/cns.html#science) — 2,219 neuron pairs. 786 of 2,219 neuron pairs are adjacent in all 11 datasets. At two datasets 34 are P. pacificus specific, and at nine 109 are C. elegans specific. [Table and source notes](https://jlsteenwyk.com/iris/cns.html#science-data). [Cook et al. (2025), Science, Fig. 6D](https://doi.org/10.1126/science.adx2143)
+- [Carbon niche breadth in 853 yeast records](https://jlsteenwyk.com/iris/yeast-carbon-breadth.html) — Explore 853 yeast growth records from Opulente, LaBella et al. (2024). Of 64 records at five carbon sources, only three were classified as specialists. [Data and methods](https://jlsteenwyk.com/iris/yeast-carbon-breadth.html#data) · [Paper](https://doi.org/10.1126/science.adj4503)
+- [Bar-tailed godwit migration across the Pacific](https://jlsteenwyk.com/iris/godwit-migration.html) — Compare nine satellite tracks from Gill et al. (2009). Godwit E7 flew 11,680 km from Alaska to New Zealand in 8.1 days. E8 had the longest tracked duration. [Data and methods](https://jlsteenwyk.com/iris/godwit-migration.html#data) · [Paper](https://doi.org/10.1098/rspb.2008.1142)
+- [TRAPPIST-1 planet transits and densities](https://jlsteenwyk.com/iris/trappist-1-transits.html) — Explore the seven TRAPPIST-1 planets using Agol et al. (2021). Density estimates for b and c overlap Earth’s density within the reported uncertainties. [Data and methods](https://jlsteenwyk.com/iris/trappist-1-transits.html#data) · [Paper](https://doi.org/10.3847/PSJ/abd022)
 
 ## Draw
 
-- [Scientific plotting](https://jlsteenwyk.com/iris/iris.html): Turn a data table into a figure someone can check. Darwin’s maize · 15 pairs.
-- [Colorblind-friendly figures](https://jlsteenwyk.com/iris/colorblind-friendly.html): Make a figure readable without relying on color alone. Leaf development · simulated.
-- [Scientific illustration](https://jlsteenwyk.com/iris/illustrate-science.html): Draw a subject from its anatomy and attach labels to the right structures. Iris · Schematic.
-- [Illustrate the evidence](https://jlsteenwyk.com/iris/integrate-evidence.html): Put a proposed explanation beside the observation that tests it. Receptor models · Simulated.
-- [Show individuals](https://jlsteenwyk.com/iris/show-individuals.html): Reveal ties, repeated measurements and missing observations. UCI Iris · 150 flowers.
+- [Scientific plotting](https://jlsteenwyk.com/iris/iris.html) — [How should I plot paired measurements?](https://jlsteenwyk.com/iris/iris.html#method) Turn a data table into a figure someone can check. Darwin’s maize · 15 pairs.
+- [Colorblind-friendly figures](https://jlsteenwyk.com/iris/colorblind-friendly.html) — [How do I check a plot without changing its colors?](https://jlsteenwyk.com/iris/colorblind-friendly.html#method) Make a figure readable without relying on color alone. Leaf development · simulated.
+- [Scientific illustration](https://jlsteenwyk.com/iris/illustrate-science.html) — [How do I label overlapping anatomy?](https://jlsteenwyk.com/iris/illustrate-science.html#method) Draw a subject from its anatomy and attach labels to the right structures. Iris · Schematic.
+- [Illustrate the evidence](https://jlsteenwyk.com/iris/integrate-evidence.html) — [How do I separate a proposed mechanism from evidence?](https://jlsteenwyk.com/iris/integrate-evidence.html#method) Put a proposed explanation beside the observation that tests it. Receptor models · Simulated.
+- [Show individuals](https://jlsteenwyk.com/iris/show-individuals.html) — [How can I reveal exact ties without jitter?](https://jlsteenwyk.com/iris/show-individuals.html#method) Reveal ties, repeated measurements and missing observations. UCI Iris · 150 flowers.
 
 ## Arrange
 
-- [Compose a figure](https://jlsteenwyk.com/iris/compose-figure.html): Fit a multipanel comparison to its real placement width. Leaf growth · Simulated.
-- [Prototype a figure](https://jlsteenwyk.com/iris/prototype-figure.html): Try different reading orders on a fixed set of measurements. Receptor models · Simulated.
-- [Figure series](https://jlsteenwyk.com/iris/figure-series.html): Carry identities, scales and evidence across a main figure and supplement. UCI Leaf · 70 specimens.
+- [Compose a figure](https://jlsteenwyk.com/iris/compose-figure.html) — [How do I fit a wide figure into one column?](https://jlsteenwyk.com/iris/compose-figure.html#method) Fit a multipanel comparison to its real placement width. Leaf growth · Simulated.
+- [Prototype a figure](https://jlsteenwyk.com/iris/prototype-figure.html) — [How do I choose between figure layouts?](https://jlsteenwyk.com/iris/prototype-figure.html#method) Try different reading orders on a fixed set of measurements. Receptor models · Simulated.
+- [Figure series](https://jlsteenwyk.com/iris/figure-series.html) — [How do I keep a supplement consistent with the main figure?](https://jlsteenwyk.com/iris/figure-series.html#method) Carry identities, scales and evidence across a main figure and supplement. UCI Leaf · 70 specimens.
 
 ## Explain
 
-- [Graphical abstract](https://jlsteenwyk.com/iris/graphical-abstract.html): Condense a paper to one comparison and its essential qualification. Palmer penguins · 342 records.
-- [Scientific infographic](https://jlsteenwyk.com/iris/infographic.html): Explain unfamiliar numbers with a drawing and a scale. Venus · NASA/JPL periods.
+- [Graphical abstract](https://jlsteenwyk.com/iris/graphical-abstract.html) — [What belongs in a graphical abstract?](https://jlsteenwyk.com/iris/graphical-abstract.html#method) Condense a paper to one comparison and its essential qualification. Palmer penguins · 342 records.
+- [Scientific infographic](https://jlsteenwyk.com/iris/infographic.html) — [How can a drawing explain a number?](https://jlsteenwyk.com/iris/infographic.html#method) Explain unfamiliar numbers with a drawing and a scale. Venus · NASA/JPL periods.
 
 ## Check
 
-- [Review a figure](https://jlsteenwyk.com/iris/review-figure.html): Read a draft and prioritize the errors before making edits. Object diameters · Simulated.
-- [Improve a figure](https://jlsteenwyk.com/iris/improve-figure.html): Make a targeted revision while preserving the analysis. Acoustics · Simulated.
-- [Verify evidence](https://jlsteenwyk.com/iris/verify-evidence.html): Trace a printed value back to the counts that support it. Shoreline map · Simulated.
-- [Stress-test a figure](https://jlsteenwyk.com/iris/stress-test-figure.html): Check how plotting code handles difficult inputs. Growth rate · Simulated.
-- [Journal preflight](https://jlsteenwyk.com/iris/journal-ready.html): Inspect a manuscript figure at final size and flag outstanding checks. Palmer penguins · Example placements.
+- [Review a figure](https://jlsteenwyk.com/iris/review-figure.html) — [What should I check first in a figure review?](https://jlsteenwyk.com/iris/review-figure.html#method) Read a draft and prioritize the errors before making edits. Object diameters · Simulated.
+- [Improve a figure](https://jlsteenwyk.com/iris/improve-figure.html) — [How do I make a near-zero value legible?](https://jlsteenwyk.com/iris/improve-figure.html#method) Make a targeted revision while preserving the analysis. Acoustics · Simulated.
+- [Verify evidence](https://jlsteenwyk.com/iris/verify-evidence.html) — [Which denominator belongs in a recall plot?](https://jlsteenwyk.com/iris/verify-evidence.html#method) Trace a printed value back to the counts that support it. Shoreline map · Simulated.
+- [Stress-test a figure](https://jlsteenwyk.com/iris/stress-test-figure.html) — [How do I test whether a plot drops observations?](https://jlsteenwyk.com/iris/stress-test-figure.html#method) Check how plotting code handles difficult inputs. Growth rate · Simulated.
+- [Journal preflight](https://jlsteenwyk.com/iris/journal-ready.html) — [How do I check a figure before journal submission?](https://jlsteenwyk.com/iris/journal-ready.html#method) Inspect a manuscript figure at final size and flag outstanding checks. Palmer penguins · Example placements.
 
 ## Guide
 
-- [Learn a lab style](https://jlsteenwyk.com/iris/learn-figure-style.html): Turn approved edits into a convention with a clear scope. Plant visits · Simulated.
-- [Choose a skill](https://jlsteenwyk.com/iris/ask-viz.html): Start with the reader’s question and get one concrete next step. Flowers, maize and oak · Field guide.
+- [Learn a lab style](https://jlsteenwyk.com/iris/learn-figure-style.html) — [Which plotting choices can a lab reuse?](https://jlsteenwyk.com/iris/learn-figure-style.html#method) Turn approved edits into a convention with a clear scope. Plant visits · Simulated.
+- [Choose a skill](https://jlsteenwyk.com/iris/ask-viz.html) — [Where should I start with Iris?](https://jlsteenwyk.com/iris/ask-viz.html#method) Start with the reader’s question and get one concrete next step. Flowers, maize and oak · Field guide.
 
 ## Interactive examples
 
-- [Explore 150 iris flowers at two print widths](https://jlsteenwyk.com/iris/flowers.html)
-- [Trace individual flowers in the UCI Iris dataset](https://jlsteenwyk.com/iris/joint.html)
-- [Color vision simulator examples for line charts](https://jlsteenwyk.com/iris/vision/)
+- [Sepal and petal length in 150 iris flowers](https://jlsteenwyk.com/iris/flowers.html) — In the UCI Iris dataset, sepal length exceeds petal length in all 150 flowers. Explore the paired differences, measured outlines and two print widths.
+- [Overlapping points in the UCI Iris dataset](https://jlsteenwyk.com/iris/joint.html) — Trace 150 flowers at 123 distinct length pairs and 98 width pairs. Check how the second scatterplot separates ties and download the measurements.
+- [Color vision simulation for scientific line charts](https://jlsteenwyk.com/iris/vision/) — Compare simulated growth curves with and without redundant symbols. Follow two plants through a tie in grayscale and three color vision simulations.
+
+## Editable templates
+
+These are simulations or schematic teaching examples. Each layout includes two print widths.
+
+- [How do I show a missing member of a pair?](https://jlsteenwyk.com/iris/atlas.html#paired) — Paired measurements. Keep P7 visible. Seven of eight plants have both visits and contribute to the mean increase of 2.81 mm.
+- [What changes when I enlarge a crop?](https://jlsteenwyk.com/iris/atlas.html#spatial) — Calibrated image. Trace R3 from the full field to its mean intensity. The two bars have the same printed length but represent 50 µm and 25 µm.
+- [How do I show a skipped visit?](https://jlsteenwyk.com/iris/atlas.html#time) — Development over time. Keep a gap for L2 on day five. From day seven to ten, L3 falls from 14 to 11 mm while the median rises.
+- [Can I see the observations behind each median?](https://jlsteenwyk.com/iris/atlas.html#distribution) — Distributions. Count 20 measurements per group. The median is highest for drug A and lowest for drug B.
+- [Which parts of a scientific illustration can I edit?](https://jlsteenwyk.com/iris/atlas.html#library) — Drawing library. Open library.svg and match a named group to its landmarks in art.json. All the drawings are schematic.
+- [How do I align a trait matrix with a tree?](https://jlsteenwyk.com/iris/atlas.html#traits) — Traits across taxa. Follow the nine tips to their rows. Only seven have a known state for F3, and three of those seven have the trait.
+- [Do the counts survive a change in reading order?](https://jlsteenwyk.com/iris/atlas.html#quartet) — Competing trees. The three alternatives move from rows to columns. The same 50 trees still split into groups of 21, 15 and 14.
+- [How do I align features with two signal traces?](https://jlsteenwyk.com/iris/atlas.html#genome) — Genomic tracks. Match block IDs between the maps. The two traces peak at different positions, and one measurement is missing.
+- [Which condition separates two models?](https://jlsteenwyk.com/iris/atlas.html#mechanism-integrated) — Aligned states. The capped row places the competing 10% and 80% predictions beside seven observations averaging 16.86%.
+- [What if the drawing introduces the question?](https://jlsteenwyk.com/iris/atlas.html#mechanism-mechanism) — Mechanism first. Start with the three proposed states. Follow the capped condition to the results and find the missing eighth response.
+- [Can the data lead the explanation?](https://jlsteenwyk.com/iris/atlas.html#mechanism-evidence) — Measurements first. Start with the measured responses. The first two conditions have identical predictions across models. Only the third separates them.

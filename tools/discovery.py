@@ -9,10 +9,12 @@ from xml.etree import ElementTree as ET
 from atlas_pages import LAYOUTS
 from captions import CAPTIONS
 from cases import CASES, View
-from cns_gallery import FLOWER
+from cns_gallery import FLOWER, panel_evidence
 from cns_gallery import PAPERS as COMPARISONS
-from methods import METHODS, SOURCES
+from methods import FLOWERS, METHODS, SOURCES
+from PIL import Image
 from studies import PAPERS, evidence
+from viewer_pages import PLOTS, READERS, hosted_view, iris_data
 
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
@@ -32,23 +34,6 @@ GUIDE_VIEWS = (
         "ggplot2 bars aligned with the same sketches. Wear in 11% and 58% of specimens, respectively.",
     ),
 )
-VIEWERS = {
-    "flowers.html": (
-        "iris",
-        "Explore 150 iris flowers at two print widths",
-        "Select a flower to compare its sepal and petal lengths, follow the paired difference and see measured outlines at 89 and 183 mm.",
-    ),
-    "joint.html": (
-        "show-individuals",
-        "Trace individual flowers in the UCI Iris dataset",
-        "Select a flower and trace its petal and sepal measurements across two scatterplots. Check ties, marginal counts and individual record IDs.",
-    ),
-    "vision/": (
-        "colorblind-friendly",
-        "Color vision simulator examples for line charts",
-        "Compare the same curves before and after adding symbols in five views, including grayscale and simulated color vision deficiencies. Follow two lines through a tie.",
-    ),
-}
 
 
 @dataclass(frozen=True)
@@ -66,18 +51,21 @@ class Page:
     @property
     def card(self):
         return (
-            BASE + "images/" + (self.path.removesuffix(".html") if self.path else "cover") + ".png"
+            BASE
+            + "images/"
+            + (self.path.rstrip("/").removesuffix(".html") if self.path else "cover")
+            + ".png"
         )
 
 
 HOME = Page(
     "",
     "Iris · Scientific visualization for Claude Code, Codex and OpenCode",
-    f"Explore {len(CASES)} open-source skills for Claude Code, Codex and OpenCode. Create scientific plots, illustrations and graphical abstracts with editable Python and R examples.",
+    f"Iris is a collection of {len(CASES)} open-source skills for scientific figures in Claude Code, Codex and OpenCode. Explore editable plots, illustrations and graphical abstracts.",
 )
 CNS = Page(
     "cns.html",
-    "Cell, Nature and Science figures side by side | Iris",
+    "Replotting Cell, Nature and Science figures | Iris",
     "Compare original Cell, Nature and Science panels with Iris redraws. Inspect the source data and download editable figures, captions, PDFs and plotting code.",
     (FLOWER, *(paper.view for paper in reversed(COMPARISONS))),
     "CNS figures",
@@ -106,7 +94,13 @@ STUDY_PAGES = {
         slug + ".html",
         study.title + " | Iris",
         study.description,
-        (View("Figure", f"examples/published-studies/figures/{study.key}.pdf", study.text("alt")),),
+        (
+            View(
+                "Figure",
+                f"examples/published-studies/figures/{study.key}.pdf",
+                study.text("alt"),
+            ),
+        ),
         "Published data",
     )
     for slug, study in PAPERS.items()
@@ -141,7 +135,12 @@ def schema(page, images):
         "version": PLUGIN["version"],
         "license": GIT + "/blob/main/LICENSE",
         "programmingLanguage": ["Python", "R"],
-        "author": {"@type": "Person", "name": AUTHOR},
+        "author": {
+            "@type": "Person",
+            "@id": BASE + "#author",
+            "name": AUTHOR,
+            "url": "https://jlsteenwyk.com/",
+        },
     }
     main = {
         "@type": "TechArticle" if page.path else "CollectionPage",
@@ -163,20 +162,65 @@ def schema(page, images):
         references = SOURCES.get(page.path.removesuffix(".html"))
         if references:
             main["citation"] = [
-                {"@type": "CreativeWork", "url": url, "name": name} for name, url in references
+                {"@type": "CreativeWork", "url": url, "name": name}
+                for name, url in references
             ]
     else:
         main["mainEntity"] = {
             "@type": "ItemList",
             "name": "Iris skill library",
             "itemListElement": [
-                {"@type": "ListItem", "position": i, "name": c.title, "url": SKILLS[c.slug].url}
+                {
+                    "@type": "ListItem",
+                    "position": i,
+                    "name": c.title,
+                    "url": SKILLS[c.slug].url,
+                }
                 for i, c in enumerate(CASES, 1)
             ],
         }
+    if page.path in READERS:
+        main["@type"] = "WebPage"
+        main.pop("articleSection")
+        if page.path in ("flowers.html", "joint.html"):
+            main["isBasedOn"] = iris_data(BASE)
+            main["citation"] = [
+                {"@type": "CreativeWork", "name": FLOWERS[0], "url": FLOWERS[1]}
+            ]
+    if page == CNS:
+        datasets, articles = panel_evidence(page, BASE, images)
+        main["isBasedOn"] = datasets
+        main["citation"] = [
+            *articles,
+            {"@type": "CreativeWork", "name": FLOWERS[0], "url": FLOWERS[1]},
+        ]
+        main["hasPart"] = [
+            {
+                "@type": "WebPageElement",
+                "url": page.url + "#" + item.slug,
+                "name": item.question,
+                "isBasedOn": {"@id": dataset["@id"]},
+            }
+            for item, dataset in zip(COMPARISONS, datasets, strict=True)
+        ]
+    if page.path.removesuffix(".html") in METHODS:
+        method = METHODS[page.path.removesuffix(".html")]
+        main["hasPart"] = [
+            {
+                "@type": "WebPageElement",
+                "name": method.question,
+                "text": method.answer,
+                "url": page.url + "#method",
+            }
+        ]
     if page == HOME:
         main["hasPart"] = [
-            {"@type": "TechArticle", "@id": p.url + "#page", "name": p.title, "url": p.url}
+            {
+                "@type": "TechArticle",
+                "@id": p.url + "#page",
+                "name": p.title,
+                "url": p.url,
+            }
             for p in (CNS, *STUDY_PAGES.values())
         ]
     study = PAPERS.get(page.path.removesuffix(".html"))
@@ -223,16 +267,34 @@ def head(page, proof=None):
                 "caption": takeaways.get(view.label, view.alt),
             }
         )
+    for file, alt in PLOTS.get(page.path, ()):
+        with Image.open(ROOT / "docs" / file) as art:
+            images.append(
+                {
+                    "@type": "ImageObject",
+                    "contentUrl": BASE + file,
+                    "width": art.width,
+                    "height": art.height,
+                    "description": alt,
+                    "caption": alt,
+                }
+            )
     data = json.dumps(schema(page, images), ensure_ascii=False, separators=(",", ":"))
     return metadata(
         page,
         page.card,
         "Scientific figure templates and an example paired measurement plot."
         if page == ATLAS_PAGE
+        else images[-1]["description"]
+        if page.path == "vision/"
         else images[0]["description"]
         if images
         else "Iris. A blue iris beside a plot of petal and sepal lengths.",
-    ) + ('\n<script type="application/ld+json">' + data.replace("<", "\\u003c") + "</script>")
+    ) + (
+        '\n<script type="application/ld+json">'
+        + data.replace("<", "\\u003c")
+        + "</script>"
+    )
 
 
 def metadata(page, card, alt):
@@ -266,31 +328,19 @@ if (location.hostname === 'jlsteenwyk.com') {{
 
 
 def viewer(path):
-    slug, title, description = VIEWERS[path]
-    return Page(path, title + " | Iris", description), SKILLS[slug]
+    slug, title, description = READERS[path]
+    return Page(
+        path, title + " | Iris", description, section="Interactive example"
+    ), SKILLS[slug]
 
 
 def publish_viewer(path, original):
     """Augment only the hosted copies. Standalone exports stay self-contained."""
     page, parent = viewer(path)
-    markup = metadata(page, parent.card, parent.views[-1].alt)
-    if path == "flowers.html":
-        # Keep the standalone export network-free. The hosted copy also loads the site's analytics.
-        original = original.replace(
-            "img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline';",
-            "img-src data: https://*.google-analytics.com; style-src 'unsafe-inline'; "
-            "script-src 'unsafe-inline' 'self' https://www.googletagmanager.com; "
-            "connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;",
-        ).replace("document.title='Iris · '+d.question;", "")
+    original = hosted_view(path, original, parent)
     start = original.index("<title>")
     end = original.index("</title>", start) + len("</title>")
-    link = ("../" if path.endswith("/") else "") + parent.path
-    back = f'<p><a href="{link}">Read the Iris study · {html.escape(parent.title.removesuffix(" | Iris"))}</a></p>'
-    if path == "flowers.html":
-        back = '<p><a href="cns.html#flowers">Back to the Iris CNS collection</a></p>'
-    if path == "vision/":
-        back += '<p><a href="../colorblind-friendly.html#simulator">Simulate color vision with your own image</a></p>'
-    return (original[:start] + markup + original[end:]).replace("</footer>", back + "</footer>")
+    return original[:start] + head(page) + original[end:]
 
 
 def indexes(out, proof):
@@ -310,15 +360,19 @@ def indexes(out, proof):
         TUTORIAL,
         ATLAS_PAGE,
         SIZE_PAGE,
-        *(viewer(p)[0] for p in VIEWERS),
+        *(viewer(p)[0] for p in READERS),
     ]:
         node = ET.SubElement(root, "url")
         ET.SubElement(node, "loc").text = page.url
-        for view in page.views:
+        previews = [proof(view.file, 1640)[0] for view in page.views]
+        previews.extend(file for file, _ in PLOTS.get(page.path, ()))
+        for file in previews:
             image = ET.SubElement(node, "image:image")
-            ET.SubElement(image, "image:loc").text = BASE + proof(view.file, 1640)[0]
+            ET.SubElement(image, "image:loc").text = BASE + file
     ET.indent(root)
-    ET.ElementTree(root).write(out / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    ET.ElementTree(root).write(
+        out / "sitemap.xml", encoding="utf-8", xml_declaration=True
+    )
 
     lines = [
         "# Iris",
@@ -332,7 +386,9 @@ def indexes(out, proof):
         "",
         "## Getting started",
         "",
-        f"- [Install Iris]({BASE}#install)",
+        f"- [Install Iris]({BASE}#install) — Choose assistant and skills with `npx skills@latest add {GIT.removeprefix('https://github.com/')}`.",
+        f"- [What to supply]({BASE}#inputs) — Provide a table, units, the record or pairing key and the reader’s question.",
+        f"- [Citing Iris]({BASE}#cite) — Cite the software version, data and plotting libraries separately.",
         f"- [Install all {len(CASES)} skills in OpenCode]({BASE}#opencode)",
         f"- [Python and R tutorial]({TUTORIAL.url}): {TUTORIAL.description}",
         f"- [Editable figure atlas]({ATLAS_PAGE.url}): {ATLAS_PAGE.description}",
@@ -345,18 +401,42 @@ def indexes(out, proof):
     ]
     lines += ["", "## Figures from published studies", ""]
     lines.append(f"- [Cell, Nature and Science figures]({CNS.url}) — {CNS.description}")
+    lines.append(
+        f"- [How to replot a figure]({CNS.url}#replot) — CNS is a workflow within the iris skill. Check journal requirements separately."
+    )
+    for comparison in COMPARISONS:
+        credit, url = comparison.citation
+        lines.append(
+            f"- [{comparison.measure}]({CNS.url}#{comparison.slug}) — {comparison.data}. "
+            f"{comparison.view.alt} [Table and source notes]({CNS.url}#{comparison.slug}-data). "
+            f"[{credit}]({url})"
+        )
     for slug, page in STUDY_PAGES.items():
         study = PAPERS[slug]
         lines.append(
             f"- [{study.title}]({page.url}) — {page.description} "
-            f"[Paper](https://doi.org/{study.source['doi']})"
+            f"[Data and methods]({page.url}#data) · [Paper](https://doi.org/{study.source['doi']})"
         )
     for section in dict.fromkeys(c.section for c in CASES):
         lines += ["", "## " + section, ""]
         for c in CASES:
             if c.section == section:
-                lines.append(f"- [{c.title}]({SKILLS[c.slug].url}): {c.brief} {c.tag}.")
+                method = METHODS[c.slug]
+                lines.append(
+                    f"- [{c.title}]({SKILLS[c.slug].url}) — [{method.question}]({SKILLS[c.slug].url}#method) {c.brief} {c.tag}."
+                )
     lines += ["", "## Interactive examples", ""]
-    for path, (_, title, _) in VIEWERS.items():
-        lines.append(f"- [{title}]({BASE}{path})")
+    for path, (_, title, description) in READERS.items():
+        lines.append(f"- [{title}]({BASE}{path}) — {description}")
+    lines += [
+        "",
+        "## Editable templates",
+        "",
+        "These are simulations or schematic teaching examples. Each layout includes two print widths.",
+        "",
+    ]
+    for item in LAYOUTS:
+        lines.append(
+            f"- [{item.question}]({ATLAS_PAGE.url}#{item.slug}) — {item.title}. {item.check}"
+        )
     (out / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")

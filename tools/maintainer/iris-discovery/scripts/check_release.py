@@ -95,6 +95,7 @@ def main():
                 ".txt",
                 ".zip",
                 ".pdf",
+                ".pptx",
                 ".csv",
                 ".svg",
                 ".json",

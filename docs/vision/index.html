@@ -1,25 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Color vision simulator examples for line charts | Iris</title>
-<meta name="description" content="Compare the same curves before and after adding symbols in five views, including grayscale and simulated color vision deficiencies. Follow two lines through a tie.">
+<title>Color vision simulation for scientific line charts | Iris</title>
+<meta name="description" content="Compare simulated growth curves with and without redundant symbols. Follow two plants through a tie in grayscale and three color vision simulations.">
 <link rel="canonical" href="https://jlsteenwyk.com/iris/vision/">
 <link rel="sitemap" type="application/xml" href="https://jlsteenwyk.com/iris/sitemap.xml">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:site_name" content="Iris">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jlsteenwyk.com/iris/vision/">
-<meta property="og:title" content="Color vision simulator examples for line charts | Iris">
-<meta property="og:description" content="Compare the same curves before and after adding symbols in five views, including grayscale and simulated color vision deficiencies. Follow two lines through a tie.">
-<meta property="og:image" content="https://jlsteenwyk.com/iris/images/colorblind-friendly.png">
+<meta property="og:title" content="Color vision simulation for scientific line charts | Iris">
+<meta property="og:description" content="Compare simulated growth curves with and without redundant symbols. Follow two plants through a tie in grayscale and three color vision simulations.">
+<meta property="og:image" content="https://jlsteenwyk.com/iris/images/vision.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A triangle inside a square identifies L3 and L2 at 14 mm. Their next measurements diverge.">
+<meta property="og:image:alt" content="A square and a triangle identify L2 and L3 at their shared 14 mm measurement.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Color vision simulator examples for line charts | Iris">
-<meta name="twitter:description" content="Compare the same curves before and after adding symbols in five views, including grayscale and simulated color vision deficiencies. Follow two lines through a tie.">
-<meta name="twitter:image" content="https://jlsteenwyk.com/iris/images/colorblind-friendly.png">
-<meta name="twitter:image:alt" content="A triangle inside a square identifies L3 and L2 at 14 mm. Their next measurements diverge.">
+<meta name="twitter:title" content="Color vision simulation for scientific line charts | Iris">
+<meta name="twitter:description" content="Compare simulated growth curves with and without redundant symbols. Follow two plants through a tie in grayscale and three color vision simulations.">
+<meta name="twitter:image" content="https://jlsteenwyk.com/iris/images/vision.png">
+<meta name="twitter:image:alt" content="A square and a triangle identify L2 and L3 at their shared 14 mm measurement.">
 <script>
 if (location.hostname === 'jlsteenwyk.com') {
   const tag = document.createElement('script');
@@ -27,6 +27,7 @@ if (location.hostname === 'jlsteenwyk.com') {
   document.head.appendChild(tag);
 }
 </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://jlsteenwyk.com/iris/vision/#page","url":"https://jlsteenwyk.com/iris/vision/","name":"Color vision simulation for scientific line charts | Iris","description":"Compare simulated growth curves with and without redundant symbols. Follow two plants through a tie in grayscale and three color vision simulations.","inLanguage":"en","author":{"@type":"Person","@id":"https://jlsteenwyk.com/iris/#author","name":"Jacob L. Steenwyk","url":"https://jlsteenwyk.com/"},"about":{"@id":"https://jlsteenwyk.com/iris/#software"},"image":[{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/vision/before-original.png","width":1182,"height":804,"description":"Four simulated growth curves rely on color alone. Two plants overlap at day seven.","caption":"Four simulated growth curves rely on color alone. Two plants overlap at day seven."},{"@type":"ImageObject","contentUrl":"https://jlsteenwyk.com/iris/vision/after-original.png","width":1182,"height":804,"description":"A square and a triangle identify L2 and L3 at their shared 14 mm measurement.","caption":"A square and a triangle identify L2 and L3 at their shared 14 mm measurement."}],"headline":"Color vision simulation for scientific line charts","isPartOf":{"@id":"https://jlsteenwyk.com/iris/#page"}},{"@type":"SoftwareSourceCode","@id":"https://jlsteenwyk.com/iris/#software","name":"Iris","description":"Iris is a collection of 17 open-source skills for scientific figures in Claude Code, Codex and OpenCode. Explore editable plots, illustrations and graphical abstracts.","codeRepository":"https://github.com/JLSteenwyk/iris","url":"https://jlsteenwyk.com/iris/","version":"2.1.0","license":"https://github.com/JLSteenwyk/iris/blob/main/LICENSE","programmingLanguage":["Python","R"],"author":{"@type":"Person","@id":"https://jlsteenwyk.com/iris/#author","name":"Jacob L. Steenwyk","url":"https://jlsteenwyk.com/"}}]}</script>
 <style>
 *{box-sizing:border-box}
 body{margin:0 auto;padding:2.5rem 4%;max-width:1550px;background:#faf9f4;color:#122442;font:1rem/1.5 system-ui,sans-serif}
@@ -45,7 +46,8 @@ img{display:block;width:100%;background:white;box-shadow:0 0 0 1px #dce0e4}a{col
 footer{border-top:1px solid #c4c9cf;margin-top:1.8rem;padding-top:1rem;font-size:.9rem}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}body{padding-top:1rem}}
 @media print{nav{display:none}main{display:block}figure{break-inside:avoid}img{width:min(100%, 125mm)}}
-</style></head>
+</style>
+<noscript><style>nav{display:none!important}</style></noscript></head>
 <body class="paired">
 <header><strong>Iris</strong><span>Color vision review &nbsp; / &nbsp; 125 mm</span></header>
 <h1>Can you follow each series?</h1>
@@ -59,11 +61,12 @@ footer{border-top:1px solid #c4c9cf;margin-top:1.8rem;padding-top:1rem;font-size
 </nav>
 <main aria-live="polite">
 <figure data-id="before" data-name="Input"><figcaption>Input · Original</figcaption>
-<a href="before-original.png"><img src="before-original.png" alt="Input figure in original color"></a></figure>
+<a href="before-original.png"><img src="before-original.png" alt="Four simulated growth curves rely on color alone. Two plants overlap at day seven."></a></figure>
 <figure id="revision" data-id="after" data-name="Revision"><figcaption>Revision · Original</figcaption>
-<a><img alt="Revised figure"></a></figure>
+<a href="after-original.png"><img src="after-original.png" alt="A square and a triangle identify L2 and L3 at their shared 14 mm measurement."></a></figure>
 </main>
-<footer>White background · Color vision simulations approximate three types of color vision deficiency at severity 100. Verify the actual artwork and caption at print size. <a href="report.json">Rendering details</a><p><a href="../colorblind-friendly.html">Read the Iris study · How to make scientific figures colorblind-friendly</a></p><p><a href="../colorblind-friendly.html#simulator">Simulate color vision with your own image</a></p></footer>
+<footer>White background · Color vision simulations approximate three types of color vision deficiency at severity 100. Verify the actual artwork and caption at print size. <a href="report.json">Rendering details</a><p>In this simulated example, L2 and L3 both reach 14 mm on day seven. By day twelve L2 reaches 18 mm and L3 falls to 9 mm. Follow the square and triangle in the <a href="after-gray.png">grayscale revision</a>.</p>
+<p><a href="../colorblind-friendly.html#method">How to check a line chart</a> · <a href="../colorblind-friendly.html#simulator">Simulate color vision with your own image</a></p></footer>
 <script>
 const buttons=document.querySelectorAll('button');
 function show(active){
