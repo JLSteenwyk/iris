@@ -241,7 +241,14 @@ def metadata(page, card, alt):
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{description}">
 <meta name="twitter:image" content="{card}">
-<meta name="twitter:image:alt" content="{alt}">"""
+<meta name="twitter:image:alt" content="{alt}">
+<script>
+if (location.hostname === 'jlsteenwyk.com') {{
+  const tag = document.createElement('script');
+  tag.src = 'https://jlsteenwyk.com/assets/js/analytics.js';
+  document.head.appendChild(tag);
+}}
+</script>"""
 
 
 def viewer(path):
