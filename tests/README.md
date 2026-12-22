@@ -8,11 +8,17 @@ python -m pip install PyYAML markdown-it-py
 python tools/check_collection.py
 python tests/test_discovery.py
 python tests/test_exports.py
+python tests/test_cns.py
+python tests/test_papers.py
 python tests/test_joint.py
 python tests/test_colors.py
 python tests/test_landmarks.py
 python examples/published-studies/verify.py
 ```
+
+[The CNS tests](test_cns.py) read 28 quantities from the plotted PDF geometry at each of two widths, replay the maize recipe, check for crossed labels and reject invalid data. They also check every tile in two 450-mark iris proofs, read the calibrated organ dimensions from the printed scale bar, and test changed records, missing pairs and an intentionally altered PDF. To include the native PowerPoint test, install `python-pptx>=1.0.2` before running the suite.
+
+[The paper comparisons](test_papers.py) recover rates, fly weights, means, standard errors and stacked counts from print PDFs. They also check provenance hashes, SVG identifiers and downloadable copies. See the [rebuild instructions](../examples/cns/papers/README.md) to check a fresh render.
 
 [The landmark tests](test_landmarks.py) check rotation, scale, reflection, missing points and the standalone review report. They do not assess anatomy.
 

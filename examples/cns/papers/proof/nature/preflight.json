@@ -1,0 +1,36 @@
+{
+  "sha256": "4a00c35dcf2bc6742fa3a7f423f93b22d29194bd77276af75d912b0183df674c",
+  "journal": "nature",
+  "native_width_mm": 89.0,
+  "placed_mm": [
+    89.0,
+    105.0
+  ],
+  "scale": 1.0000000080961118,
+  "fonts": [
+    "Arial-BoldMT",
+    "ArialMT"
+  ],
+  "panel_pt": {
+    "d": 8.0,
+    "e": 8.0
+  },
+  "body_pt": [
+    6.4,
+    7.0
+  ],
+  "min_stroke_pt": 0.55,
+  "raster_ppi": [],
+  "caption_words": 69,
+  "alt_words": 19,
+  "evidence_checked": [],
+  "mark_visibility": {
+    "candidates": 188,
+    "screened": 188,
+    "flat_centers_mm": []
+  },
+  "fixes": [],
+  "review": [
+    "Inspect the print proof for clipping, overlaps, symbol identity and scale. Check evidence, consent, rights and AI disclosures separately."
+  ]
+}

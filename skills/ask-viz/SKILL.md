@@ -10,6 +10,7 @@ Find what the reader must be able to do. Identify the object the user has now, t
 | Need | Start here |
 |---|---|
 | Plot a data table, restyle code, choose axes or draw a straightforward chart | `iris` |
+| Build a CNS-style study overview, dense results plate or hybrid for Cell, Nature or Science | `iris` with its CNS workflow |
 | Make a figure colorblind-friendly, repair color-only cues or compare simulated color vision views | `colorblind-friendly` |
 | Build anatomical, process or mechanism artwork from references | `illustrate-science` |
 | Connect a measured feature or proposed mechanism directly to its test | `integrate-evidence` |

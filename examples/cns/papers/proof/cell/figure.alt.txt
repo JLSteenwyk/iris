@@ -1,0 +1,1 @@
+Only ONT/LC24 has more deletions than insertions, 3.5 versus 2.4 errors per megabase.

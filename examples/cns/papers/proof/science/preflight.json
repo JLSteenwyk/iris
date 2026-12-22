@@ -1,0 +1,37 @@
+{
+  "sha256": "f1a5ad99d5eff3af19c51e29b156232065999a8d2a9b4ebe4b8e838551c5ca91",
+  "journal": "science",
+  "native_width_mm": 121.0,
+  "placed_mm": [
+    121.0,
+    81.0
+  ],
+  "scale": 0.9999999985988257,
+  "fonts": [
+    "Arial-BoldMT",
+    "Arial-ItalicMT",
+    "ArialMT"
+  ],
+  "panel_pt": {
+    "D": 10.0
+  },
+  "body_pt": [
+    6.4,
+    7.0
+  ],
+  "min_stroke_pt": 0.55,
+  "raster_ppi": [],
+  "caption_words": 64,
+  "alt_words": 27,
+  "evidence_checked": [],
+  "mark_visibility": {
+    "candidates": 3,
+    "screened": 3,
+    "flat_centers_mm": []
+  },
+  "fixes": [],
+  "review": [
+    "Measure plot symbols manually against 6 pt at placement.",
+    "Inspect the print proof for clipping, overlaps, symbol identity and scale. Check evidence, consent, rights and AI disclosures separately."
+  ]
+}

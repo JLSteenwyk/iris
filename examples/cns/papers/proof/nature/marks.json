@@ -1,0 +1,1802 @@
+[
+  {
+    "svg_id": "observation-1",
+    "key": "Fig.1d-A3",
+    "kind": "point",
+    "x_mm": 55.63,
+    "y_mm": 14.89,
+    "value": 1457,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-2",
+    "key": "Fig.1d-A4",
+    "kind": "point",
+    "x_mm": 44.40455,
+    "y_mm": 15.8,
+    "value": 1205,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-3",
+    "key": "Fig.1d-A5",
+    "kind": "point",
+    "x_mm": 50.01727,
+    "y_mm": 14.89,
+    "value": 1331,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-4",
+    "key": "Fig.1d-A6",
+    "kind": "point",
+    "x_mm": 50.41818,
+    "y_mm": 13.98,
+    "value": 1340,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-5",
+    "key": "Fig.1d-A7",
+    "kind": "point",
+    "x_mm": 60.53,
+    "y_mm": 15.8,
+    "value": 1567,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-6",
+    "key": "Fig.1d-A8",
+    "kind": "point",
+    "x_mm": 53.93727,
+    "y_mm": 16.71,
+    "value": 1419,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-7",
+    "key": "Fig.1d-A9",
+    "kind": "point",
+    "x_mm": 45.51818,
+    "y_mm": 15.8,
+    "value": 1230,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-8",
+    "key": "Fig.1d-A10",
+    "kind": "point",
+    "x_mm": 44.89455,
+    "y_mm": 16.71,
+    "value": 1216,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-9",
+    "key": "Fig.1d-A11",
+    "kind": "point",
+    "x_mm": 50.15091,
+    "y_mm": 16.71,
+    "value": 1334,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-10",
+    "key": "Fig.1d-A12",
+    "kind": "point",
+    "x_mm": 51.13091,
+    "y_mm": 14.89,
+    "value": 1356,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-11",
+    "key": "Fig.1d-A13",
+    "kind": "point",
+    "x_mm": 42.13273,
+    "y_mm": 14.89,
+    "value": 1154,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-12",
+    "key": "Fig.1d-A14",
+    "kind": "point",
+    "x_mm": 53.62545,
+    "y_mm": 15.8,
+    "value": 1412,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-13",
+    "key": "Fig.1d-A15",
+    "kind": "point",
+    "x_mm": 57.50091,
+    "y_mm": 16.71,
+    "value": 1499,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-14",
+    "key": "Fig.1d-A16",
+    "kind": "point",
+    "x_mm": 50.46273,
+    "y_mm": 17.62,
+    "value": 1341,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-15",
+    "key": "Fig.1d-A17",
+    "kind": "point",
+    "x_mm": 54.42727,
+    "y_mm": 17.62,
+    "value": 1430,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-16",
+    "key": "Fig.1d-A18",
+    "kind": "point",
+    "x_mm": 44.58273,
+    "y_mm": 14.89,
+    "value": 1209,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-17",
+    "key": "Fig.1d-A19",
+    "kind": "point",
+    "x_mm": 42.93455,
+    "y_mm": 16.71,
+    "value": 1172,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-18",
+    "key": "Fig.1d-A20",
+    "kind": "point",
+    "x_mm": 45.83,
+    "y_mm": 14.89,
+    "value": 1237,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-19",
+    "key": "Fig.1d-A21",
+    "kind": "point",
+    "x_mm": 42.04364,
+    "y_mm": 15.8,
+    "value": 1152,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-20",
+    "key": "Fig.1d-A22",
+    "kind": "point",
+    "x_mm": 49.57182,
+    "y_mm": 15.8,
+    "value": 1321,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-21",
+    "key": "Fig.1d-A23",
+    "kind": "point",
+    "x_mm": 55.80818,
+    "y_mm": 15.8,
+    "value": 1461,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-22",
+    "key": "Fig.1d-A24",
+    "kind": "point",
+    "x_mm": 54.87273,
+    "y_mm": 15.8,
+    "value": 1440,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-23",
+    "key": "Fig.1d-A25",
+    "kind": "point",
+    "x_mm": 57.76818,
+    "y_mm": 15.8,
+    "value": 1505,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-24",
+    "key": "Fig.1d-A26",
+    "kind": "point",
+    "x_mm": 47.16636,
+    "y_mm": 14.89,
+    "value": 1267,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-25",
+    "key": "Fig.1d-A27",
+    "kind": "point",
+    "x_mm": 56.74364,
+    "y_mm": 15.8,
+    "value": 1482,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-26",
+    "key": "Fig.1d-A28",
+    "kind": "point",
+    "x_mm": 53.75909,
+    "y_mm": 14.89,
+    "value": 1415,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-27",
+    "key": "Fig.1d-A29",
+    "kind": "point",
+    "x_mm": 54.16,
+    "y_mm": 13.98,
+    "value": 1424,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-28",
+    "key": "Fig.1d-A30",
+    "kind": "point",
+    "x_mm": 50.68545,
+    "y_mm": 15.8,
+    "value": 1346,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-29",
+    "key": "Fig.1d-A31",
+    "kind": "point",
+    "x_mm": 56.78818,
+    "y_mm": 14.89,
+    "value": 1483,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-30",
+    "key": "Fig.1d-A32",
+    "kind": "point",
+    "x_mm": 47.07727,
+    "y_mm": 15.8,
+    "value": 1265,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-31",
+    "key": "Fig.1d-B3",
+    "kind": "point",
+    "x_mm": 47.87909,
+    "y_mm": 24.09,
+    "value": 1283,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-32",
+    "key": "Fig.1d-B4",
+    "kind": "point",
+    "x_mm": 41.91,
+    "y_mm": 24.09,
+    "value": 1149,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-33",
+    "key": "Fig.1d-B5",
+    "kind": "point",
+    "x_mm": 48.23545,
+    "y_mm": 25.91,
+    "value": 1291,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-34",
+    "key": "Fig.1d-B6",
+    "kind": "point",
+    "x_mm": 44.76091,
+    "y_mm": 25.0,
+    "value": 1213,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-35",
+    "key": "Fig.1d-B7",
+    "kind": "point",
+    "x_mm": 46.54273,
+    "y_mm": 25.91,
+    "value": 1253,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-36",
+    "key": "Fig.1d-B8",
+    "kind": "point",
+    "x_mm": 46.58727,
+    "y_mm": 26.82,
+    "value": 1254,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-37",
+    "key": "Fig.1d-B9",
+    "kind": "point",
+    "x_mm": 45.29545,
+    "y_mm": 25.91,
+    "value": 1225,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-38",
+    "key": "Fig.1d-B10",
+    "kind": "point",
+    "x_mm": 45.56273,
+    "y_mm": 23.18,
+    "value": 1231,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-39",
+    "key": "Fig.1d-B11",
+    "kind": "point",
+    "x_mm": 52.69,
+    "y_mm": 25.91,
+    "value": 1391,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-40",
+    "key": "Fig.1d-B12",
+    "kind": "point",
+    "x_mm": 46.54273,
+    "y_mm": 23.18,
+    "value": 1253,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-41",
+    "key": "Fig.1d-B13",
+    "kind": "point",
+    "x_mm": 49.83909,
+    "y_mm": 24.09,
+    "value": 1327,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-42",
+    "key": "Fig.1d-B14",
+    "kind": "point",
+    "x_mm": 45.02818,
+    "y_mm": 24.09,
+    "value": 1219,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-43",
+    "key": "Fig.1d-B15",
+    "kind": "point",
+    "x_mm": 54.51636,
+    "y_mm": 25.0,
+    "value": 1432,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-44",
+    "key": "Fig.1d-B16",
+    "kind": "point",
+    "x_mm": 47.65636,
+    "y_mm": 25.0,
+    "value": 1278,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-45",
+    "key": "Fig.1d-B17",
+    "kind": "point",
+    "x_mm": 41.59818,
+    "y_mm": 25.0,
+    "value": 1142,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-46",
+    "key": "Fig.1d-B18",
+    "kind": "point",
+    "x_mm": 43.02364,
+    "y_mm": 24.09,
+    "value": 1174,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-47",
+    "key": "Fig.1d-B19",
+    "kind": "point",
+    "x_mm": 55.31818,
+    "y_mm": 24.09,
+    "value": 1450,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-48",
+    "key": "Fig.1d-B20",
+    "kind": "point",
+    "x_mm": 41.99909,
+    "y_mm": 25.91,
+    "value": 1151,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-49",
+    "key": "Fig.1d-B21",
+    "kind": "point",
+    "x_mm": 42.66727,
+    "y_mm": 25.0,
+    "value": 1166,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-50",
+    "key": "Fig.1d-B22",
+    "kind": "point",
+    "x_mm": 50.68545,
+    "y_mm": 25.0,
+    "value": 1346,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-51",
+    "key": "Fig.1d-B23",
+    "kind": "point",
+    "x_mm": 50.10636,
+    "y_mm": 25.91,
+    "value": 1333,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-52",
+    "key": "Fig.1d-B24",
+    "kind": "point",
+    "x_mm": 42.22182,
+    "y_mm": 26.82,
+    "value": 1156,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-53",
+    "key": "Fig.1d-B25",
+    "kind": "point",
+    "x_mm": 41.99909,
+    "y_mm": 23.18,
+    "value": 1151,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-54",
+    "key": "Fig.1d-B26",
+    "kind": "point",
+    "x_mm": 40.12818,
+    "y_mm": 25.0,
+    "value": 1109,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-55",
+    "key": "Fig.1d-B27",
+    "kind": "point",
+    "x_mm": 51.97727,
+    "y_mm": 25.0,
+    "value": 1375,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-56",
+    "key": "Fig.1d-B28",
+    "kind": "point",
+    "x_mm": 55.63,
+    "y_mm": 25.0,
+    "value": 1457,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-57",
+    "key": "Fig.1d-B29",
+    "kind": "point",
+    "x_mm": 46.18636,
+    "y_mm": 25.0,
+    "value": 1245,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-58",
+    "key": "Fig.1d-B30",
+    "kind": "point",
+    "x_mm": 49.21545,
+    "y_mm": 25.0,
+    "value": 1313,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-59",
+    "key": "Fig.1d-B31",
+    "kind": "point",
+    "x_mm": 52.33364,
+    "y_mm": 24.09,
+    "value": 1383,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-60",
+    "key": "Fig.1d-B32",
+    "kind": "point",
+    "x_mm": 46.45364,
+    "y_mm": 24.09,
+    "value": 1251,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-61",
+    "key": "Fig.1d-C3",
+    "kind": "point",
+    "x_mm": 35.45091,
+    "y_mm": 35.11,
+    "value": 1004,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-62",
+    "key": "Fig.1d-C4",
+    "kind": "point",
+    "x_mm": 36.03,
+    "y_mm": 34.2,
+    "value": 1017,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-63",
+    "key": "Fig.1d-C5",
+    "kind": "point",
+    "x_mm": 41.24182,
+    "y_mm": 33.29,
+    "value": 1134,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-64",
+    "key": "Fig.1d-C6",
+    "kind": "point",
+    "x_mm": 34.11455,
+    "y_mm": 32.38,
+    "value": 974,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-65",
+    "key": "Fig.1d-C7",
+    "kind": "point",
+    "x_mm": 31.48636,
+    "y_mm": 35.11,
+    "value": 915,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-66",
+    "key": "Fig.1d-C8",
+    "kind": "point",
+    "x_mm": 43.73636,
+    "y_mm": 34.2,
+    "value": 1190,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-67",
+    "key": "Fig.1d-C9",
+    "kind": "point",
+    "x_mm": 24.09182,
+    "y_mm": 34.2,
+    "value": 749,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-68",
+    "key": "Fig.1d-C10",
+    "kind": "point",
+    "x_mm": 39.01455,
+    "y_mm": 34.2,
+    "value": 1084,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-69",
+    "key": "Fig.1d-C11",
+    "kind": "point",
+    "x_mm": 34.02545,
+    "y_mm": 35.11,
+    "value": 972,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-70",
+    "key": "Fig.1d-C12",
+    "kind": "point",
+    "x_mm": 34.29273,
+    "y_mm": 36.02,
+    "value": 978,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-71",
+    "key": "Fig.1d-C13",
+    "kind": "point",
+    "x_mm": 33.89182,
+    "y_mm": 33.29,
+    "value": 969,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-72",
+    "key": "Fig.1d-C14",
+    "kind": "point",
+    "x_mm": 32.64455,
+    "y_mm": 32.38,
+    "value": 941,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-73",
+    "key": "Fig.1d-C15",
+    "kind": "point",
+    "x_mm": 40.70727,
+    "y_mm": 34.2,
+    "value": 1122,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-74",
+    "key": "Fig.1d-C16",
+    "kind": "point",
+    "x_mm": 36.92091,
+    "y_mm": 33.29,
+    "value": 1037,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-75",
+    "key": "Fig.1d-C17",
+    "kind": "point",
+    "x_mm": 31.75364,
+    "y_mm": 34.2,
+    "value": 921,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-76",
+    "key": "Fig.1d-C18",
+    "kind": "point",
+    "x_mm": 31.88727,
+    "y_mm": 33.29,
+    "value": 924,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-77",
+    "key": "Fig.1d-C19",
+    "kind": "point",
+    "x_mm": 37.14364,
+    "y_mm": 34.2,
+    "value": 1042,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-78",
+    "key": "Fig.1d-C20",
+    "kind": "point",
+    "x_mm": 26.89818,
+    "y_mm": 34.2,
+    "value": 812,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-79",
+    "key": "Fig.1d-C21",
+    "kind": "point",
+    "x_mm": 33.84727,
+    "y_mm": 34.2,
+    "value": 968,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-80",
+    "key": "Fig.1d-C22",
+    "kind": "point",
+    "x_mm": 35.89636,
+    "y_mm": 32.38,
+    "value": 1014,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-81",
+    "key": "Fig.1d-C23",
+    "kind": "point",
+    "x_mm": 39.68273,
+    "y_mm": 33.29,
+    "value": 1099,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-82",
+    "key": "Fig.1d-C24",
+    "kind": "point",
+    "x_mm": 31.75364,
+    "y_mm": 36.02,
+    "value": 921,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-83",
+    "key": "Fig.1d-C25",
+    "kind": "point",
+    "x_mm": 30.86273,
+    "y_mm": 33.29,
+    "value": 901,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-84",
+    "key": "Fig.1d-C26",
+    "kind": "point",
+    "x_mm": 35.27273,
+    "y_mm": 33.29,
+    "value": 1000,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-85",
+    "key": "Fig.1d-C27",
+    "kind": "point",
+    "x_mm": 27.03182,
+    "y_mm": 33.29,
+    "value": 815,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-86",
+    "key": "Fig.1d-C28",
+    "kind": "point",
+    "x_mm": 30.72909,
+    "y_mm": 34.2,
+    "value": 898,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-87",
+    "key": "Fig.1d-C29",
+    "kind": "point",
+    "x_mm": 35.05,
+    "y_mm": 34.2,
+    "value": 995,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-88",
+    "key": "Fig.1d-C30",
+    "kind": "point",
+    "x_mm": 32.42182,
+    "y_mm": 35.11,
+    "value": 936,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-89",
+    "key": "Fig.1d-C31",
+    "kind": "point",
+    "x_mm": 31.57545,
+    "y_mm": 32.38,
+    "value": 917,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-90",
+    "key": "Fig.1d-C32",
+    "kind": "point",
+    "x_mm": 34.64909,
+    "y_mm": 31.47,
+    "value": 986,
+    "field": "weight_ug",
+    "panel": "d"
+  },
+  {
+    "svg_id": "observation-91",
+    "key": "Fig.1e-A3",
+    "kind": "point",
+    "x_mm": 24.00273,
+    "y_mm": 58.0,
+    "value": 747,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-92",
+    "key": "Fig.1e-A4",
+    "kind": "point",
+    "x_mm": 22.84455,
+    "y_mm": 56.18,
+    "value": 721,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-93",
+    "key": "Fig.1e-A5",
+    "kind": "point",
+    "x_mm": 27.34364,
+    "y_mm": 58.0,
+    "value": 822,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-94",
+    "key": "Fig.1e-A6",
+    "kind": "point",
+    "x_mm": 24.49273,
+    "y_mm": 54.36,
+    "value": 758,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-95",
+    "key": "Fig.1e-A7",
+    "kind": "point",
+    "x_mm": 26.09636,
+    "y_mm": 58.0,
+    "value": 794,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-96",
+    "key": "Fig.1e-A8",
+    "kind": "point",
+    "x_mm": 25.16091,
+    "y_mm": 56.18,
+    "value": 773,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-97",
+    "key": "Fig.1e-A9",
+    "kind": "point",
+    "x_mm": 23.95818,
+    "y_mm": 56.18,
+    "value": 746,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-98",
+    "key": "Fig.1e-A10",
+    "kind": "point",
+    "x_mm": 25.16091,
+    "y_mm": 55.27,
+    "value": 773,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-99",
+    "key": "Fig.1e-A11",
+    "kind": "point",
+    "x_mm": 25.78455,
+    "y_mm": 57.09,
+    "value": 787,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-100",
+    "key": "Fig.1e-A12",
+    "kind": "point",
+    "x_mm": 26.58636,
+    "y_mm": 55.27,
+    "value": 805,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-101",
+    "key": "Fig.1e-A13",
+    "kind": "point",
+    "x_mm": 24.40364,
+    "y_mm": 59.82,
+    "value": 756,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-102",
+    "key": "Fig.1e-A14",
+    "kind": "point",
+    "x_mm": 24.67091,
+    "y_mm": 61.64,
+    "value": 762,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-103",
+    "key": "Fig.1e-A15",
+    "kind": "point",
+    "x_mm": 25.42818,
+    "y_mm": 59.82,
+    "value": 779,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-104",
+    "key": "Fig.1e-A16",
+    "kind": "point",
+    "x_mm": 26.14091,
+    "y_mm": 58.91,
+    "value": 795,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-105",
+    "key": "Fig.1e-A17",
+    "kind": "point",
+    "x_mm": 23.82455,
+    "y_mm": 57.09,
+    "value": 743,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-106",
+    "key": "Fig.1e-A18",
+    "kind": "point",
+    "x_mm": 22.48818,
+    "y_mm": 57.09,
+    "value": 713,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-107",
+    "key": "Fig.1e-A19",
+    "kind": "point",
+    "x_mm": 22.04273,
+    "y_mm": 58.0,
+    "value": 703,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-108",
+    "key": "Fig.1e-A20",
+    "kind": "point",
+    "x_mm": 23.86909,
+    "y_mm": 58.91,
+    "value": 744,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-109",
+    "key": "Fig.1e-A21",
+    "kind": "point",
+    "x_mm": 26.31909,
+    "y_mm": 56.18,
+    "value": 799,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-110",
+    "key": "Fig.1e-A22",
+    "kind": "point",
+    "x_mm": 23.06727,
+    "y_mm": 58.0,
+    "value": 726,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-111",
+    "key": "Fig.1e-A23",
+    "kind": "point",
+    "x_mm": 23.15636,
+    "y_mm": 59.82,
+    "value": 728,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-112",
+    "key": "Fig.1e-A24",
+    "kind": "point",
+    "x_mm": 22.75545,
+    "y_mm": 58.91,
+    "value": 719,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-113",
+    "key": "Fig.1e-A25",
+    "kind": "point",
+    "x_mm": 25.16091,
+    "y_mm": 53.45,
+    "value": 773,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-114",
+    "key": "Fig.1e-A26",
+    "kind": "point",
+    "x_mm": 25.69545,
+    "y_mm": 60.73,
+    "value": 785,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-115",
+    "key": "Fig.1e-A27",
+    "kind": "point",
+    "x_mm": 24.93818,
+    "y_mm": 58.0,
+    "value": 768,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-116",
+    "key": "Fig.1e-A28",
+    "kind": "point",
+    "x_mm": 24.04727,
+    "y_mm": 55.27,
+    "value": 748,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-117",
+    "key": "Fig.1e-A29",
+    "kind": "point",
+    "x_mm": 24.84909,
+    "y_mm": 58.91,
+    "value": 766,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-118",
+    "key": "Fig.1e-A30",
+    "kind": "point",
+    "x_mm": 24.80455,
+    "y_mm": 57.09,
+    "value": 765,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-119",
+    "key": "Fig.1e-A31",
+    "kind": "point",
+    "x_mm": 24.40364,
+    "y_mm": 60.73,
+    "value": 756,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-120",
+    "key": "Fig.1e-A32",
+    "kind": "point",
+    "x_mm": 26.54182,
+    "y_mm": 59.82,
+    "value": 804,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-121",
+    "key": "Fig.1e-B3",
+    "kind": "point",
+    "x_mm": 24.98273,
+    "y_mm": 70.81,
+    "value": 769,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-122",
+    "key": "Fig.1e-B4",
+    "kind": "point",
+    "x_mm": 23.37909,
+    "y_mm": 69.9,
+    "value": 733,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-123",
+    "key": "Fig.1e-B5",
+    "kind": "point",
+    "x_mm": 25.11636,
+    "y_mm": 68.08,
+    "value": 772,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-124",
+    "key": "Fig.1e-B6",
+    "kind": "point",
+    "x_mm": 25.42818,
+    "y_mm": 69.9,
+    "value": 779,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-125",
+    "key": "Fig.1e-B7",
+    "kind": "point",
+    "x_mm": 24.13636,
+    "y_mm": 66.26,
+    "value": 750,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-126",
+    "key": "Fig.1e-B8",
+    "kind": "point",
+    "x_mm": 23.86909,
+    "y_mm": 68.08,
+    "value": 744,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-127",
+    "key": "Fig.1e-B9",
+    "kind": "point",
+    "x_mm": 27.03182,
+    "y_mm": 69.9,
+    "value": 815,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-128",
+    "key": "Fig.1e-B10",
+    "kind": "point",
+    "x_mm": 22.57727,
+    "y_mm": 72.63,
+    "value": 715,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-129",
+    "key": "Fig.1e-B11",
+    "kind": "point",
+    "x_mm": 22.44364,
+    "y_mm": 71.72,
+    "value": 712,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-130",
+    "key": "Fig.1e-B12",
+    "kind": "point",
+    "x_mm": 23.46818,
+    "y_mm": 68.99,
+    "value": 735,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-131",
+    "key": "Fig.1e-B13",
+    "kind": "point",
+    "x_mm": 22.71091,
+    "y_mm": 66.26,
+    "value": 718,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-132",
+    "key": "Fig.1e-B14",
+    "kind": "point",
+    "x_mm": 24.35909,
+    "y_mm": 69.9,
+    "value": 755,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-133",
+    "key": "Fig.1e-B15",
+    "kind": "point",
+    "x_mm": 22.08727,
+    "y_mm": 69.9,
+    "value": 704,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-134",
+    "key": "Fig.1e-B16",
+    "kind": "point",
+    "x_mm": 24.35909,
+    "y_mm": 65.35,
+    "value": 755,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-135",
+    "key": "Fig.1e-B17",
+    "kind": "point",
+    "x_mm": 22.13182,
+    "y_mm": 68.99,
+    "value": 705,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-136",
+    "key": "Fig.1e-B18",
+    "kind": "point",
+    "x_mm": 25.65091,
+    "y_mm": 68.99,
+    "value": 784,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-137",
+    "key": "Fig.1e-B19",
+    "kind": "point",
+    "x_mm": 24.27,
+    "y_mm": 73.54,
+    "value": 753,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-138",
+    "key": "Fig.1e-B20",
+    "kind": "point",
+    "x_mm": 22.48818,
+    "y_mm": 70.81,
+    "value": 713,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-139",
+    "key": "Fig.1e-B21",
+    "kind": "point",
+    "x_mm": 23.86909,
+    "y_mm": 71.72,
+    "value": 744,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-140",
+    "key": "Fig.1e-B22",
+    "kind": "point",
+    "x_mm": 21.55273,
+    "y_mm": 70.81,
+    "value": 692,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-141",
+    "key": "Fig.1e-B23",
+    "kind": "point",
+    "x_mm": 20.88455,
+    "y_mm": 69.9,
+    "value": 677,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-142",
+    "key": "Fig.1e-B24",
+    "kind": "point",
+    "x_mm": 23.69091,
+    "y_mm": 70.81,
+    "value": 740,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-143",
+    "key": "Fig.1e-B25",
+    "kind": "point",
+    "x_mm": 24.53727,
+    "y_mm": 68.99,
+    "value": 759,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-144",
+    "key": "Fig.1e-B26",
+    "kind": "point",
+    "x_mm": 22.44364,
+    "y_mm": 67.17,
+    "value": 712,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-145",
+    "key": "Fig.1e-B27",
+    "kind": "point",
+    "x_mm": 20.92909,
+    "y_mm": 68.99,
+    "value": 678,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-146",
+    "key": "Fig.1e-B28",
+    "kind": "point",
+    "x_mm": 27.92273,
+    "y_mm": 68.99,
+    "value": 835,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-147",
+    "key": "Fig.1e-B29",
+    "kind": "point",
+    "x_mm": 23.95818,
+    "y_mm": 72.63,
+    "value": 746,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-148",
+    "key": "Fig.1e-B30",
+    "kind": "point",
+    "x_mm": 25.42818,
+    "y_mm": 71.72,
+    "value": 779,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-149",
+    "key": "Fig.1e-B31",
+    "kind": "point",
+    "x_mm": 23.91364,
+    "y_mm": 67.17,
+    "value": 745,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-150",
+    "key": "Fig.1e-B32",
+    "kind": "point",
+    "x_mm": 22.35455,
+    "y_mm": 68.08,
+    "value": 710,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-151",
+    "key": "Fig.1e-C3",
+    "kind": "point",
+    "x_mm": 17.76636,
+    "y_mm": 80.89,
+    "value": 607,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-152",
+    "key": "Fig.1e-C4",
+    "kind": "point",
+    "x_mm": 18.70182,
+    "y_mm": 80.89,
+    "value": 628,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-153",
+    "key": "Fig.1e-C5",
+    "kind": "point",
+    "x_mm": 21.50818,
+    "y_mm": 81.8,
+    "value": 691,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-154",
+    "key": "Fig.1e-C6",
+    "kind": "point",
+    "x_mm": 19.32545,
+    "y_mm": 82.71,
+    "value": 642,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-155",
+    "key": "Fig.1e-C7",
+    "kind": "point",
+    "x_mm": 25.20545,
+    "y_mm": 81.8,
+    "value": 774,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-156",
+    "key": "Fig.1e-C8",
+    "kind": "point",
+    "x_mm": 17.23182,
+    "y_mm": 82.71,
+    "value": 595,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-157",
+    "key": "Fig.1e-C9",
+    "kind": "point",
+    "x_mm": 18.25636,
+    "y_mm": 82.71,
+    "value": 618,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-158",
+    "key": "Fig.1e-C10",
+    "kind": "point",
+    "x_mm": 20.52818,
+    "y_mm": 83.62,
+    "value": 669,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-159",
+    "key": "Fig.1e-C11",
+    "kind": "point",
+    "x_mm": 20.61727,
+    "y_mm": 80.89,
+    "value": 671,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-160",
+    "key": "Fig.1e-C12",
+    "kind": "point",
+    "x_mm": 17.05364,
+    "y_mm": 81.8,
+    "value": 591,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-161",
+    "key": "Fig.1e-C13",
+    "kind": "point",
+    "x_mm": 19.63727,
+    "y_mm": 80.89,
+    "value": 649,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-162",
+    "key": "Fig.1e-C14",
+    "kind": "point",
+    "x_mm": 16.83091,
+    "y_mm": 80.89,
+    "value": 586,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-163",
+    "key": "Fig.1e-C15",
+    "kind": "point",
+    "x_mm": 18.12273,
+    "y_mm": 84.53,
+    "value": 615,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-164",
+    "key": "Fig.1e-C16",
+    "kind": "point",
+    "x_mm": 22.8,
+    "y_mm": 81.8,
+    "value": 720,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-165",
+    "key": "Fig.1e-C17",
+    "kind": "point",
+    "x_mm": 18.07818,
+    "y_mm": 79.07,
+    "value": 614,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-166",
+    "key": "Fig.1e-C18",
+    "kind": "point",
+    "x_mm": 19.94909,
+    "y_mm": 81.8,
+    "value": 656,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-167",
+    "key": "Fig.1e-C19",
+    "kind": "point",
+    "x_mm": 19.94909,
+    "y_mm": 78.16,
+    "value": 656,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-168",
+    "key": "Fig.1e-C20",
+    "kind": "point",
+    "x_mm": 20.35,
+    "y_mm": 82.71,
+    "value": 665,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-169",
+    "key": "Fig.1e-C21",
+    "kind": "point",
+    "x_mm": 20.61727,
+    "y_mm": 79.07,
+    "value": 671,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-170",
+    "key": "Fig.1e-C22",
+    "kind": "point",
+    "x_mm": 17.45455,
+    "y_mm": 83.62,
+    "value": 600,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-171",
+    "key": "Fig.1e-C23",
+    "kind": "point",
+    "x_mm": 16.11818,
+    "y_mm": 81.8,
+    "value": 570,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-172",
+    "key": "Fig.1e-C24",
+    "kind": "point",
+    "x_mm": 19.81545,
+    "y_mm": 84.53,
+    "value": 653,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-173",
+    "key": "Fig.1e-C25",
+    "kind": "point",
+    "x_mm": 18.79091,
+    "y_mm": 79.98,
+    "value": 630,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-174",
+    "key": "Fig.1e-C26",
+    "kind": "point",
+    "x_mm": 17.98909,
+    "y_mm": 81.8,
+    "value": 612,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-175",
+    "key": "Fig.1e-C27",
+    "kind": "point",
+    "x_mm": 19.10273,
+    "y_mm": 83.62,
+    "value": 637,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-176",
+    "key": "Fig.1e-C28",
+    "kind": "point",
+    "x_mm": 19.10273,
+    "y_mm": 79.07,
+    "value": 637,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-177",
+    "key": "Fig.1e-C29",
+    "kind": "point",
+    "x_mm": 17.32091,
+    "y_mm": 79.98,
+    "value": 597,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-178",
+    "key": "Fig.1e-C30",
+    "kind": "point",
+    "x_mm": 19.72636,
+    "y_mm": 79.98,
+    "value": 651,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-179",
+    "key": "Fig.1e-C31",
+    "kind": "point",
+    "x_mm": 22.04273,
+    "y_mm": 80.89,
+    "value": 703,
+    "field": "weight_ug",
+    "panel": "e"
+  },
+  {
+    "svg_id": "observation-180",
+    "key": "Fig.1e-C32",
+    "kind": "point",
+    "x_mm": 19.01364,
+    "y_mm": 81.8,
+    "value": 635,
+    "field": "weight_ug",
+    "panel": "e"
+  }
+]

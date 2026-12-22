@@ -5,6 +5,8 @@ description: "Inspect or prepare figures for a named journal or technical submis
 
 # Journal figure preflight
 
+For a CNS-style request distinguish visual direction from a named venue and submission stage. The main Iris skill includes `references/cns.md` and `scripts/cns.py` for designing and comparing placements. If reviewing an existing export, work from that export and its native source.
+
 Determine the journal, article type, submission stage, intended placed width and any instructions from the editor. Check the current official author and artwork pages for the specific venue. Record the date and direct links. Resolve differing requirements by stage or explicitly flag the open issue. Use a provisional profile if the destination is unknown.
 
 Before producing new artwork, distinguish measured data graphics, primary images, hand-drawn schematics, generated imagery and AI-assisted code. Check the venue's rules for each. Record provenance and any author disclosures needed. Preserve the data-only version where useful. Never relabel a generated image to evade a restriction.

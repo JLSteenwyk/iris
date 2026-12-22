@@ -101,6 +101,18 @@ The illustrated cases use original drawings, measured geometry where available a
 
 Iris preserves the colors in your figure. To make it readable without relying on color alone, ask OpenCode to use the `colorblind-friendly` skill, use `$colorblind-friendly` in Codex or run `/colorblind-friendly` in a direct Claude Code install. [Compare the original and revised curves](https://jlsteenwyk.com/iris/vision/) or [review a saved figure](skills/colorblind-friendly/SKILL.md) in grayscale and three simulated color vision views.
 
+## Cell, Nature and Science figures
+
+Ask Iris to design a **CNS-style figure** and name the question a reader should be able to answer. Choose an overview, a results figure or a schematic connected to measurements. Iris can recompose the same evidence at two print widths and export an editable PowerPoint slide.
+
+**[Three papers, redrawn](https://jlsteenwyk.com/iris/cns.html)** places the original panels beside the Iris figures. Compare [five genome assemblies in Cell](https://jlsteenwyk.com/iris/cns.html#cell), [180 fly weights in Nature](https://jlsteenwyk.com/iris/cns.html#nature) and [2,219 neuron pairs in Science](https://jlsteenwyk.com/iris/cns.html#science). Download the editable figures, inspect the [source tables and licenses](examples/cns/papers/) or rerun the plotting code.
+
+[![An iris, a pair of scaled floral organs and 450 squares. Across 150 flowers, every sepal measured longer than its matching petal.](examples/cns/flowers.png)](examples/cns/)
+
+Follow one flower from its anatomy to the data. The [paired example](examples/cns/flowers.pdf) shows all 300 measurements and 150 differences. [Try the interactive reader](https://jlsteenwyk.com/iris/flowers.html) to switch between the two print widths, or open the [standalone HTML file](examples/cns/flowers.html) offline.
+
+[Compare eight proofs](examples/cns/) · [Try your own data](skills/iris/references/cns.md) · [Check journal requirements](skills/iris/references/journals.md)
+
 ## Figure templates and browser tools
 
 [Search the figure atlas](https://jlsteenwyk.com/iris/atlas.html) or [download all 22 editable projects](examples/scientific-plotting/atlas/editable-projects.zip). Each of the 11 layouts has a single-column and a two-column version. These examples use simulations and schematic drawings.

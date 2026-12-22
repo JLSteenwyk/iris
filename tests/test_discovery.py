@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from atlas_pages import ARCHIVE, LAYOUTS, WIDTHS, archive_name
 from captions import CAPTIONS
 from cases import CASES
-from discovery import ATLAS_PAGE, SIZE_PAGE, STUDY_PAGES, TUTORIAL
+from discovery import ATLAS_PAGE, CNS, SIZE_PAGE, STUDY_PAGES, TUTORIAL
 from methods import METHODS, SOURCES
 from studies import EXAMPLES, PAPERS
 
@@ -98,7 +98,7 @@ class DiscoveryTest(unittest.TestCase):
         for u in urls:
             doc = self.docs[u.findtext("s:loc", namespaces=NS)]
             expected = {BASE + path for path in doc.images if path.endswith("-1640.webp")}
-            if "example" in doc.ids or "layouts" in doc.ids or "study-data" in doc.ids:
+            if "cell" in doc.ids or "example" in doc.ids or "layouts" in doc.ids or "study-data" in doc.ids:
                 self.assertCountEqual(
                     [node.text for node in u.findall("i:image/i:loc", NS)], expected
                 )
@@ -132,7 +132,7 @@ class DiscoveryTest(unittest.TestCase):
     def test_structured_data(self):
         listed = set()
         for url, doc in self.docs.items():
-            if url not in self.skills | self.studies | {BASE, TUTORIAL.url, ATLAS_PAGE.url, SIZE_PAGE.url}:
+            if url not in self.skills | self.studies | {BASE, CNS.url, TUTORIAL.url, ATLAS_PAGE.url, SIZE_PAGE.url}:
                 continue
             data = json.loads(doc.tags["schema"])
             main, software = data["@graph"]
@@ -171,7 +171,7 @@ class DiscoveryTest(unittest.TestCase):
 
     def test_published_studies(self):
         graph = json.loads(self.docs[BASE].tags["schema"])["@graph"][0]
-        self.assertEqual(self.studies, {p["url"] for p in graph["hasPart"]})
+        self.assertEqual(self.studies | {CNS.url}, {p["url"] for p in graph["hasPart"]})
         with ZipFile(DOCS / "studies/Iris-studies-source.zip") as kit:
             self.assertIsNone(kit.testzip())
             self.assertIn("Iris-studies-source/Iris-studies.html", kit.namelist())

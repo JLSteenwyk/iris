@@ -184,6 +184,21 @@
     </image:image>
   </url>
   <url>
+    <loc>https://jlsteenwyk.com/iris/cns.html</loc>
+    <image:image>
+      <image:loc>https://jlsteenwyk.com/iris/images/flowers-1640.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://jlsteenwyk.com/iris/images/science-figure-1640.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://jlsteenwyk.com/iris/images/nature-figure-1640.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://jlsteenwyk.com/iris/images/cell-figure-1640.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://jlsteenwyk.com/iris/python-r.html</loc>
     <image:image>
       <image:loc>https://jlsteenwyk.com/iris/images/rows_python-1640.webp</image:loc>
@@ -269,6 +284,9 @@
     <image:image>
       <image:loc>https://jlsteenwyk.com/iris/images/bills_nature_compact-1640.webp</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://jlsteenwyk.com/iris/flowers.html</loc>
   </url>
   <url>
     <loc>https://jlsteenwyk.com/iris/joint.html</loc>

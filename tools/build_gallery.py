@@ -13,6 +13,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from xml.etree import ElementTree as ET
 
+import cns_gallery
 import pymupdf
 from atlas_pages import atlas_html, publish_projects
 from captions import CAPTIONS
@@ -20,6 +21,7 @@ from cases import CASES
 from discovery import (
     ATLAS_PAGE,
     AUTHOR,
+    CNS,
     GIT,
     HOME,
     PLUGIN,
@@ -266,6 +268,8 @@ def card(case, i):
     slug = case.slug
     cover = case.views[{"figure-series": 0, "prototype-figure": 1}.get(slug, -1)]
     keys = f"{METHODS[slug].question} {METHODS[slug].title} {slug} {case.title} {case.brief} {case.tag} {case.question} {case.finding} {case.verify} {cover.alt}"
+    if slug == "iris":
+        keys += " CNS Cell Nature Science published panel replot PowerPoint"
     return f"""<li data-section="{case.section}" data-search="{esc(keys)}">
 <a href="{slug}.html" class="case-link"><div class="thumbnail">{img(cover, 680, True)}<span class="enter">{ARROW}</span></div>
 <div class="meta"><span>{i + 1:02d} &nbsp; / &nbsp; {case.section}</span><span>{esc(case.tag)}</span></div>
@@ -326,6 +330,7 @@ def index():
 <span id="lens-keys" class="sr">Use the arrow keys to move. Hold Shift for finer steps. Home finds the two flowers with matching lengths. Escape closes the lens.</span>
 <span id="glass-help" class="glass-help" hidden>Move or tap to inspect. Home finds the ring.</span>
 </div></section>
+{cns_gallery.teaser(img, proof, ARROW)}
 {studies_section(STUDY_PAGES, img)}
 <section id="skills"><div class="catalog-title"><h2>Skill library<sup>{len(CASES)}</sup></h2>
 <a class="textlink" href="ask-viz.html">Help me choose {ARROW}</a></div>
@@ -418,6 +423,8 @@ def worked_panel(case):
 def detail(case, i):
     prev, nxt = CASES[i - 1], CASES[(i + 1) % len(CASES)]
     resources = "".join(source(path, label) for label, path in case.resources)
+    if case.slug in {"iris", "compose-figure", "journal-ready"}:
+        resources = '<a href="cns.html">Compare Cell, Nature and Science panels</a>' + resources
     citations = " · ".join(
         f'<a href="{esc(url)}">{esc(name)}</a>' for name, url in SOURCES.get(case.slug, ())
     )
@@ -484,6 +491,11 @@ def main():
     vision = OUT / "vision/index.html"
     for url, original, output in (("joint.html", joint, OUT / "joint.html"), ("vision/", vision, vision)):
         output.write_text(publish_viewer(url, original.read_text(encoding="utf-8")), encoding="utf-8")
+    viewer = (ROOT / "examples/cns/flowers.html").read_text(encoding="utf-8")
+    (OUT / "flowers.html").write_text(publish_viewer("flowers.html", viewer), encoding="utf-8")
+    cns_gallery.publish(OUT)
+    comparisons = cns_gallery.gallery(img, proof, source, copybox, ARROW)
+    (OUT / CNS.path).write_text(shell(CNS, comparisons), encoding="utf-8")
     publish_projects(OUT)
     publish_files(OUT)
     for slug, page in STUDY_PAGES.items():

@@ -1,0 +1,132 @@
+[
+  {
+    "svg_id": "observation-1",
+    "key": "1",
+    "kind": "count",
+    "x_mm": 23.28,
+    "y_mm": 16.4,
+    "value": 224,
+    "field": "not specific",
+    "panel": "D"
+  },
+  {
+    "svg_id": "observation-2",
+    "key": "2",
+    "kind": "count",
+    "x_mm": 19.4775,
+    "y_mm": 21.05,
+    "value": 107,
+    "field": "not specific",
+    "panel": "D"
+  },
+  {
+    "svg_id": "observation-3",
+    "key": "2",
+    "kind": "count",
+    "x_mm": 24.06,
+    "y_mm": 21.05,
+    "value": 34,
+    "field": "pristi_specific",
+    "panel": "D"
+  },
+  {
+    "svg_id": "observation-4",
+    "key": "3",
+    "kind": "count",
+    "x_mm": 19.5425,
+    "y_mm": 25.7,
+    "value": 109,
+    "field": "not specific",
+    "panel": "D"
+  },
+  {
+    "svg_id": "observation-5",
+    "key": "4",
+    "kind": "count",
+    "x_mm": 19.6075,
+    "y_mm": 30.35,
+    "value": 111,
+    "field": "not specific",
+    "panel": "D"
+  },
+  {
+    "svg_id": "observation-6",
+    "key": "5",
+    "kind": "count",
+    "x_mm": 19.445,
+    "y_mm": 35.0,
+    "value": 106,
+    "field": "not specific",
+    "panel": "D"
+  },
+  {
+    "svg_id": "observation-7",
+    "key": "6",
+    "kind": "count",
+    "x_mm": 19.8675,
+    "y_mm": 39.65,
+    "value": 119,
+    "field": "not specific",
+    "panel": "D"
+  },
+  {
+    "svg_id": "observation-8",
+    "key": "7",
+    "kind": "count",
+    "x_mm": 19.2825,
+    "y_mm": 44.3,
+    "value": 101,
+    "field": "not specific",
+    "panel": "D"
+  },
+  {
+    "svg_id": "observation-9",
+    "key": "8",
+    "kind": "count",
+    "x_mm": 19.64,
+    "y_mm": 48.95,
+    "value": 112,
+    "field": "not specific",
+    "panel": "D"
+  },
+  {
+    "svg_id": "observation-10",
+    "key": "9",
+    "kind": "count",
+    "x_mm": 19.25,
+    "y_mm": 53.6,
+    "value": 100,
+    "field": "not specific",
+    "panel": "D"
+  },
+  {
+    "svg_id": "observation-11",
+    "key": "9",
+    "kind": "count",
+    "x_mm": 26.0425,
+    "y_mm": 53.6,
+    "value": 109,
+    "field": "cel_specific",
+    "panel": "D"
+  },
+  {
+    "svg_id": "observation-12",
+    "key": "10",
+    "kind": "count",
+    "x_mm": 22.5325,
+    "y_mm": 58.25,
+    "value": 201,
+    "field": "not specific",
+    "panel": "D"
+  },
+  {
+    "svg_id": "observation-13",
+    "key": "11",
+    "kind": "count",
+    "x_mm": 41.545,
+    "y_mm": 62.9,
+    "value": 786,
+    "field": "core",
+    "panel": "D"
+  }
+]

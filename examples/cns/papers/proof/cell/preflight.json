@@ -1,0 +1,36 @@
+{
+  "sha256": "0d3c57c1933de6adfed2c30e1d2193e4e132edbeb51968e3023cfa10fc147800",
+  "journal": "cell",
+  "native_width_mm": 85.0,
+  "placed_mm": [
+    85.0,
+    60.0
+  ],
+  "scale": 0.9999999860377097,
+  "fonts": [
+    "Arial-BoldMT",
+    "ArialMT"
+  ],
+  "panel_pt": {
+    "C": 8.0
+  },
+  "body_pt": [
+    6.4,
+    7.0
+  ],
+  "min_stroke_pt": 0.5,
+  "raster_ppi": [],
+  "caption_words": 53,
+  "alt_words": 13,
+  "evidence_checked": [],
+  "mark_visibility": {
+    "candidates": 10,
+    "screened": 10,
+    "flat_centers_mm": []
+  },
+  "fixes": [],
+  "review": [
+    "Provisional profile. Confirm the current Cell guide and editor instructions.",
+    "Inspect the print proof for clipping, overlaps, symbol identity and scale. Check evidence, consent, rights and AI disclosures separately."
+  ]
+}

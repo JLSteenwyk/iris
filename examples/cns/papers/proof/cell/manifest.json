@@ -1,0 +1,75 @@
+{
+  "family": "evidence_grid",
+  "role": "results",
+  "journal": "cell",
+  "width_mm": 85.0,
+  "evidence_sha256": "7c2a23a0aa89e64d8eee1ada13a641fec2126f51656fe84298de72c03dd468c9",
+  "powerpoint": {
+    "text_boxes": 34,
+    "paths": 27,
+    "groups": 1,
+    "python-pptx": "1.0.2"
+  },
+  "height_mm": 60,
+  "panels": "C",
+  "style": {
+    "identities": {},
+    "roles": {
+      "first": {
+        "color": "#004488",
+        "symbol": "circle",
+        "palette": "contrast_three",
+        "index": 1
+      },
+      "second": {
+        "color": "#bb5566",
+        "symbol": "triangle",
+        "palette": "contrast_three",
+        "index": 2
+      }
+    },
+    "measures": {},
+    "terms": {},
+    "font": "Arial",
+    "case": "upper",
+    "body_pt": 7
+  },
+  "input_sha256": {
+    "cell.csv": "89bcfad00d380fa35da0c8109ef688139aaad94e1d835f9231f386781db3119d",
+    "render.py": "95a020138173e6a3ade0533a48d1941e1bb566719359413d7cd2c83c16090d75",
+    "cns.py": "777ac146a8650d3fcc1dc3312f4fb149632ea4eeebe7f5353ec46f60b20047d2",
+    "editable.py": "1e6cd1cd9ca1f18b53ff86f040747bf5deebcfb8cc966b4a93deea2d45c50978"
+  },
+  "files": {
+    "figure.alt.txt": "fb1b0e5626da36e67ea9eb605daa736bd6c15445226531c96873f4409e348152",
+    "figure.caption.txt": "fdd60344adaeb5076ffc8d70aa0cf37c2021f3715a91370404f3ab6a2bc7e80b",
+    "figure.pdf": "0d3c57c1933de6adfed2c30e1d2193e4e132edbeb51968e3023cfa10fc147800",
+    "figure.png": "b219a6ccd2f844be95e65bfcd8f3903d4686a99316196ebd426573d5867d0e0d",
+    "figure.pptx": "654a5d16fbd628d33d0f35130a7bcce71a2f546afde672b1b9c85bb3835474a6",
+    "figure.svg": "2e8f5e37e36d153c2480192597a25fa6583755c6b2e8a6004f9cb52e941f786d",
+    "marks.json": "09b64ada197b2244770bc765898346e8b1c251974021a4d52b46b6bc0bfda8be",
+    "preflight.json": "515bad9984135296748e386f1a3149942f7ed1e6ccf5819cd0841cfaacaab11a",
+    "records.csv": "89bcfad00d380fa35da0c8109ef688139aaad94e1d835f9231f386781db3119d"
+  },
+  "review": [
+    "Check biological landmarks, captions, permissions, author disclosures and final placement."
+  ],
+  "versioned_sources": {
+    "journal-profiles.csv": "30d00a3dd794069dee06c550c6326087f24c10d5d7c3cd6da8359887b511289c",
+    "figure_checks.py": "a37a2949630a0b4ef07416f913eb5e04f041b13f6f8886f778447d13905bb3f5",
+    "figures.py": "78750061b46651da0d17c6b70c3bf949f51b4be06f536f86b1fda68f310b67ee",
+    "preflight.py": "e7f0dd631fe185a569ebd9e2f3844e5fe8e731d8f6c426aca58bdd108a282407",
+    "art.py": "ad28c424bfaaba45bd41aa476266377639f390b02195e4eee060a84d275d505a",
+    "canvas.py": "f71290d374fd0648cd4b3ee4fa108748785c6845f6773208ba955e585a192a43",
+    "evidence_grid.py": "76587be0b36d6d1875e2ef919ef4f87d7c12b2747a0eeb28f4a06a5603d02cda"
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "matplotlib": "3.11.2",
+    "pypubfigs": "1.2.0",
+    "pymupdf": "2.3",
+    "Pillow": "13.0.0"
+  },
+  "credits": "Matplotlib, Hunter (2007), doi:10.1109/MCSE.2007.55. pypubfigs, Steenwyk and Rokas (2021), doi:10.1128/MRA.00871-21. Original template development assisted by OpenAI Codex (GPT-6). Record actual study inputs, analysis, authors and AI use separately."
+}

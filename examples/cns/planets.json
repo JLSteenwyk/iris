@@ -1,0 +1,59 @@
+{
+  "source": "Adapted from Agol et al. (2021), The Planetary Science Journal 2, 1, doi:10.3847/PSJ/abd022, Tables 5 and 6, CC BY 4.0. Bounds derived from the published asymmetric errors.",
+  "id": "Planet",
+  "caption": "Seven TRAPPIST-1 planets. The point plot shows fitted transit durations from first to fourth contact. Lines span the reported asymmetric uncertainties in bulk density. The dashed line marks Earth’s density. The matrix gives the exact estimates and endpoints in Earth units.",
+  "alt": "Transit durations increase from b to h. All seven fitted densities are below Earth’s, yet the reported ranges for b and c include Earth’s density. Planet c has a duration of 42.03 minutes and density 0.991 (range 0.948 to 1.031 in Earth units).",
+  "panels": [
+    {
+      "kind": "point",
+      "fields": [
+        "Duration"
+      ],
+      "title": "Transit duration",
+      "limits": [
+        30,
+        80
+      ],
+      "unit": "Duration (min)",
+      "show_values": true,
+      "digits": 2
+    },
+    {
+      "kind": "interval",
+      "fields": [
+        "Density",
+        "Lower",
+        "Upper"
+      ],
+      "title": "Bulk density",
+      "limits": [
+        0.68,
+        1.06
+      ],
+      "unit": "Density (Earth = 1)",
+      "interval": "Reported bounds",
+      "reference": 1
+    },
+    {
+      "kind": "matrix",
+      "title": "Density bounds",
+      "unit": "Density (Earth = 1)",
+      "digits": 3,
+      "limits": [
+        0.65,
+        1.35
+      ],
+      "labels": [
+        "Low",
+        "Fit",
+        "High"
+      ],
+      "fields": [
+        "Lower",
+        "Density",
+        "Upper"
+      ],
+      "center": 1
+    }
+  ]
+}

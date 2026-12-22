@@ -9,6 +9,8 @@ from xml.etree import ElementTree as ET
 from atlas_pages import LAYOUTS
 from captions import CAPTIONS
 from cases import CASES, View
+from cns_gallery import FLOWER
+from cns_gallery import PAPERS as COMPARISONS
 from methods import METHODS, SOURCES
 from studies import PAPERS, evidence
 
@@ -31,6 +33,11 @@ GUIDE_VIEWS = (
     ),
 )
 VIEWERS = {
+    "flowers.html": (
+        "iris",
+        "Explore 150 iris flowers at two print widths",
+        "Select a flower to compare its sepal and petal lengths, follow the paired difference and see measured outlines at 89 and 183 mm.",
+    ),
     "joint.html": (
         "show-individuals",
         "Trace individual flowers in the UCI Iris dataset",
@@ -67,6 +74,13 @@ HOME = Page(
     "",
     "Iris · Scientific visualization for Claude Code, Codex and OpenCode",
     f"Explore {len(CASES)} open-source skills for Claude Code, Codex and OpenCode. Create scientific plots, illustrations and graphical abstracts with editable Python and R examples.",
+)
+CNS = Page(
+    "cns.html",
+    "Cell, Nature and Science figures side by side | Iris",
+    "Compare original Cell, Nature and Science panels with Iris redraws. Inspect the source data and download editable figures, captions, PDFs and plotting code.",
+    (FLOWER, *(paper.view for paper in reversed(COMPARISONS))),
+    "CNS figures",
 )
 TUTORIAL = Page(
     GUIDE + ".html",
@@ -163,7 +177,7 @@ def schema(page, images):
     if page == HOME:
         main["hasPart"] = [
             {"@type": "TechArticle", "@id": p.url + "#page", "name": p.title, "url": p.url}
-            for p in STUDY_PAGES.values()
+            for p in (CNS, *STUDY_PAGES.values())
         ]
     study = PAPERS.get(page.path.removesuffix(".html"))
     if study:
@@ -260,10 +274,20 @@ def publish_viewer(path, original):
     """Augment only the hosted copies. Standalone exports stay self-contained."""
     page, parent = viewer(path)
     markup = metadata(page, parent.card, parent.views[-1].alt)
+    if path == "flowers.html":
+        # Keep the standalone export network-free. The hosted copy also loads the site's analytics.
+        original = original.replace(
+            "img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline';",
+            "img-src data: https://*.google-analytics.com; style-src 'unsafe-inline'; "
+            "script-src 'unsafe-inline' 'self' https://www.googletagmanager.com; "
+            "connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com;",
+        ).replace("document.title='Iris · '+d.question;", "")
     start = original.index("<title>")
     end = original.index("</title>", start) + len("</title>")
     link = ("../" if path.endswith("/") else "") + parent.path
     back = f'<p><a href="{link}">Read the Iris study · {html.escape(parent.title.removesuffix(" | Iris"))}</a></p>'
+    if path == "flowers.html":
+        back = '<p><a href="cns.html#flowers">Back to the Iris CNS collection</a></p>'
     if path == "vision/":
         back += '<p><a href="../colorblind-friendly.html#simulator">Simulate color vision with your own image</a></p>'
     return (original[:start] + markup + original[end:]).replace("</footer>", back + "</footer>")
@@ -282,6 +306,7 @@ def indexes(out, proof):
         HOME,
         *SKILLS.values(),
         *STUDY_PAGES.values(),
+        CNS,
         TUTORIAL,
         ATLAS_PAGE,
         SIZE_PAGE,
@@ -319,6 +344,7 @@ def indexes(out, proof):
         f"- [Dataset and licensing details]({GIT}/blob/main/CREDITS.md)",
     ]
     lines += ["", "## Figures from published studies", ""]
+    lines.append(f"- [Cell, Nature and Science figures]({CNS.url}) — {CNS.description}")
     for slug, page in STUDY_PAGES.items():
         study = PAPERS[slug]
         lines.append(

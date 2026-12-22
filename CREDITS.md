@@ -10,6 +10,14 @@ These are original visualizations. See the [source notes](examples/published-stu
 - [Gill et al. (2009)](https://doi.org/10.1098/rspb.2008.1142). Track summaries use reported values from Table 1 and endpoint information in the text. Natural Earth supplied public-domain land outlines. The new flight drawing used [Tony Whitehead and Noel Knight’s photographs](https://www.nzbirdsonline.org.nz/species/bar-tailed-godwit) for anatomical reference. Photographs remain with their owners.
 - [Agol et al. (2021)](https://doi.org/10.3847/PSJ/abd022). Fitted quantities and uncertainties from Tables 5 and 6 are reorganized by planet and plotted in original panels under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+## Cell, Nature and Science comparisons
+
+The [panel comparisons](examples/cns/papers/README.md) contain cropped excerpts of the original PDFs, table extracts and AI-assisted replots. These materials retain [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution. Each source link gives the full authorship. Keep that credit, license and the description of changes with any copy.
+
+- [Hansen et al., Cell (2026), Fig. 3C](https://doi.org/10.1016/j.cell.2026.06.016). Ten printed error rates are paired by assembly.
+- [Kosakamoto et al., Nature (2026), Fig. 1d,e](https://doi.org/10.1038/s41586-026-11031-3). © The Author(s) 2026. All 180 source weights are plotted with recomputed means and standard errors.
+- [Cook et al., Science (2025), Fig. 6D](https://doi.org/10.1126/science.adx2143). Data S7 is grouped by adjacency conservation and the authors’ classifications.
+
 ## Data and drawings
 
 | Material | Source and terms | Changes |

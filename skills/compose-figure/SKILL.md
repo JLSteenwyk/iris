@@ -5,6 +5,8 @@ description: "Assemble or reflow one multipanel research figure at its actual pr
 
 # Compose a scientific figure
 
+For CNS-style layouts, put parallel measurements on the same physical row and reuse the corresponding record key. When a narrow placement breaks the row, repeat the row labels in each band. Compare one exception across both proofs. The main Iris skill includes a worked design in `references/cns.md` and a reflow renderer in `scripts/cns.py`.
+
 Define the reading order in verbs. A reader might locate a site, compare its distributions, then check the exception. Assign each action to a panel or a local drawing. Lead with the decisive comparison unless a definition is needed to read it.
 
 ## Let the margins explain the axes

@@ -6,14 +6,12 @@ import warnings
 from functools import lru_cache
 from pathlib import Path
 
-import numpy as np
+from color_metrics import palette
 from matplotlib import colors, font_manager, patches, rcParams
 from matplotlib import pyplot as plt
 from matplotlib.path import Path as VectorPath
 from matplotlib.textpath import TextToPath
 from pypubfigs import theme_simple
-
-from color_metrics import palette as palette
 
 PT = 72 / 25.4
 INK, MID, RULE = "#202020", "#444444", "#bbc2c5"
@@ -435,7 +433,12 @@ class Canvas:
     def heading(self, x, y, value, end, tag=True):
         if tag:
             require(len(self.panels) < 26, "Split the plate before adding another panel letter.")
-            letter = chr(97 + len(self.panels))
+            # A replot may retain a source panel's letter, e.g. d and e from Fig. 1.
+            letter = tag.lower() if isinstance(tag, str) else chr(97 + len(self.panels))
+            require(
+                len(letter) == 1 and "a" <= letter <= "z" and letter not in self.panels.lower(),
+                "Use a unique panel letter from A to Z.",
+            )
             if self.s.case == "upper":
                 letter = letter.upper()
             self.panels += letter

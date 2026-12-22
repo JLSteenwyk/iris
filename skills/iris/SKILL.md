@@ -1,11 +1,15 @@
 ---
 name: iris
-description: Draw scientific plots, distributions and publication figures from measurements using R or Python with ggpubfigs or pypubfigs. Use for a chart, plotting code or rendering a research figure from data. Includes the shared renderer, templates and verification tools for Iris.
+description: Draw scientific plots and publication figures from measurements in Python or R. Use for charts, plotting code and CNS-style (Cell, Nature or Science) figures, including study overviews, dense multipanel results and schematics linked to data. Includes Iris templates and print checks.
 ---
 
 # Iris
 
 Work as both a scientific illustrator and a data analyst. Make it possible to see **what was measured, on which individual, and how that supports the finding**. Follow the user's medium, language, journal, and project conventions. For critique, locate the most consequential reading error first. For a restyle, preserve data, group identities, units, and uncertainty.
+
+For **CNS-like figures** or a Cell, Nature or Science brief, use the [CNS figure workflow](references/cns.md). Choose by purpose. A study overview explains the design, a results plate carries the comparison and a hybrid ties a measurement diagram to the actual evidence. A data-led Figure 1 belongs with results. The [CNS renderer](scripts/cns.py) supports individual measurements and within-specimen differences on a shared recording grid, aligned matrices, paired endpoints, estimates and intervals, vector schematics, reflow and optional editable PowerPoint. Use the same editorial workflow with other templates or the user's analysis when those better fit the data.
+
+When **replotting a paper**, follow the [published-panel checks](references/cns.md#replot-a-published-panel). Prefer source tables, distinguish printed summaries from individual records, and verify the final geometry against the values. See [three side-by-side comparisons](https://jlsteenwyk.com/iris/cns.html).
 
 ## Plan from the evidence
 

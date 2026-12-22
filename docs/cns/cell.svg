@@ -1,0 +1,217 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" width="240.944882pt" height="170.07874pt" viewBox="0 0 240.944882 170.07874" version="1.1" role="img" aria-describedby="figure-description">
+ <desc id="figure-description">Only ONT/LC24 has more deletions than insertions, 3.5 versus 2.4 errors per megabase. Adapted from Hansen et al., Cell (2026), Fig. 3C, doi:10.1016/j.cell.2026.06.016. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).</desc><title>Within-alignment insertion and deletion rates against HG002v1.1 exclude alleles matching the alternate haplotype at heterozygous sites</title>
+ <metadata>
+  <rdf:RDF>
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+    <dc:title>Within-alignment insertion and deletion rates against HG002v1.1 exclude alleles matching the alternate haplotype at heterozygous sites</dc:title>
+    <dc:description>Only ONT/LC24 has more deletions than insertions, 3.5 versus 2.4 errors per megabase. Adapted from Hansen et al., Cell (2026), Fig. 3C, doi:10.1016/j.cell.2026.06.016. CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Iris</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 170.07874  L 240.944882 170.07874  L 240.944882 0  L 0 0  z " style="fill: #ffffff" />
+  </g>
+  <g id="axes_1">
+   <g id="panel-C">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="5.669291" y="13.067849" transform="rotate(-0 5.669291 13.067849)">C</text>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="19.84252" y="12.019256" transform="rotate(-0 19.84252 12.019256)">Indel discrepancies</text>
+   </g>
+   <g id="patch_2">
+    <path d="M 83.055118 25.795276  C 83.731699 25.795276 84.38066 26.064084 84.859076 26.542499  C 85.337491 27.020914 85.606299 27.669876 85.606299 28.346457  C 85.606299 29.023038 85.337491 29.671999 84.859076 30.150414  C 84.38066 30.628829 83.731699 30.897638 83.055118 30.897638  C 82.378537 30.897638 81.729576 30.628829 81.251161 30.150414  C 80.772746 29.671999 80.503937 29.023038 80.503937 28.346457  C 80.503937 27.669876 80.772746 27.020914 81.251161 26.542499  C 81.729576 26.064084 82.378537 25.795276 83.055118 25.795276  z " clip-path="url(#p7e0594567a)" style="fill: #004488; stroke: #004488; stroke-width: 0.58" />
+   </g>
+   <g id="text_2">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="90.141732" y="30.599457" transform="rotate(-0 90.141732 30.599457)">Insertion</text>
+   </g>
+   <g id="patch_3">
+    <path d="M 137.19685 30.897638  L 139.748031 25.795276  L 142.299213 30.897638  z " clip-path="url(#p7e0594567a)" style="fill: #bb5566; stroke: #bb5566; stroke-width: 0.58" />
+   </g>
+   <g id="text_3">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="146.834646" y="30.599457" transform="rotate(-0 146.834646 30.599457)">Deletion</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="5.669291" y="29.963457" transform="rotate(-0 5.669291 29.963457)">Assembly</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="53.858268" y="30.599457" transform="rotate(-0 53.858268 30.599457)">Year</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="189.92126" y="30.599457" transform="rotate(-0 189.92126 30.599457)">Ins</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="215.433071" y="30.599457" transform="rotate(-0 215.433071 30.599457)">Del</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="5.669291" y="48.962798" transform="rotate(-0 5.669291 48.962798)">Ash1v2</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #444444" x="69.448819" y="48.749189" transform="rotate(-0 69.448819 48.749189)">2020</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 169.524696 46.488189  L 144.734431 46.488189  " clip-path="url(#p7e0594567a)" style="fill: none; stroke: #444444; stroke-width: 0.8" />
+   </g>
+   <g id="observation-1">
+    <title>Ash1v2 · Ins · 20.1</title><path d="M 169.524696 44.220472  C 170.126101 44.220472 170.702956 44.459413 171.128214 44.884671  C 171.553471 45.309929 171.792412 45.886784 171.792412 46.488189  C 171.792412 47.089594 171.553471 47.666449 171.128214 48.091707  C 170.702956 48.516965 170.126101 48.755906 169.524696 48.755906  C 168.92329 48.755906 168.346436 48.516965 167.921178 48.091707  C 167.49592 47.666449 167.256979 47.089594 167.256979 46.488189  C 167.256979 45.886784 167.49592 45.309929 167.921178 44.884671  C 168.346436 44.459413 168.92329 44.220472 169.524696 44.220472  z " clip-path="url(#p7e0594567a)" style="fill: #004488; stroke: #004488; stroke-width: 0.58" />
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="201.259843" y="48.961158" transform="rotate(-0 201.259843 48.961158)">20.1</text>
+   </g>
+   <g id="observation-2">
+    <title>Ash1v2 · Del · 14.9</title><path d="M 142.466714 48.755906  L 144.734431 44.220472  L 147.002147 48.755906  z " clip-path="url(#p7e0594567a)" style="fill: #bb5566; stroke: #bb5566; stroke-width: 0.58" />
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="226.771654" y="48.961158" transform="rotate(-0 226.771654 48.961158)">14.9</text>
+   </g>
+   <g id="line2d_2">
+    <path d="M 5.669291 56.125984  L 235.275591 56.125984  " clip-path="url(#p7e0594567a)" style="fill: none; stroke: #e0e4e8; stroke-width: 0.5" />
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="5.669291" y="68.270655" transform="rotate(-0 5.669291 68.270655)">Hifiasm</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #444444" x="69.448819" y="68.02478" transform="rotate(-0 69.448819 68.02478)">2021</text>
+   </g>
+   <g id="line2d_3">
+    <path d="M 113.269864 65.76378  L 88.956335 65.76378  " clip-path="url(#p7e0594567a)" style="fill: none; stroke: #444444; stroke-width: 0.8" />
+   </g>
+   <g id="observation-3">
+    <title>Hifiasm · Ins · 8.3</title><path d="M 113.269864 63.496063  C 113.871269 63.496063 114.448124 63.735004 114.873382 64.160262  C 115.29864 64.58552 115.537581 65.162374 115.537581 65.76378  C 115.537581 66.365185 115.29864 66.942039 114.873382 67.367297  C 114.448124 67.792555 113.871269 68.031496 113.269864 68.031496  C 112.668459 68.031496 112.091604 67.792555 111.666346 67.367297  C 111.241088 66.942039 111.002147 66.365185 111.002147 65.76378  C 111.002147 65.162374 111.241088 64.58552 111.666346 64.160262  C 112.091604 63.735004 112.668459 63.496063 113.269864 63.496063  z " clip-path="url(#p7e0594567a)" style="fill: #004488; stroke: #004488; stroke-width: 0.58" />
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="201.259843" y="68.235108" transform="rotate(-0 201.259843 68.235108)">8.3</text>
+   </g>
+   <g id="observation-4">
+    <title>Hifiasm · Del · 3.2</title><path d="M 86.688618 68.031496  L 88.956335 63.496063  L 91.224052 68.031496  z " clip-path="url(#p7e0594567a)" style="fill: #bb5566; stroke: #bb5566; stroke-width: 0.58" />
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="226.771654" y="68.235108" transform="rotate(-0 226.771654 68.235108)">3.2</text>
+   </g>
+   <g id="line2d_4">
+    <path d="M 5.669291 75.401575  L 235.275591 75.401575  " clip-path="url(#p7e0594567a)" style="fill: none; stroke: #e0e4e8; stroke-width: 0.5" />
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="5.669291" y="87.544604" transform="rotate(-0 5.669291 87.544604)">HPRCv1</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #444444" x="69.448819" y="87.30037" transform="rotate(-0 69.448819 87.30037)">2022</text>
+   </g>
+   <g id="line2d_5">
+    <path d="M 92.293486 85.03937  L 82.282033 85.03937  " clip-path="url(#p7e0594567a)" style="fill: none; stroke: #444444; stroke-width: 0.8" />
+   </g>
+   <g id="observation-5">
+    <title>HPRCv1 · Ins · 3.9</title><path d="M 92.293486 82.771654  C 92.894891 82.771654 93.471746 83.010594 93.897004 83.435852  C 94.322262 83.86111 94.561203 84.437965 94.561203 85.03937  C 94.561203 85.640776 94.322262 86.21763 93.897004 86.642888  C 93.471746 87.068146 92.894891 87.307087 92.293486 87.307087  C 91.692081 87.307087 91.115226 87.068146 90.689968 86.642888  C 90.26471 86.21763 90.02577 85.640776 90.02577 85.03937  C 90.02577 84.437965 90.26471 83.86111 90.689968 83.435852  C 91.115226 83.010594 91.692081 82.771654 92.293486 82.771654  z " clip-path="url(#p7e0594567a)" style="fill: #004488; stroke: #004488; stroke-width: 0.58" />
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="201.259843" y="87.510698" transform="rotate(-0 201.259843 87.510698)">3.9</text>
+   </g>
+   <g id="observation-6">
+    <title>HPRCv1 · Del · 1.8</title><path d="M 80.014316 87.307087  L 82.282033 82.771654  L 84.549749 87.307087  z " clip-path="url(#p7e0594567a)" style="fill: #bb5566; stroke: #bb5566; stroke-width: 0.58" />
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="226.771654" y="87.512339" transform="rotate(-0 226.771654 87.512339)">1.8</text>
+   </g>
+   <g id="line2d_6">
+    <path d="M 5.669291 94.677165  L 235.275591 94.677165  " clip-path="url(#p7e0594567a)" style="fill: none; stroke: #e0e4e8; stroke-width: 0.5" />
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="5.669291" y="106.78957" transform="rotate(-0 5.669291 106.78957)">Verkko v1</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #444444" x="69.448819" y="106.574461" transform="rotate(-0 69.448819 106.574461)">2023</text>
+   </g>
+   <g id="line2d_7">
+    <path d="M 117.560487 104.314961  L 96.107373 104.314961  " clip-path="url(#p7e0594567a)" style="fill: none; stroke: #444444; stroke-width: 0.8" />
+   </g>
+   <g id="observation-7">
+    <title>Verkko v1 · Ins · 9.2</title><path d="M 117.560487 102.047244  C 118.161892 102.047244 118.738747 102.286185 119.164004 102.711443  C 119.589262 103.136701 119.828203 103.713555 119.828203 104.314961  C 119.828203 104.916366 119.589262 105.49322 119.164004 105.918478  C 118.738747 106.343736 118.161892 106.582677 117.560487 106.582677  C 116.959081 106.582677 116.382227 106.343736 115.956969 105.918478  C 115.531711 105.49322 115.29277 104.916366 115.29277 104.314961  C 115.29277 103.713555 115.531711 103.136701 115.956969 102.711443  C 116.382227 102.286185 116.959081 102.047244 117.560487 102.047244  z " clip-path="url(#p7e0594567a)" style="fill: #004488; stroke: #004488; stroke-width: 0.58" />
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="201.259843" y="106.787929" transform="rotate(-0 201.259843 106.787929)">9.2</text>
+   </g>
+   <g id="observation-8">
+    <title>Verkko v1 · Del · 4.7</title><path d="M 93.839656 106.582677  L 96.107373 102.047244  L 98.375089 106.582677  z " clip-path="url(#p7e0594567a)" style="fill: #bb5566; stroke: #bb5566; stroke-width: 0.58" />
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="226.771654" y="106.820195" transform="rotate(-0 226.771654 106.820195)">4.7</text>
+   </g>
+   <g id="line2d_8">
+    <path d="M 5.669291 113.952756  L 235.275591 113.952756  " clip-path="url(#p7e0594567a)" style="fill: none; stroke: #e0e4e8; stroke-width: 0.5" />
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="5.669291" y="126.095786" transform="rotate(-0 5.669291 126.095786)">ONT/LC24</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #444444" x="69.448819" y="125.851551" transform="rotate(-0 69.448819 125.851551)">2024</text>
+   </g>
+   <g id="line2d_9">
+    <path d="M 85.142448 123.590551  L 90.386543 123.590551  " clip-path="url(#p7e0594567a)" style="fill: none; stroke: #444444; stroke-width: 0.8" />
+   </g>
+   <g id="observation-9">
+    <title>ONT/LC24 · Ins · 2.4</title><path d="M 85.142448 121.322835  C 85.743854 121.322835 86.320708 121.561776 86.745966 121.987033  C 87.171224 122.412291 87.410165 122.989146 87.410165 123.590551  C 87.410165 124.191957 87.171224 124.768811 86.745966 125.194069  C 86.320708 125.619327 85.743854 125.858268 85.142448 125.858268  C 84.541043 125.858268 83.964188 125.619327 83.53893 125.194069  C 83.113672 124.768811 82.874732 124.191957 82.874732 123.590551  C 82.874732 122.989146 83.113672 122.412291 83.53893 121.987033  C 83.964188 121.561776 84.541043 121.322835 85.142448 121.322835  z " clip-path="url(#p7e0594567a)" style="fill: #004488; stroke: #004488; stroke-width: 0.58" />
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="201.259843" y="126.106176" transform="rotate(-0 201.259843 126.106176)">2.4</text>
+   </g>
+   <g id="observation-10">
+    <title>ONT/LC24 · Del · 3.5</title><path d="M 88.118826 125.858268  L 90.386543 121.322835  L 92.654259 125.858268  z " clip-path="url(#p7e0594567a)" style="fill: #bb5566; stroke: #bb5566; stroke-width: 0.58" />
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="226.771654" y="126.06352" transform="rotate(-0 226.771654 126.06352)">3.5</text>
+   </g>
+   <g id="line2d_10">
+    <path d="M 73.700787 138.047244  L 178.582677 138.047244  " clip-path="url(#p7e0594567a)" style="fill: none; stroke: #202020; stroke-width: 0.65" />
+   </g>
+   <g id="line2d_11">
+    <path d="M 73.700787 138.047244  L 73.700787 140.88189  " clip-path="url(#p7e0594567a)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="text_28">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="73.700787" y="150.087772" transform="rotate(-0 73.700787 150.087772)">0</text>
+   </g>
+   <g id="line2d_12">
+    <path d="M 97.537581 138.047244  L 97.537581 140.88189  " clip-path="url(#p7e0594567a)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="text_29">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="97.537581" y="150.047272" transform="rotate(-0 97.537581 150.047272)">5</text>
+   </g>
+   <g id="line2d_13">
+    <path d="M 121.374374 138.047244  L 121.374374 140.88189  " clip-path="url(#p7e0594567a)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="text_30">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="121.374374" y="150.087772" transform="rotate(-0 121.374374 150.087772)">10</text>
+   </g>
+   <g id="line2d_14">
+    <path d="M 145.211167 138.047244  L 145.211167 140.88189  " clip-path="url(#p7e0594567a)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="text_31">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="145.211167" y="150.087772" transform="rotate(-0 145.211167 150.087772)">15</text>
+   </g>
+   <g id="line2d_15">
+    <path d="M 169.04796 138.047244  L 169.04796 140.88189  " clip-path="url(#p7e0594567a)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="text_32">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="169.04796" y="150.087772" transform="rotate(-0 169.04796 150.087772)">20</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="126.141732" y="163.626861" transform="rotate(-0 126.141732 163.626861)">Errors per megabase</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7e0594567a">
+   <rect x="0" y="0" width="240.944882" height="170.07874" />
+  </clipPath>
+ </defs>
+</svg>

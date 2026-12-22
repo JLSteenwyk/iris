@@ -102,7 +102,7 @@ def save_rows(path, rows):
     if not rows:
         return
     with path.open("w", encoding="utf-8", newline="") as stream:
-        w = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        w = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
@@ -287,11 +287,13 @@ def save(result, out):
         if len(parts) > 1 and parts[0] in ("Simulated example", "Schematic illustrations")
         else parts[0]
     )
-    desc = alt
+    desc = " ".join(filter(None, [alt, assets.get("attribution")]))
     for ext in ("pdf", "svg", "png"):
         meta = {"Title": title, "Creator": "Iris"}
         if ext == "svg":
             meta.update({"Description": desc, "Date": None})
+        if ext == "png" and assets.get("attribution"):
+            meta["Description"] = desc
         if ext == "pdf":
             meta.update({"CreationDate": None, "Subject": desc})
         p.fig.savefig(out / f"figure.{ext}", dpi=300, metadata=meta)

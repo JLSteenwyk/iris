@@ -1,0 +1,11 @@
+{
+  "source": "Illustrative teaching example",
+  "overview": "Leaf development",
+  "concept": "Schematic stages of leaf expansion, without a time or size scale.",
+  "arrows": true,
+  "stages": [
+    {"drawing": "bud", "label": "Bud"},
+    {"drawing": "opening", "label": "Opening"},
+    {"drawing": "expanded", "label": "Expanded"}
+  ]
+}

@@ -29,7 +29,7 @@ async function settle(page) {
 
 async function layout(page, audit) {
   const marks = page.locator('header img, footer img.emblem');
-  const explorer = page.url().endsWith('/joint.html');
+  const explorer = /\/(joint|flowers)\.html$/.test(page.url());
   assert.equal(await marks.count(), explorer ? 1 : 2);
   await marks.evaluateAll(async (imgs) => {
     for (const img of imgs) {
@@ -505,6 +505,53 @@ async function checkTools(page, audit) {
 }
 
 
+async function checkCNS(page, audit) {
+  await page.goto(base + 'cns.html');
+  await settle(page);
+  await layout(page, audit);
+  for (const name of ['cell', 'nature', 'science']) {
+    const study = page.locator('#' + name);
+    const pair = study.locator('.enlarge');
+    assert.equal(await pair.count(), 2);
+    assert.equal(await study.locator('a[download]').count(), 5);
+    await page.locator('.cns-jump a[href="#' + name + '"]').click();
+    const [a, b] = await pair.evaluateAll((links) =>
+      links.map((link) => link.getBoundingClientRect().toJSON()),
+    );
+    if (page.viewportSize().width > 670) assert(a.right <= b.left && a.top === b.top);
+    else assert(a.bottom <= b.top);
+    for (const link of await pair.all()) {
+      await link.click();
+      assert(await page.locator('#viewer').isVisible());
+      await page.locator('[data-size="large"]').click();
+      const url = await page.locator('#proof-image').evaluate(async (img) => {
+        await img.decode();
+        return img.src;
+      });
+      assert.equal(url, await link.evaluate((node) => node.href));
+      await page.keyboard.press('Escape');
+      await page.locator('#viewer').waitFor({ state: 'hidden' });
+    }
+  }
+  await page.locator('#flowers .textlink').click();
+  await page.waitForURL(base + 'flowers.html');
+  await layout(page, audit);
+  assert.equal(await page.locator('#record option').count(), 150);
+  const select = page.locator('#record');
+  await select.selectOption({ index: 65 });
+  const id = await select.inputValue();
+  for (const width of ['183 mm', '89 mm']) {
+    await page.getByRole('button', { name: width, exact: true }).click();
+    await page.locator('#plot').evaluate((img) => img.decode());
+    assert.equal(await page.locator('#follow').inputValue(), id);
+    assert.equal(await select.inputValue(), id);
+    assert.equal(await page.locator('#rings .ring').count(), 3);
+  }
+  await page.locator('#next').click();
+  assert.notEqual(await select.inputValue(), id);
+}
+
+
 async function run() {
   const browser = await chromium.launch({ headless: true });
   try {
@@ -532,6 +579,7 @@ async function run() {
           errors.push('Outbound request ' + r.url());
       });
       const audit = width === 1440;
+      await checkCNS(page, audit);
       await checkStudies(page, audit);
       await checkTools(page, audit);
       await catalog(page);

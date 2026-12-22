@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from argparse import Namespace
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -14,7 +15,12 @@ IRIS = ROOT / "examples/scientific-plotting/iris"
 JOINT = ROOT / "skills/iris/templates/joint"
 sys.path.insert(0, str(JOINT))
 import plate
-import verify
+
+# The publication gallery also imports a standalone module named verify.
+# Keep the joint plot reader local when both suites run in the same process.
+_spec = spec_from_file_location("joint_verify", JOINT / "verify.py")
+verify = module_from_spec(_spec)
+_spec.loader.exec_module(verify)
 
 CSV = JOINT / "iris.csv"
 SETTINGS = JOINT / "iris.json"

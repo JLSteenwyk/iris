@@ -36,22 +36,28 @@ async function cover() {
       if (document.fonts.status !== 'loaded' || [...document.fonts].some((f) => f.status === 'error'))
         throw new Error('Cover font failed to load');
     });
-    await page.screenshot({ path: path.join(docs, 'images', 'cover.png') });
+    const cnsOnly = process.argv.includes('--cns');
+    if (!cnsOnly) await page.screenshot({ path: path.join(docs, 'images', 'cover.png') });
     const pages = await page.locator('.case-link, .paper-card, #about .textlink, #workbench a[href$=".html"]').evaluateAll((links) =>
       links.map((a) => a.href),
     );
-    for (const url of pages) {
+    const cns = pathToFileURL(path.join(docs, 'cns.html')).href;
+    for (const url of cnsOnly ? [cns] : [...pages, cns]) {
       await page.goto(url);
       const output = await page.evaluate(async () => {
         const brand = document.querySelector('.brand');
-        const heading = document.querySelector('.heading h1, .paper-opening h1');
+        const heading = document.querySelector('.heading h1, .paper-opening h1, .cns-opening h1');
         const atlas = document.querySelector('.atlas-grid');
         const measure = document.querySelector('.measure-example');
         const question = document.querySelector('.reason h2, .paper-opening h2') || document.createElement('h2');
         if (atlas) question.textContent = 'Compare 11 layouts at one and two columns.';
         if (measure) question.textContent = 'What happens to labels and resolution at print size?';
-        const caption = document.querySelector('.reason .eyebrow, .paper-opening .eyebrow, .atlas-heading .eyebrow, .measure-heading .eyebrow');
-        const proof = document.querySelector('.view:not([hidden]) img, #figure #img, .proof-pair figure:last-child img');
+        const caption = document.querySelector('.reason .eyebrow, .paper-opening .eyebrow, .atlas-heading .eyebrow, .measure-heading .eyebrow, .cns-opening .eyebrow');
+        const proof = document.querySelector('.view:not([hidden]) img, #figure #img, .proof-pair figure:last-child img, #cell .cns-pane:last-child img');
+        if (document.querySelector('.cns-opening')) {
+          question.textContent = 'Compare original figures from Cell, Nature and Science with Iris redraws.';
+          caption.textContent = 'Hansen et al. · Cell 3C · CC BY 4.0';
+        }
         const text = document.createElement('section');
         text.append(brand, heading, question, caption);
         document.body.replaceChildren(text, proof);

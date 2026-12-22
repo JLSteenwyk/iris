@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass
 
+from cns_gallery import PAPERS as COMPARISONS
+
 # The corresponding transformations and licenses are documented in CREDITS.md.
 MAIZE = (
     "Darwin (1876), table XCVII",
@@ -14,6 +16,7 @@ PENGUINS = (
     ("Gorman et al. (2014)", "https://doi.org/10.1371/journal.pone.0090081"),
 )
 SOURCES = {
+    "cns": tuple(p.citation for p in COMPARISONS) + (FLOWERS,),
     "iris": (MAIZE,),
     "show-individuals": (FLOWERS,),
     "figure-series": (LEAVES,),

@@ -1,0 +1,1 @@
+786 of 2,219 neuron pairs are adjacent in all 11 datasets. At two datasets 34 are P. pacificus specific, and at nine 109 are C. elegans specific.

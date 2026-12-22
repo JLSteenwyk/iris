@@ -130,8 +130,8 @@ def studies_section(pages, img):
 <p>{escape(study.result)}</p><small>{escape(study.paper)}</small></a>""")
     return f"""<section id="studies" aria-labelledby="studies-title">
 <span class="eyebrow kicker">Published data</span>
-<h2 id="studies-title">Three papers, redrawn with Iris</h2>
-<p>Choose a figure to trace individual measurements, read the paper or download the data.</p>
+<h2 id="studies-title">Yeasts, godwits and distant planets</h2>
+<p>Trace individual measurements, read the papers or <a href="cns.html">compare original panels with Iris redraws</a>.</p>
 <div class="paper-grid">{"".join(items)}</div>
 <div class="paper-links">{downloads()}</div></section>"""
 

@@ -1,0 +1,19 @@
+{
+  "source": "R. Fisher (1936), UCI Iris, doi:10.24432/C56C76, CC BY 4.0. Corrected measurements with row IDs and standardized species names.",
+  "id": "id",
+  "question": "Is the sepal longer in every flower?",
+  "paired_profile": {
+    "group": "species",
+    "groups": ["Iris setosa", "Iris versicolor", "Iris virginica"],
+    "italic": true,
+    "fields": ["sepal_length_cm", "petal_length_cm"],
+    "labels": ["Sepal", "Petal"],
+    "measure": "Length",
+    "unit": "cm",
+    "limits": [0.6, 8.1],
+    "difference_limits": [-0.2, 4.8],
+    "step": 0.1,
+    "focus": "closest"
+  },
+  "iris_widths": ["sepal_width_cm", "petal_width_cm"]
+}

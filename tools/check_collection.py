@@ -200,6 +200,16 @@ def links():
         check(len(page.ids) == len(set(page.ids)), f"Duplicate IDs on {path.name}")
         if path == DOCS / "vision/index.html":
             check({"revision"} <= set(page.ids), "Missing color vision comparison.")
+        elif path.name == "flowers.html":
+            reader = (ROOT / "examples/cns/flowers.html").read_text(encoding="utf-8")
+            check(
+                {"record", "follow", "widths", "plot", "values", "next"} <= set(page.ids)
+                and path.read_text(encoding="utf-8") == publish_viewer("flowers.html", reader),
+                "Refresh the paired flower reader.",
+            )
+        elif path.name == "cns.html":
+            check({"cell", "nature", "science", "flowers", "prompt"} <= set(page.ids),
+                  "Missing CNS comparison or prompt.")
         elif path.name == "joint.html":
             study = ROOT / "examples/scientific-plotting/iris/joint"
             check(

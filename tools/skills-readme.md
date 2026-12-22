@@ -2,6 +2,8 @@
 
 This compact edition contains the complete set of skills, including the rendering and review scripts, starter data and plugin manifests. The [illustrated gallery](https://jlsteenwyk.com/iris/) has a worked example for each skill. For offline examples, tests and editable projects, use the [full release kit](https://github.com/JLSteenwyk/iris/releases/latest).
 
+The [Iris CNS workflow](skills/iris/references/cns.md) covers graphical overviews, dense results and illustrations tied to measurements. [Compare three published panels with Iris redraws](https://jlsteenwyk.com/iris/cns.html) and download the data or editable slides.
+
 ## Use the skills in a project
 
 Extract the archive. Choose one way to install the skills. For direct installs, start with `/iris` in Claude Code, `$iris` in Codex or “Use the iris skill” in [OpenCode](https://opencode.ai/docs/skills/).
