@@ -9,6 +9,8 @@ Identify the independent unit before choosing marks. Record the keys for each le
 
 ## Trace both coordinates
 
+With the main Iris skill, consult its `references/memory.md` before styling. Use the `paired` trigger for endpoints, `nested` for observations within a paired unit and `time` for trajectories. Resolve matching and missingness from the data independently.
+
 For a joint plot preserve every ID at each occupied position and at each marginal bin. Count complete rows in both margins. Distinguish zero, missing and excluded records. Carry a selected **set** of IDs through a second pair of measurements. Recompute where they coincide, including unrelated rows sharing a second position. Never transfer pixel coordinates between variables.
 
 Offer a readable row index alongside any interactive view. A point should reveal its members, a bar should reveal all rows at that value and a row should recover its marks. Provide an alternative to hover. In the full collection run `python templates/joint/plate.py --out trial` inside `iris`. In `trial/index.html` select 102. Changing from lengths to widths separates 115 while 143 remains tied to 102.

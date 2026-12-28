@@ -88,6 +88,9 @@ def main():
             in {
                 ".html",
                 ".webp",
+                ".mp4",
+                ".vtt",
+                ".jpg",
                 ".png",
                 ".js",
                 ".css",

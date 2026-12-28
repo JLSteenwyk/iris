@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "purpose": "Fixed, simulated choices. No human outcomes.",
+  "lessons": [
+    ["paired", "lines=light", "labels=direct", "--reason", "fewer-lookups"],
+    ["distribution", "box=right", "--reason", "hierarchy"]
+  ],
+  "tests": {
+    "maize": {"labels": "direct", "lines": "light"},
+    "nested": {"labels": "key", "lines": "light"},
+    "flies": {"box": "right"},
+    "timeline": {},
+    "flowers": {},
+    "planets": {}
+  },
+  "qualification": "The nested study deliberately favors a key without telling Iris. Empty targets are transfer controls. Count an incorrect setting as one simulated edit."
+}

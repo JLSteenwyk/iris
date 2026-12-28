@@ -22,7 +22,7 @@ from canvas import (
 )
 
 FIELDS = ("group", "id", "value")
-OPTIONS = ("measure", "label", "unit", "groups", "palette")
+OPTIONS = ("measure", "label", "unit", "groups", "group_label", "palette")
 
 
 def demo(n=20, seed=1):
@@ -146,16 +146,20 @@ def render(style, rows, opt, assets):
     ]
     top = 4
     foot = 7 + max(len(t.splitlines()) for t in labels) * 3.85
+    # The meaning of a grouping variable belongs to the data recipe. Moving
+    # the box or changing a preference must never change a scientific label.
+    group_label = label(opt["group_label"]) if "group_label" in opt else None
+    group_space = 5 if group_label else 0
     h, plans, combined = pack(
         [values[g] for g in groups],
         (a, b),
         available,
         d,
         widths,
-        min(145, style.max_height - top - foot - 3),
+        min(145, style.max_height - top - foot - group_space - 3),
     )
     y = scale(a, b, top + h, top)
-    p = Canvas(style, top + h + foot - 0.6)
+    p = Canvas(style, top + h + foot + group_space - 0.6)
     p.rule(x0, top, x0, top + h, INK)
     p.rule(x0, top + h, style.width - 1, top + h, INK)
     p.text(3.1, top + h / 2, title, rotation=90, span=h)
@@ -182,6 +186,10 @@ def render(style, rows, opt, assets):
         box = 4.5
         occupied = box + 1.65 + cell * (1 + max(slots))
         u = left + (width - occupied) / 2
+        points = u + box + 1.65
+        if (assets or {}).get("appearance", {}).get("box") == "right":
+            points = u
+            u += occupied - box
         center = u + box / 2
         vector = [v for _, v in values[g]]
         q1, median, q3 = np.quantile(vector, [0.25, 0.5, 0.75])
@@ -193,7 +201,7 @@ def render(style, rows, opt, assets):
             p.box(u, y(q3), box, y(q1) - y(q3), tint(col, 0.46), INK, 0.6)
         p.rule(u, y(median), u + box, y(median), INK, 1)
         for slot, (ids, v) in zip(slots, items, strict=True):
-            x = u + box + 1.65 + cell * (slot + 0.5)
+            x = points + cell * (slot + 0.5)
             gid = p.record(g, x, y(v), v, "observations", members=ids)
             if len(ids) == 1:
                 if shape == "circle":
@@ -217,8 +225,11 @@ def render(style, rows, opt, assets):
         p.text(left + width / 2, top + h + foot - 3.7, f"n = {len(vector)}", style.small)
         left += width
         summaries.append(f"{named[i]} has a median of {num(median, 4)} (n = {len(vector)})")
+    if group_label:
+        p.text(x0 + available / 2, top + h + foot + 1.3, group_label, span=available)
+    grouping = f" ({group_label})" if group_label else ""
     caption = (
-        f"{title} by group. The boxes span the first and third quartiles with medians marked. Whiskers reach the most extreme values within 1.5 interquartile ranges. Horizontal offsets separate observations. "
+        f"{title} by group{grouping}. The boxes span the first and third quartiles with medians marked. Whiskers reach the most extreme values within 1.5 interquartile ranges. Horizontal offsets separate observations. "
         + ("Multipliers give counts at exactly equal values. " if combined else "")
         + f"The plot includes {len(xs)} of {len(rows)} observations after excluding missing values."
     )
@@ -226,6 +237,7 @@ def render(style, rows, opt, assets):
         p,
         caption,
         f"{title}. "
+        + (f"{group_label}. " if group_label else "")
         + ". ".join(summaries)
         + "."
         + (f" Missing values excluded, {absent}." if absent else ""),

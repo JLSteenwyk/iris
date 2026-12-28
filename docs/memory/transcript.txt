@@ -1,0 +1,21 @@
+Teach Iris once
+
+00:00   An engraved blue iris opens beside a scatterplot. A light instrumental begins. The title reads “Iris Memory. Teach Iris once.”
+
+00:07   Which leaf got shorter? The key identifies blue circles as early visits and red triangles as late visits. Six simulated saplings have 11 measurements. One row, S3, is outlined.
+
+00:12   “Label the groups directly. Lighten the lines.” Names appear beside the marks. A magnified detail shows S3 shortening from 15 to 11 mm. S4 stays at 13 mm, and S5 has no second measurement.
+
+00:17   “Remember this for paired plots.” Iris saves both preferences in a personal profile on this device.
+
+00:22   A new session begins with “Plot Darwin’s maize data.” There are no style instructions.
+
+00:25   Four panels show the study design, 15 paired differences in four pots, mean heights, and the observed range of differences.
+
+00:30   Panel c shows the mean height in centimetres for each group within each pot. Only in pot I is the crossed mean lower than the self-fertilised mean. “Why these labels?” Iris explains that the researcher saved direct labels and light lines for paired plots.
+
+00:35   “Use a key just this once.” A shared key replaces the endpoint labels. The lines remain light. Direct labels return in the next figure.
+
+00:41   “Forget both preferences.” New plots return to a shared key and standard lines. Frozen figures retain their saved appearance.
+
+00:45   The iris returns. “Remember this.” Claude Code, Codex and OpenCode appear. The music ends.

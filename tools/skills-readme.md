@@ -16,6 +16,12 @@ Start a new session after installation. Try this request with a measurement file
 
 > Use the iris skill to show the paired observations in measurements.csv at 89 mm. Identify missing pairs. Include a schematic of the measurement if the protocol supports it. Return the editable source, a vector proof, a caption and alt text.
 
+## Iris Memory
+
+[Watch the 48-second demo](https://jlsteenwyk.com/iris/memory.html) · [Compare paired plots](https://jlsteenwyk.com/iris/atlas.html#memory)
+
+Ask Iris to remember an approved convention for paired measurements or to explain its current choices. The main skill includes [memory controls](skills/iris/references/memory.md) and [reference and sharing tools](skills/iris/references/memory-gallery.md). Use the same absolute `IRIS_MEMORY_DIR` across clients to share a private profile. Leave that directory outside this package. A standalone specialist can draft a guide using your project files.
+
 ## Try a simulated figure
 
 In this extracted directory with an active Python 3.12 or newer virtual environment and a new output folder, run

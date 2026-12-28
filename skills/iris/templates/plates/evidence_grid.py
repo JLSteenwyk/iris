@@ -48,7 +48,7 @@ def prepare(panel, rows):
         | {
             "interval": {"interval", "reference", "show_values"},
             "point": {"reference", "show_values"},
-            "paired": {"labels"},
+            "paired": {"labels", "show_complete"},
             "matrix": {"labels", "center"},
         }[kind],
         "panel",
@@ -71,6 +71,7 @@ def prepare(panel, rows):
         type(panel.get("show_values", False)) is bool,
         "show_values must be true or false.",
     )
+    require(type(panel.get("show_complete", False)) is bool, "show_complete must be true or false.")
     digits = panel.get("digits", 1)
     require(type(digits) is int and 0 <= digits <= 6, "Use 0–6 digits.")
     series = []
@@ -334,16 +335,34 @@ def matrix(p, panel, values, keys, x, end, top, ys, step):
     p.text((x + end) / 2, base + 9.4, panel["unit"], span=end - x)
 
 
-def estimates(p, panel, values, keys, x, end, top, ys, step):
+def estimates(p, panel, values, keys, x, end, top, ys, step, choices):
     kind = panel["kind"]
     start, stop = x + 3, end - 3
+    lo, hi = map(float, panel["limits"])
+    direct = kind == "paired" and choices.get("labels") == "direct"
+    if direct:
+        # Preserve the exact axis when the data already leave room for names.
+        # Otherwise inset symmetrically. Never nudge an individual endpoint.
+        margin = (
+            max(p.s.extent(name, p.s.small) for name in panel["labels"]) + p.s.min_dot / 2 + 1.15
+        )
+        check_x = scale(lo, hi, start, stop)
+        if any(
+            not x + margin <= check_x(v) <= end - margin
+            for vs in values
+            for v in vs
+            if v is not None
+        ):
+            start, stop = x + margin, end - margin
+        require(
+            stop - start >= 17, "Direct labels need more space. Widen the plate or use labels=key."
+        )
     if panel.get("show_values"):
         words = ["—" if row[0] is None else formatted(row[0], panel) for row in values]
         stop -= max(p.s.extent(word, p.s.small) for word in words) + 1.3
         require(stop - start >= 17, "Widen the panel or omit the direct value column.")
         for y, word in zip(ys, words, strict=True):
             p.text(end, y, word, p.s.small, "right")
-    lo, hi = map(float, panel["limits"])
     project = scale(lo, hi, start, stop)
     yaxis = ys[-1] + step / 2 + 1
     if kind == "paired":
@@ -352,11 +371,25 @@ def estimates(p, panel, values, keys, x, end, top, ys, step):
             "Use distinct symbol shapes for paired endpoints.",
         )
         a, b = panel["labels"]
-        right = p.key(start, top + 6, "first", a)
-        require(
-            p.key(right + 1.4, top + 6, "second", b) <= end + 2,
-            "Shorten paired labels or widen the panel.",
-        )
+        right = x
+        if not direct:
+            right = p.key(start, top + 6, "first", a)
+            right = p.key(right + 1.4, top + 6, "second", b)
+            require(
+                right <= end + 2,
+                "Shorten paired labels or widen the panel.",
+            )
+        if panel.get("show_complete"):
+            count = sum(None not in vs for vs in values)
+            p.text(
+                end,
+                top + 6,
+                f"{count} of {len(values)} complete",
+                p.s.small,
+                "right",
+                c=MID,
+                span=end - right,
+            )
     elif kind == "interval":
         p.text(x, top + 6, panel["interval"], p.s.small, "left", c=MID, span=end - x)
     if "reference" in panel:
@@ -388,7 +421,16 @@ def estimates(p, panel, values, keys, x, end, top, ys, step):
         if kind == "paired" and None not in vs:
             if abs(project(vs[0]) - project(vs[1])) < p.s.min_dot + 0.5:
                 offset = (p.s.min_dot + 0.4) / 2
-            p.rule(project(vs[0]), y - offset, project(vs[1]), y + offset, MID, 0.67)
+            light = choices.get("lines") == "light"
+            p.rule(
+                project(vs[0]),
+                y - offset,
+                project(vs[1]),
+                y + offset,
+                "#767676" if light else MID,
+                0.55 if light else 0.67,
+                gid=f"pair-{p.panels[-1]}-{i + 1}",
+            )
         for j, v in enumerate(vs if kind == "paired" else vs[:1]):
             if v is None:
                 continue
@@ -397,12 +439,38 @@ def estimates(p, panel, values, keys, x, end, top, ys, step):
             extra = {"lower": vs[1], "upper": vs[2]} if kind == "interval" else {}
             gid = mark(p, key, panel["fields"][j], v, project(v), yy, **extra)
             p.dot(project(v), yy, p.s.min_dot + 0.08, color, shape, gid=gid)
+            if direct:
+                left = vs[1 - j] is None or v < vs[1 - j] or (vs[0] == vs[1] and j == 0)
+                gap = p.s.min_dot / 2 + 0.95
+                p.text(
+                    project(v) + (-gap if left else gap),
+                    yy,
+                    panel["labels"][j],
+                    p.s.small,
+                    "right" if left else "left",
+                    gid=f"direct-{gid}",
+                )
     p.axis(start, stop, yaxis, (lo, hi), panel["unit"])
 
 
-def bands(style, row_w, panels):
+def bands(style, row_w, panels, choices=None):
     """Pack consecutive panels without changing type or clipping the evidence."""
     available = style.width - 4 - row_w
+    direct = (choices or {}).get("labels") == "direct"
+
+    def space(panel):
+        return 25 + 2 * max(style.extent(s, style.small) for s in panel["labels"])
+
+    if direct:
+        # Keep other panels and axes in their original positions whenever the
+        # ordinary layout already has room for the endpoint names.
+        standard = list(bands(style, row_w, panels))
+        if all(
+            panels[j]["kind"] != "paired" or end - x >= space(panels[j])
+            for j, x, end, _ in standard
+        ):
+            yield from standard
+            return
     widths = []
     for panel in panels:
         needed = style.extent(panel["title"], bold=True) + 6
@@ -413,6 +481,8 @@ def bands(style, row_w, panels):
             needed = max(
                 needed, sum(style.extent(s, style.small) for s in panel["labels"]) + 11
             )
+            if direct:
+                needed = max(needed, space(panel))
         elif kind == "interval":
             needed = max(needed, style.extent(panel["interval"], style.small) + 1)
         widths.append(max(needed, 32, style.extent(panel["unit"]) + 1))
@@ -436,7 +506,7 @@ def bands(style, row_w, panels):
             x += widths[j] + gap + 5
 
 
-def render(style, cfg, rows, role):
+def render(style, cfg, rows, role, choices=None):
     overview_on = role != "results"
     panels = cfg.get("panels", []) if role != "overview" else []
     if overview_on:
@@ -451,7 +521,7 @@ def render(style, cfg, rows, role):
         keys = [label(r[cfg["id"]]) for r in rows]
         series = [prepare(panel, rows) for panel in panels]
         row_w = max(style.extent(k, style.small, True) for k in [*keys, cfg["id"]]) + 3
-        plan = list(bands(style, row_w, panels))
+        plan = list(bands(style, row_w, panels, choices))
     else:
         plan = []
     y = 0
@@ -484,8 +554,10 @@ def render(style, cfg, rows, role):
             for key, cy in zip(keys, ys, strict=True):
                 p.text(2, cy, key, style.small, "left", True)
         p.heading(x, top, panel["title"], end)
-        draw = matrix if panel["kind"] == "matrix" else estimates
-        draw(p, panel, series[j], keys, x, end, top, ys, step)
+        if panel["kind"] == "matrix":
+            matrix(p, panel, series[j], keys, x, end, top, ys, step)
+        else:
+            estimates(p, panel, series[j], keys, x, end, top, ys, step, choices or {})
     p.check()
     check_guides(p)
     return p

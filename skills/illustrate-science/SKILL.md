@@ -9,6 +9,8 @@ Start with the view a reader needs. A face-on drawing can expose the positions o
 
 ## Check the view before drawing
 
+When the main Iris skill is present, `python ../iris/scripts/memory.py explain illustration` retrieves approved detail placement and leader conventions. Check them against the actual specimen, pose and space. Apply them in the editable drawing, then record compatible choices with the project. Anatomical corrections require fresh evidence even when the layout is familiar.
+
 For a recognizable specimen, species or structure, inspect the actual images before committing to the outline. Use supplied originals first. When the anatomy or pose is uncertain and external research is permitted, find a clearly attributed image of the same subject in the same view. Consult another image, anatomical plate or primary source for the disputed junction. A search snippet or caption alone cannot establish the shape. When references are unavailable, use a simpler supported schematic and say which detail remains uncertain.
 
 Follow the [reference and proof workflow](references/pose-review.md) for unfamiliar anatomy, a disputed feature or a detailed reconstruction. Record subject, view, pose, source credit and the specific decision each view supports. Use one image for a coherent pose. A second view can explain a hidden attachment. Do not import its projected proportions. Draw original geometry. Keep third-party images outside the deliverable unless reuse is authorized.

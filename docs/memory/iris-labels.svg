@@ -1,0 +1,196 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" width="252.283465pt" height="177.165354pt" viewBox="0 0 252.283465 177.165354" version="1.1" role="img" aria-describedby="figure-description">
+ <desc id="figure-description">Simulated example. Five complete pairs. Three leaves grew longer. S3 shortened, S4 held at 13 mm and S5 has no second measurement. Iris teaching dataset, six simulated saplings.</desc><title>One leaf per sapling at two visits</title>
+ <metadata>
+  <rdf:RDF>
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+    <dc:title>One leaf per sapling at two visits</dc:title>
+    <dc:description>Simulated example. Five complete pairs. Three leaves grew longer. S3 shortened, S4 held at 13 mm and S5 has no second measurement. Iris teaching dataset, six simulated saplings.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Iris</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 177.165354  L 252.283465 177.165354  L 252.283465 0  L 0 0  z " style="fill: #ffffff" />
+  </g>
+  <g id="axes_1">
+   <g id="row-keys-1">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="5.669291" y="30.002457" transform="rotate(-0 5.669291 30.002457)">Sapling</text>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="5.669291" y="49.981913" transform="rotate(-0 5.669291 49.981913)">S1</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="5.669291" y="67.698449" transform="rotate(-0 5.669291 67.698449)">S2</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="5.669291" y="85.414984" transform="rotate(-0 5.669291 85.414984)">S3</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="5.669291" y="103.13152" transform="rotate(-0 5.669291 103.13152)">S4</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="5.669291" y="120.848055" transform="rotate(-0 5.669291 120.848055)">S5</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="5.669291" y="138.564591" transform="rotate(-0 5.669291 138.564591)">S6</text>
+   </g>
+   <g id="panel-a">
+    <text style="font-weight: 700; font-size: 8px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="37.284228" y="13.412958" transform="rotate(-0 37.284228 13.412958)">a</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="51.457457" y="13.149833" transform="rotate(-0 51.457457 13.149833)">Leaf length at two visits</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #444444" x="246.614173" y="30.039957" transform="rotate(-0 246.614173 30.039957)">5 of 6 complete</text>
+   </g>
+   <g id="pair-a-1">
+    <path d="M 109.895522 47.692913  L 206.056558 47.692913  " clip-path="url(#pba827d604e)" style="fill: none; stroke: #444444; stroke-width: 0.67" />
+   </g>
+   <g id="observation-1">
+    <title>S1 · first · 12.0</title><path d="M 109.895522 45.028346  C 110.602174 45.028346 111.279978 45.309102 111.779656 45.80878  C 112.279334 46.308458 112.560089 46.986262 112.560089 47.692913  C 112.560089 48.399565 112.279334 49.077369 111.779656 49.577047  C 111.279978 50.076725 110.602174 50.35748 109.895522 50.35748  C 109.188871 50.35748 108.511067 50.076725 108.011389 49.577047  C 107.511711 49.077369 107.230955 48.399565 107.230955 47.692913  C 107.230955 46.986262 107.511711 46.308458 108.011389 45.80878  C 108.511067 45.309102 109.188871 45.028346 109.895522 45.028346  z " clip-path="url(#pba827d604e)" style="fill: #004488; stroke: #004488; stroke-width: 0.58" />
+   </g>
+   <g id="direct-observation-1">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="104.651428" y="49.309913" transform="rotate(-0 104.651428 49.309913)">Early</text>
+   </g>
+   <g id="observation-2">
+    <title>S1 · second · 18.0</title><path d="M 203.391991 50.35748  L 206.056558 45.028346  L 208.721125 50.35748  z " clip-path="url(#pba827d604e)" style="fill: #bb5566; stroke: #bb5566; stroke-width: 0.58" />
+   </g>
+   <g id="direct-observation-2">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="211.300652" y="49.945913" transform="rotate(-0 211.300652 49.945913)">Late</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 45.788165 56.551181  L 238.110236 56.551181  " clip-path="url(#pba827d604e)" style="fill: none; stroke: #e2e4e6; stroke-width: 0.5" />
+   </g>
+   <g id="pair-a-2">
+    <path d="M 61.815005 65.409449  L 141.949201 65.409449  " clip-path="url(#pba827d604e)" style="fill: none; stroke: #444444; stroke-width: 0.67" />
+   </g>
+   <g id="observation-3">
+    <title>S2 · first · 9.0</title><path d="M 61.815005 62.744882  C 62.521656 62.744882 63.19946 63.025637 63.699138 63.525315  C 64.198816 64.024993 64.479572 64.702797 64.479572 65.409449  C 64.479572 66.1161 64.198816 66.793904 63.699138 67.293582  C 63.19946 67.79326 62.521656 68.074016 61.815005 68.074016  C 61.108353 68.074016 60.430549 67.79326 59.930871 67.293582  C 59.431193 66.793904 59.150438 66.1161 59.150438 65.409449  C 59.150438 64.702797 59.431193 64.024993 59.930871 63.525315  C 60.430549 63.025637 61.108353 62.744882 61.815005 62.744882  z " clip-path="url(#pba827d604e)" style="fill: #004488; stroke: #004488; stroke-width: 0.58" />
+   </g>
+   <g id="direct-observation-3">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="56.57091" y="67.026449" transform="rotate(-0 56.57091 67.026449)">Early</text>
+   </g>
+   <g id="observation-4">
+    <title>S2 · second · 14.0</title><path d="M 139.284634 68.074016  L 141.949201 62.744882  L 144.613768 68.074016  z " clip-path="url(#pba827d604e)" style="fill: #bb5566; stroke: #bb5566; stroke-width: 0.58" />
+   </g>
+   <g id="direct-observation-4">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="147.193295" y="67.662449" transform="rotate(-0 147.193295 67.662449)">Late</text>
+   </g>
+   <g id="line2d_2">
+    <path d="M 45.788165 74.267717  L 238.110236 74.267717  " clip-path="url(#pba827d604e)" style="fill: none; stroke: #e2e4e6; stroke-width: 0.5" />
+   </g>
+   <g id="pair-a-3">
+    <path d="M 157.97604 83.125984  L 93.868683 83.125984  " clip-path="url(#pba827d604e)" style="fill: none; stroke: #444444; stroke-width: 0.67" />
+   </g>
+   <g id="observation-5">
+    <title>S3 · first · 15.0</title><path d="M 157.97604 80.461417  C 158.682691 80.461417 159.360495 80.742173 159.860173 81.241851  C 160.359851 81.741529 160.640607 82.419333 160.640607 83.125984  C 160.640607 83.832636 160.359851 84.51044 159.860173 85.010118  C 159.360495 85.509796 158.682691 85.790551 157.97604 85.790551  C 157.269389 85.790551 156.591585 85.509796 156.091907 85.010118  C 155.592229 84.51044 155.311473 83.832636 155.311473 83.125984  C 155.311473 82.419333 155.592229 81.741529 156.091907 81.241851  C 156.591585 80.742173 157.269389 80.461417 157.97604 80.461417  z " clip-path="url(#pba827d604e)" style="fill: #004488; stroke: #004488; stroke-width: 0.58" />
+   </g>
+   <g id="direct-observation-5">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="163.220135" y="84.742984" transform="rotate(-0 163.220135 84.742984)">Early</text>
+   </g>
+   <g id="observation-6">
+    <title>S3 · second · 11.0</title><path d="M 91.204116 85.790551  L 93.868683 80.461417  L 96.53325 85.790551  z " clip-path="url(#pba827d604e)" style="fill: #bb5566; stroke: #bb5566; stroke-width: 0.58" />
+   </g>
+   <g id="direct-observation-6">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="88.624589" y="85.378984" transform="rotate(-0 88.624589 85.378984)">Late</text>
+   </g>
+   <g id="line2d_3">
+    <path d="M 45.788165 91.984252  L 238.110236 91.984252  " clip-path="url(#pba827d604e)" style="fill: none; stroke: #e2e4e6; stroke-width: 0.5" />
+   </g>
+   <g id="pair-a-4">
+    <path d="M 125.922362 97.724409  L 125.922362 103.96063  " clip-path="url(#pba827d604e)" style="fill: none; stroke: #444444; stroke-width: 0.67" />
+   </g>
+   <g id="observation-7">
+    <title>S4 · first · 13.0</title><path d="M 125.922362 95.059843  C 126.629013 95.059843 127.306817 95.340598 127.806495 95.840276  C 128.306173 96.339954 128.586928 97.017758 128.586928 97.724409  C 128.586928 98.431061 128.306173 99.108865 127.806495 99.608543  C 127.306817 100.108221 126.629013 100.388976 125.922362 100.388976  C 125.21571 100.388976 124.537906 100.108221 124.038228 99.608543  C 123.53855 99.108865 123.257795 98.431061 123.257795 97.724409  C 123.257795 97.017758 123.53855 96.339954 124.038228 95.840276  C 124.537906 95.340598 125.21571 95.059843 125.922362 95.059843  z " clip-path="url(#pba827d604e)" style="fill: #004488; stroke: #004488; stroke-width: 0.58" />
+   </g>
+   <g id="direct-observation-7">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="120.678267" y="99.341409" transform="rotate(-0 120.678267 99.341409)">Early</text>
+   </g>
+   <g id="observation-8">
+    <title>S4 · second · 13.0</title><path d="M 123.257795 106.625197  L 125.922362 101.296063  L 128.586928 106.625197  z " clip-path="url(#pba827d604e)" style="fill: #bb5566; stroke: #bb5566; stroke-width: 0.58" />
+   </g>
+   <g id="direct-observation-8">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="131.166456" y="106.21363" transform="rotate(-0 131.166456 106.21363)">Late</text>
+   </g>
+   <g id="line2d_4">
+    <path d="M 45.788165 109.700787  L 238.110236 109.700787  " clip-path="url(#pba827d604e)" style="fill: none; stroke: #e2e4e6; stroke-width: 0.5" />
+   </g>
+   <g id="observation-9">
+    <title>S5 · first · 10.0</title><path d="M 77.841844 115.894488  C 78.548495 115.894488 79.226299 116.175244 79.725977 116.674922  C 80.225655 117.1746 80.506411 117.852404 80.506411 118.559055  C 80.506411 119.265707 80.225655 119.94351 79.725977 120.443188  C 79.226299 120.942866 78.548495 121.223622 77.841844 121.223622  C 77.135192 121.223622 76.457388 120.942866 75.95771 120.443188  C 75.458032 119.94351 75.177277 119.265707 75.177277 118.559055  C 75.177277 117.852404 75.458032 117.1746 75.95771 116.674922  C 76.457388 116.175244 77.135192 115.894488 77.841844 115.894488  z " clip-path="url(#pba827d604e)" style="fill: #004488; stroke: #004488; stroke-width: 0.58" />
+   </g>
+   <g id="direct-observation-9">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="72.597749" y="120.176055" transform="rotate(-0 72.597749 120.176055)">Early</text>
+   </g>
+   <g id="line2d_5">
+    <path d="M 45.788165 127.417323  L 238.110236 127.417323  " clip-path="url(#pba827d604e)" style="fill: none; stroke: #e2e4e6; stroke-width: 0.5" />
+   </g>
+   <g id="pair-a-6">
+    <path d="M 109.895522 136.275591  L 174.002879 136.275591  " clip-path="url(#pba827d604e)" style="fill: none; stroke: #444444; stroke-width: 0.67" />
+   </g>
+   <g id="observation-10">
+    <title>S6 · first · 12.0</title><path d="M 109.895522 133.611024  C 110.602174 133.611024 111.279978 133.891779 111.779656 134.391457  C 112.279334 134.891135 112.560089 135.568939 112.560089 136.275591  C 112.560089 136.982242 112.279334 137.660046 111.779656 138.159724  C 111.279978 138.659402 110.602174 138.940157 109.895522 138.940157  C 109.188871 138.940157 108.511067 138.659402 108.011389 138.159724  C 107.511711 137.660046 107.230955 136.982242 107.230955 136.275591  C 107.230955 135.568939 107.511711 134.891135 108.011389 134.391457  C 108.511067 133.891779 109.188871 133.611024 109.895522 133.611024  z " clip-path="url(#pba827d604e)" style="fill: #004488; stroke: #004488; stroke-width: 0.58" />
+   </g>
+   <g id="direct-observation-10">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: end; fill: #202020" x="104.651428" y="137.892591" transform="rotate(-0 104.651428 137.892591)">Early</text>
+   </g>
+   <g id="observation-11">
+    <title>S6 · second · 16.0</title><path d="M 171.338312 138.940157  L 174.002879 133.611024  L 176.667446 138.940157  z " clip-path="url(#pba827d604e)" style="fill: #bb5566; stroke: #bb5566; stroke-width: 0.58" />
+   </g>
+   <g id="direct-observation-11">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: start; fill: #202020" x="179.246974" y="138.528591" transform="rotate(-0 179.246974 138.528591)">Late</text>
+   </g>
+   <g id="line2d_6">
+    <path d="M 45.788165 147.968504  L 238.110236 147.968504  " clip-path="url(#pba827d604e)" style="fill: none; stroke: #202020; stroke-width: 0.65" />
+   </g>
+   <g id="line2d_7">
+    <path d="M 77.841844 147.968504  L 77.841844 150.80315  " clip-path="url(#pba827d604e)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="text_9">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="77.841844" y="160.009031" transform="rotate(-0 77.841844 160.009031)">10</text>
+   </g>
+   <g id="line2d_8">
+    <path d="M 117.908942 147.968504  L 117.908942 150.80315  " clip-path="url(#pba827d604e)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="text_10">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="117.908942" y="160.009031" transform="rotate(-0 117.908942 160.009031)">12.5</text>
+   </g>
+   <g id="line2d_9">
+    <path d="M 157.97604 147.968504  L 157.97604 150.80315  " clip-path="url(#pba827d604e)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="text_11">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="157.97604" y="160.009031" transform="rotate(-0 157.97604 160.009031)">15</text>
+   </g>
+   <g id="line2d_10">
+    <path d="M 198.043138 147.968504  L 198.043138 150.80315  " clip-path="url(#pba827d604e)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="text_12">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="198.043138" y="160.009031" transform="rotate(-0 198.043138 160.009031)">17.5</text>
+   </g>
+   <g id="line2d_11">
+    <path d="M 238.110236 147.968504  L 238.110236 150.80315  " clip-path="url(#pba827d604e)" style="fill: none; stroke: #202020; stroke-width: 0.55" />
+   </g>
+   <g id="text_13">
+    <text style="font-size: 6.4px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="238.110236" y="160.009031" transform="rotate(-0 238.110236 160.009031)">20</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7px; font-family: 'Arial', sans-serif; text-anchor: middle; fill: #202020" x="141.949201" y="173.590778" transform="rotate(-0 141.949201 173.590778)">Length (mm)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pba827d604e">
+   <rect x="0" y="0" width="252.283465" height="177.165354" />
+  </clipPath>
+ </defs>
+</svg>

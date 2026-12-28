@@ -121,6 +121,10 @@ def render(s, rows, opt, assets):
     left = 4 + max(
         s.extent(unit, s.small, True), max(s.extent(r["unit"], s.small) for r in results)
     )
+    choices = (assets or {}).get("appearance", {})
+    direct = choices.get("labels") == "direct"
+    if direct:
+        left += max(s.extent(name, s.small) for name in names) + 2
     cntwidth = max(s.extent(f"{r['n_first']}/{r['n_second']}", s.small) for r in results) + 4
     decimals = 2
 
@@ -187,6 +191,15 @@ def render(s, rows, opt, assets):
         for i, (cell, indices, depth) in enumerate(cells):
             if i:
                 v += 2.75
+            if direct:
+                p.text(
+                    left - 1.7,
+                    v + depth * pitch / 2,
+                    names[i],
+                    s.small,
+                    "right",
+                    gid=f"direct-{j + 1}-{i + 1}",
+                )
             color, shape = style[i]
             for (id, value), lane in zip(cell, indices):
                 yp = v + pitch * (0.5 + lane)
@@ -215,7 +228,8 @@ def render(s, rows, opt, assets):
             v += pitch * depth
         diff = item["change"]
         if diff is not None:
-            p.rule(dx(0), cy, dx(diff), cy, INK, 0.82)
+            light = choices.get("lines") == "light"
+            p.rule(dx(0), cy, dx(diff), cy, "#767676" if light else INK, 0.55 if light else 0.82)
             p.dot(
                 dx(diff),
                 cy,

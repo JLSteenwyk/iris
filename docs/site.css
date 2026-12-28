@@ -2783,3 +2783,29 @@ dialog::backdrop {
   .cns-data :is(td, th) { padding-inline: 2px; }
   .cns-data summary span { float: none; display: block; margin: 4px 0 0 17px; }
 }
+
+/* Iris Memory. The film loads on request and the example is readable without scripts. */
+.memory-feature, .memory-guide {
+  display:grid; grid-template-columns:minmax(0, 4fr) minmax(0, 6fr);
+  align-items:center; gap:clamp(2rem,5vw,5.7rem); border-top:1px solid var(--rule);
+  padding-block:clamp(2.7rem,5.6vw,6rem);
+}
+.memory-feature :is(h1,h2) {font-size:clamp(3.2rem,5.6vw,6.4rem);margin:.28em 0 .18em}
+.memory-feature em,.memory-guide em {color:var(--blue)}
+.memory-feature p, .memory-guide p {max-width:62ch;line-height:1.55;margin:.75em 0 1em;text-wrap:pretty}
+.memory-feature p {font-size:clamp(1.05rem,1.35vw,1.36rem)}
+.memory-actions,.memory-screen>div {display:flex;align-items:center;gap:.8rem 1.3rem;flex-wrap:wrap}
+.memory-actions {margin-top:1.65rem}
+.memory-screen video,.memory-guide img {display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:10px}
+.memory-screen>div {justify-content:space-between;margin-top:.85em;font-size:.94rem;color:var(--muted)}
+.memory-guide {align-items:start}
+.memory-guide code {overflow-wrap:anywhere}
+.memory-guide .copybox.wide {width:100%;margin-block:1.45em}
+.memory-guide .copybox.wide code {white-space:pre-wrap}
+.memory-guide h3:not(:first-child) {margin-top:1.85em}
+.memory-guide h2 {margin-top:.45em}
+.memory-guide p:first-child {margin-top:0}
+@media(max-width:850px){
+  .memory-feature,.memory-guide {grid-template-columns:1fr;gap:1.8rem}
+  .memory-feature .primary {padding:12px 17px}
+}

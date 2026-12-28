@@ -11,6 +11,8 @@ Use source code and original measurements if available. For an editable vector, 
 
 ## Repair in order
 
+For restyling with the full collection, consult the adjacent `iris/references/memory.md` and resolve only the relevant task. Preserve the original recipe for reproducible revisions. Apply feedback now and save a reusable choice only if requested. Never encode an evidence repair as a preference.
+
 - Fix false readings first. Separate proposals from outcomes, restore a missing condition, expose a truncated domain, align units or identify an ambiguous denominator.
 - Recover the decisive comparison. Move a legend into a quiet area near the marks, bring the control next to its treatment, replace a long connector with shared row alignment, or show the relevant individual cases. Explain any change in aggregation.
 - Resolve crowding at placement. Recompose columns, shorten repetitive labels, split details into a keyed inset, then consider typographic adjustments. Preserve calibrated image scales and necessary context. Preserve the existing mapping and check it with a second encoding. Use `colorblind-friendly` for a color vision accessibility pass.

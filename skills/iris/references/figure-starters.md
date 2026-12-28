@@ -99,7 +99,7 @@ Optional `stages` use time and label. Omit the drawing for text events or use `b
 
 ### A distribution or a drawing alone
 
-**Distribution** takes `group,id,value`. Set `groups` to control order. Give `measure`, `label`, `unit` and optionally `palette`. Width and height adapt to label metrics and point occupancy. Overfull exact ties may use a multiplier with every member ID in `marks.json`. For an unworkable density, split or provide an overview and a keyed detail. **Library** takes no table. See [drawing components](drawing-components.md).
+**Distribution** takes `group,id,value`. Set `groups` to control order. Use `group_label` for a shared horizontal axis title when the names alone leave the grouping unclear. A percentage needs a named quantity. The title stays with the recipe, caption and alt text. Give `measure`, `label`, `unit` and optionally `palette`. Width and height adapt to label metrics and point occupancy. Overfull exact ties may use a multiplier with every member ID in `marks.json`. For an unworkable density, split or provide an overview and a keyed detail. **Library** takes no table. See [drawing components](drawing-components.md).
 
 ## Interpret outputs
 

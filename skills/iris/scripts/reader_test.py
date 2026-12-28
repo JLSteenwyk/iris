@@ -48,8 +48,11 @@ def prepare(first, second, caption, prompts, out):
     return prepare_set((first, second), caption, prompts, out)
 
 
-def prepare_set(paths, caption, prompts, out, *, pad_height=False):
+def prepare_set(paths, caption, prompts, out, *, pad_height=False, code_prefix=""):
     """Strip metadata and randomize two or three same-size proofs."""
+    # This optional task code reaches HTML, JavaScript and a download name.
+    if not re.fullmatch(r"(?:[A-Za-z0-9]{1,16}-)?", code_prefix):
+        raise ValueError("Use a short alphanumeric task code followed by a hyphen.")
     if len(paths) not in (2, 3):
         raise ValueError("Compare two or three proofs.")
     if not prompts or not caption.strip():
@@ -79,7 +82,7 @@ def prepare_set(paths, caption, prompts, out, *, pad_height=False):
         )
         key.append(f"{label}   {name}   SHA-256 {digest}")
         parts = {
-            "CODE": label,
+            "CODE": code_prefix + label,
             "WIDTH": str(w),
             "HEIGHT": str(h),
             "PNG": encoded,

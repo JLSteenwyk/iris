@@ -37,6 +37,8 @@ The simulated records, the manuscript recipe and the displayed version must stay
 
 ## Build the offline starter kit
 
+The full kit includes a ready-to-open [Iris Memory exercise](../../memory/). From the kit’s start page choose **Try Iris Memory on the maize study**. The default, remembered, forgotten and replayed proofs are available offline. Each build generates them in disposable profiles with simulated feedback.
+
 From a Git checkout with [the renderer dependencies](../../../skills/iris/requirements.txt) installed, run
 
 ```sh

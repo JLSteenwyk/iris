@@ -8,6 +8,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from cases import View
+from memory_atlas import memory_html
 
 ROOT = Path(__file__).resolve().parents[1]
 ATLAS = "examples/scientific-plotting/atlas"
@@ -218,12 +219,13 @@ def atlas_html(img, proof, source, titles):
 <div class="heading atlas-heading"><span class="eyebrow">Figure atlas &nbsp; / &nbsp; 22 editable projects</span>
 <h1>Scientific figure templates</h1>
 <p>Choose a research question. Compare 11 layouts at one and two columns, then download the inputs and settings for either width. Each example is simulated or schematic.</p>
-<div class="resources"><a download class="primary" href="projects/iris-atlas.zip">Download all 22 projects ↓</a><a href="#rebuild">How to rebuild</a><a href="figure-size.html">Check print size</a></div></div>
+<div class="resources"><a download class="primary" href="projects/iris-atlas.zip">Download all 22 projects ↓</a><a href="#memory">Try Iris Memory</a><a href="#rebuild">How to rebuild</a><a href="figure-size.html">Check print size</a></div></div>
 <section aria-label="Browse editable layouts" id="layouts">
 <div class="filters" hidden><div role="group" aria-label="Filter by subject">{chips}</div>
 <label class="search"><span class="sr">Search the figure atlas</span><input id="search" type="search" autocomplete="off" placeholder="Search by topic or layout"></label></div>
 <p id="empty" hidden>No matching layouts. <button type="button" data-reset>Clear filters</button></p>
 <ul class="atlas-grid">{"".join(cards)}</ul></section>
+{memory_html(img, proof, source)}
 <section class="install notes" id="rebuild"><div><span class="eyebrow kicker">From proof to project</span>
 <h2>How to rebuild a figure</h2></div><div>
 <p>Unzip a project and open <code>START-HERE.txt</code>. It contains a prompt and the Python commands to rebuild and check the PDF. The project specifies the placement in <code>paper.json</code>. Install the <a href="./#install">Iris renderer</a> separately.</p>

@@ -90,6 +90,23 @@ class DiscoveryTest(unittest.TestCase):
         cls.studies = {p.url for p in STUDY_PAGES.values()}
         cls.skills = {BASE + c.slug + ".html" for c in CASES}
 
+    def test_memory_demo(self):
+        doc = self.docs[BASE + "memory.html"]
+        self.assertIn("memory.html", self.docs[BASE].hrefs)
+        self.assertIn("atlas.html#memory", doc.hrefs)
+        self.assertIn("memory", self.docs[ATLAS_PAGE.url].ids)
+        video = json.loads(doc.tags["schema"])["@graph"][0]["video"]
+        self.assertEqual(video["duration"], "PT48S")
+        self.assertEqual(video["contentUrl"], BASE + "memory/demo.mp4")
+        self.assertEqual(video["thumbnailUrl"], BASE + "memory/poster.jpg")
+        self.assertEqual(video["transcript"], (DOCS / "memory/transcript.txt").read_text().strip())
+        for name in ("index.html", "memory.html"):
+            markup = (DOCS / name).read_text()
+            for media in ("demo.mp4", "demo.vtt", "poster.jpg", "transcript.txt"):
+                self.assertIn(f'"memory/{media}"', markup)
+                self.assertTrue((DOCS / "memory" / media).stat().st_size)
+            self.assertIn('<track kind="captions"', markup)
+
     def test_index(self):
         sitemap = ET.parse(DOCS / "sitemap.xml")
         urls = sitemap.findall("s:url", NS)

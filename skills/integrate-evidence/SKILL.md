@@ -9,6 +9,8 @@ Write down the correspondence before drawing. For each case identify the entity 
 
 ## Make the comparison local
 
+If installed alongside Iris, check `../iris/references/memory.md` for approved illustration and composition choices. Record how the applied layout connects a landmark to an observation. Keep measurement geometry independent of style.
+
 | Relationship | Composition | Guardrail |
 |---|---|---|
 | Anatomy to measurement | Bracket the actual landmarks, repeat the measurement name and unit on the plot, label the example mark | Derive the bracket and numeric label from the same record. Specify which parts are schematic. |

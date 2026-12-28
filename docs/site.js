@@ -3,6 +3,12 @@
 // Every case is a static document. Enhancement is local to this page.
 const one = (q, el = document) => el.querySelector(q);
 const all = (q, el = document) => Array.from(el.querySelectorAll(q));
+// Browsers can block sibling caption files when the kit opens from disk.
+if (location.protocol === 'file:') {
+  for (const track of all('track[data-offline]')) {
+    track.src = 'data:text/vtt;base64,' + track.dataset.offline;
+  }
+}
 const announce = (message) => {
   one('#status').textContent = message;
 };

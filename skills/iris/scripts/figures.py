@@ -17,6 +17,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pymupdf
+from iris_memory import render as memory
 
 HERE = Path(__file__).resolve().parent
 PLATES = HERE.parent / "templates" / "plates"
@@ -146,7 +147,15 @@ def matches_example(family, mod, rows):
 
 
 def build(
-    family, settings=None, *, data=None, style=None, width=None, journal="general", design=None
+    family,
+    settings=None,
+    *,
+    data=None,
+    style=None,
+    width=None,
+    journal="general",
+    design=None,
+    appearance=None,
 ):
     require(family in FAMILIES, f"Choose a family from {FAMILIES}.")
     mod = importlib.import_module("timeline" if family == "time" else family)
@@ -162,7 +171,14 @@ def build(
     require(
         type(simulated) is bool and (not example or simulated), "The example uses simulated data."
     )
-    design = design or cfg.get("design", "integrated")
+    choices = (
+        memory.replay(appearance, memory.starter_task(family), journal)["choices"]
+        if appearance
+        else {}
+    )
+    if "panel_case" in choices:
+        style = {**(style or {}), "panel_case": choices["panel_case"]}
+    design = choices.get("layout", design or cfg.get("design", "integrated"))
     require(
         design in DESIGNS and (design == "integrated" or family == "mechanism"),
         "Use --design with the mechanism family.",
@@ -186,6 +202,7 @@ def build(
         "simulated": simulated,
         "tables": {},
         "notes": [],
+        "appearance": choices,
     }
     if path.is_file():
         assets["inputs"]["data"] = sha(path)
@@ -224,6 +241,7 @@ def build(
             "width_mm": s.width,
             "design": design,
             "simulated": simulated,
+            **({"appearance": appearance} if appearance else {}),
         },
     )
 
@@ -305,6 +323,8 @@ def save(result, out):
     for name, items in assets["tables"].items():
         save_rows(out / (name + ".csv"), items)
     as_json(out / "marks.json", p.evidence)
+    if "appearance" in spec:
+        as_json(out / "appearance.json", spec["appearance"])
     tree = group_art(out / "figure.svg", p.art, desc, assets.get("mark_labels"))
     if p.art:
         as_json(out / "art.json", p.art)
@@ -353,6 +373,11 @@ def save(result, out):
                         PLATES / "art.py",
                         PLATES / (("timeline" if family == "time" else family) + ".py"),
                         HERE.parent / "references/journal-profiles.csv",
+                        *(
+                            [HERE / "iris_memory" / name for name in ("policy.py", "render.py")]
+                            if "appearance" in spec
+                            else []
+                        ),
                     ]
                 )
             },
@@ -401,6 +426,7 @@ def render(out, family, settings=None, **kwargs):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
+    memory.arguments(cli)
     cli.add_argument("family", choices=FAMILIES)
     cli.add_argument(
         "--out",
@@ -424,15 +450,20 @@ def main():
     )
     args = cli.parse_args()
     try:
+        settings, style = json_file(args.settings), json_file(args.style)
+        appearance = memory.resolve(
+            args, memory.starter_task(args.family), style, args.design or settings.get("design")
+        )
         report = render(
             args.out,
             args.family,
-            json_file(args.settings),
+            settings,
             data=args.data,
-            style=json_file(args.style),
+            style=style,
             width=args.width_mm,
             journal=args.journal,
             design=args.design,
+            appearance=appearance,
         )
     except (ValueError, RuntimeError, OSError, csv.Error, TypeError) as exc:
         cli.error(str(exc))

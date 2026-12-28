@@ -14,6 +14,7 @@ from atlas_pages import LAYOUTS
 from cases import CASES
 from discovery import STUDY_PAGES, publish_viewer
 from markdown_it import MarkdownIt
+from memory_privacy import check_public_tree
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -140,6 +141,7 @@ class Resources(HTMLParser):
         self.links = []
         self.ids = []
         self.views = []
+        self.memory = []
         self.selected = []
         self.buttons = []
 
@@ -151,9 +153,12 @@ class Resources(HTMLParser):
             self.buttons.append(attrs.get("aria-controls"))
             if attrs.get("aria-pressed") == "true":
                 self.selected.append(attrs["aria-controls"])
-        if tag == "figure" and "hidden" not in attrs:
+        if tag == "figure" and "data-memory" in attrs:
+            self.memory.append(attrs["data-memory"])
+            check("hidden" not in attrs, "Keep every Memory proof visible without scripting.")
+        elif tag == "figure" and "hidden" not in attrs:
             self.views.append(attrs.get("id"))
-        for key in ("href", "src", "srcset", "data-local"):
+        for key in ("href", "src", "srcset", "data-local", "poster"):
             if attrs.get(key):
                 self.links.append(attrs[key])
         if tag == "img":
@@ -232,6 +237,10 @@ def links():
                 and {"study-data", "record", "data", "sources", "img"} <= set(page.ids),
                 f"{path.name} published study",
             )
+        elif path.name == "memory.html":
+            check({"iris-memory", "try-memory", "paired", "controls"} <= set(page.ids)
+                  and {"memory/demo.mp4", "memory/demo.vtt", "memory/poster.jpg", "atlas.html#memory"} <= set(page.links),
+                  "Missing memory film, captions, controls or Atlas comparison.")
         elif path.name == "figure-size.html":
             check({"type-size", "resolution", "example"} <= set(page.ids) and len(page.views) == 2,
                   "Check both calculators and print proofs.")
@@ -242,6 +251,16 @@ def links():
                 and set(page.buttons) <= set(page.ids),
                 f"{path.name} comparison switch",
             )
+        if path.name == "atlas.html":
+            check(
+                page.memory == ["lesson", "labels", "baseline", "remembered"],
+                "Check all four Iris Memory proofs in the Atlas.",
+            )
+            for name in page.memory:
+                for ext in ("pdf", "svg"):
+                    check(
+                        f"memory/iris-{name}.{ext}" in page.links, f"Missing {name} {ext} download"
+                    )
         pages[path] = page
     embedded_icon = "data:image/svg+xml;base64," + base64.b64encode(
         (DOCS / "emblem.svg").read_bytes()
@@ -284,6 +303,7 @@ def links():
 
 
 def archives():
+    check_public_tree(DOCS)
     files = [
         ROOT / "examples/scientific-plotting/atlas/editable-projects.zip",
         SKILLS / "iris/templates/leaf-series/input/masks.zip",

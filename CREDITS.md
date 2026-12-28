@@ -33,6 +33,8 @@ The UCI sources also apply to their appearances in the three-study composition, 
 
 ## Design and software
 
+[AgentFigureGallery](https://github.com/Dsadd4/AgentFigureGallery) and its [human preference workflow](https://github.com/Dsadd4/AgentFigureGallery/blob/main/docs/HUMAN_PREFERENCE_LOOP.md) inspired the distinction between selecting a figure, voting on a feature and saving a convention. Iris implements its own scoped decisions, evidence checks, reference ranking and local review. No upstream gallery assets or scripts are bundled. The [Iris Memory examples](examples/memory/) document the simulated lessons and the sources behind each held-out figure.
+
 The plotting core and research examples originated in [science-skills](https://github.com/JLSteenwyk/science-skills/tree/7c85b404b90856a88b720db7fe705d4550b6e433). The illustrated case layout draws on the visual reading tasks in [Yoon et al., bioRxiv v1](https://www.biorxiv.org/content/10.64898/2026.12.17.774882v1.full.pdf). The [reference notes](skills/iris/references/illustrated-series.md) identify those choices. The composition, source files and artwork here are independent. [Emil Kowalski’s skills collection](https://github.com/emilkowalski/skills) inspired the task-based organization and worked skill pages.
 
 The [paired plot notes](skills/iris/references/joint-plots.md#design-references) credit the Arc Institute collaborations that informed the illustrated axes, counts and linked views. The drawings are original. The `deep_three` palette is a local design. The `ink_pine_teal` palette uses entries 4, 6 and 12 of `glasbey_twelve`. The color proofs use the [Machado, Oliveira and Fernandes model](https://doi.org/10.1109/TVCG.2009.113) through Colorspacious.
@@ -44,3 +46,7 @@ The [official iris logo](brand/) is an original vector drawing inspired by the f
 The [landing page engraving](tools/frontispiece.py) uses original schematic iris geometry. The dial is decorative. The plotted coordinates are petal and sepal lengths in centimetres from the credited UCI table above. One point represents each distinct length pair. The lens lists all row IDs at that position. Newsreader by the Newsreader Project Authors and DM Sans by the DM Sans Project Authors are self-hosted Latin subsets from Fontsource, each under the SIL Open Font License 1.1. See the [Newsreader license](docs/fonts/newsreader-LICENSE.txt) and the [DM Sans license](docs/fonts/dm-sans-LICENSE.txt).
 
 OpenAI Codex assisted with skill authoring, implementation, vector illustration, scientific calculations, layout and evaluation. The exercises and software tests do not establish human comprehension, peer review, physical print quality, or eligibility at any journal. For a new study, verify the data, artwork, accessibility, permissions and current venue rules. Disclose the actual assistance used on that study.
+
+### Iris Memory demonstration
+
+The [film](docs/memory/demo.mp4) combines scripted prompts with Iris exports from the [worked example](examples/memory/). Sapling measurements are simulated. The maize pairs come from Charles Darwin (1876), Table XCVII. The botanical inset uses the Fisher iris data credited above. Original instrumental music was generated with Sound.

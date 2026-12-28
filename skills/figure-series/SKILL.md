@@ -9,6 +9,8 @@ Write one sentence per figure. State the minimum evidence a reader needs to eval
 
 ## Make a small agreement across figures
 
+For a new series with the full collection, check the adjacent `iris/references/memory.md` for approved conventions. Use `paper.py personalize` to freeze a new recipe for the selected lab or manuscript. Rebuild from that recipe without reading live defaults. With this skill alone, keep the same decisions in the project guide.
+
 - Assign stable keys to entities, measures and recurring callouts. Keep the sample key independent of row number after sorting. Use a public display key where identity is sensitive. A relative change, absolute value and ratio each need distinct measurement keys.
 - Set the label, unit, positive direction, symbol, named `ggpubfigs` or `pypubfigs` color and preferred order once. Lock domain and transform when values need direct comparison. If a local range matters, retain a common-scale reference or an explicitly bounded inset and disclose the enlargement.
 - Draw the same anatomical feature with the same function across views. Pass the landmarks and the view transform. A miniature can omit details if recognition survives. Repeat enough context that the supplement still works alone. Show calibration changes.

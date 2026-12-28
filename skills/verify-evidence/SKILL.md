@@ -11,6 +11,8 @@ For a joint view recover the axes from ticks. Reconstruct the ID set behind each
 
 ## Reconstruct independently
 
+For personalized proofs, start from the original source records. A saved appearance describes design choices only. Compare the default and revised exports for changes to the population, group identities, missingness, uncertainty and extreme values. Trace every connecting line to eligible observations and recheck labels against the marks. Treat an unexpected change as an evidence failure. Never save it as a convention.
+
 1. Read raw headers and types, keeping identifiers as strings. Establish keys, joins, physical units, technical nesting, missing codes, transformations, analysis population and precision. Check duplicated and absent keys before aggregation.
 2. Recompute counts, denominators and estimates without importing the plotting transformation. Check the definition of each error bar, weighting, reference and inequality. Round only for comparison with displayed text. Include unexpected equalities and opposite signs.
 3. Recover printed coordinates from the export. For a linear axis with tick labels `a,b` and measured positions `u,v`, decode a center `p` as `a + (p-u)(b-a)/(v-u)`. For log axes interpolate in the transformed space and invert. Use signed positions for vertical or reversed axes. Verify a third tick and work in the displayed units. Derive tolerance from pixel or vector resolution and tick spacing.

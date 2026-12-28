@@ -6,11 +6,42 @@
 
 [Explore all 17 skills](https://jlsteenwyk.com/iris/) · [Install](#install) · [OpenCode quick start](#opencode) · [Release downloads](https://github.com/JLSteenwyk/iris/releases/latest) · [Browse 22 editable projects](https://jlsteenwyk.com/iris/atlas.html)
 
+## Iris Memory
+
+[![Watch Iris Memory. Teach Iris once, then use the same labeling style on a new dataset.](docs/memory/poster.jpg)](https://jlsteenwyk.com/iris/memory.html)
+
+**[Watch the 48-second demo](https://jlsteenwyk.com/iris/memory.html)** · [Open the MP4](https://jlsteenwyk.com/iris/memory/demo.mp4) · [Read the transcript](docs/memory/transcript.txt)
+
+“For paired measurements, keep the connecting lines light and label the groups directly.” Save that choice once and Iris can use it on a new dataset. A one-figure edit stays local to that figure. You can review, change or forget an approved convention and share selected decisions with your lab.
+
+[Compare the proofs in the Atlas](https://jlsteenwyk.com/iris/atlas.html#memory) · [See the paired examples](examples/memory/) · [Read the controls](skills/iris/references/memory.md)
+
+From this checkout with Python 3.12 or newer and an active virtual environment, run the complete demonstration in a new output folder.
+
+```sh
+python -m pip install -r skills/iris/requirements.txt
+python examples/memory/demo.py --out build/first-memory
+```
+
+Open `build/first-memory/index.html`. The demo uses disposable profiles. It carries feedback from six simulated saplings to Darwin’s 15 maize pairs in a fresh process, then checks forgetting, replay and an unrelated figure. Two simulated researchers share one convention. The reference gallery shows how giving a reason affects which example comes first.
+
+To try a visual choice, open `docs/atlas.html` in a browser and choose **Try Iris Memory**. You can preview the demo’s `shared-labels.json` there. The page never reads or writes a local profile.
+
+| Direct install | Ask your assistant |
+|---|---|
+| Claude Code | `/iris For paired measurements, keep the specimen lines light and label the groups directly. Remember that for me. Draw the maize example and explain the changes.` |
+| Codex | `Use $iris. For paired measurements, keep the specimen lines light and label the groups directly. Remember that for me. Draw the maize example and explain the changes.` |
+| OpenCode | `Use the iris skill. For paired measurements, keep the specimen lines light and label the groups directly. Remember that for me. Draw the maize example and explain the changes.` |
+
+In a new session, ask “Use my usual paired style on these observations. Keep a key for this figure only.” To remove just one preference, ask “Forget my direct-label rule. Keep the light lines.” With a namespaced install, use the skill name shown by your client.
+
+Install `iris` for the local scripts. The optional `learn-figure-style` skill handles approvals, references and guide sharing. The prompts above explicitly save a personal preference. Clients sharing the same profile can recall it. The default location is `~/.iris/memory/`. To isolate a trial, point `IRIS_MEMORY_DIR` at a new, absolute private directory before starting the client.
+
+## Published data and interactive examples
+
 [![The pooled association between penguin bill length and depth is negative. It is positive within each of three species, identified by shape and original schematic portraits.](examples/graphical-abstract/figure.png)](examples/graphical-abstract/)
 
 **Try reading the pooled panel first.** The other panel uses the same 342 records. Separating the species reverses the sign of the association in every group. [Compare the versions](https://jlsteenwyk.com/iris/graphical-abstract.html) · [Trace an individual record](https://jlsteenwyk.com/iris/graphical-abstract.html#trace) · [Check the data](examples/graphical-abstract/) · [Inspect the full research figure](examples/scientific-plotting/journals/)
-
-## Published data and interactive examples
 
 [Compare original panels from Cell, Nature and Science with Iris redraws](https://jlsteenwyk.com/iris/cns.html). Each comparison includes [how to replot a paper](https://jlsteenwyk.com/iris/cns.html#replot), the source, a numerical check and editable downloads. The CNS workflow is part of the main `iris` skill. For all current examples, [download the main branch](https://github.com/JLSteenwyk/iris/archive/refs/heads/main.zip) and open `docs/index.html` after extraction.
 
@@ -86,7 +117,7 @@ The main skill works on its own. Use a specialist when a particular step needs m
 | Check a claim against an export | [verify-evidence](skills/verify-evidence/SKILL.md) | [Check the denominator](https://jlsteenwyk.com/iris/verify-evidence.html) |
 | Test the code on difficult inputs | [stress-test-figure](skills/stress-test-figure/SKILL.md) | [60 exact ties](https://jlsteenwyk.com/iris/stress-test-figure.html) |
 | Inspect submission files at placement | [journal-ready](skills/journal-ready/SKILL.md) | [What fits in one column?](https://jlsteenwyk.com/iris/journal-ready.html) |
-| Save project conventions | [learn-figure-style](skills/learn-figure-style/SKILL.md) | [Visit labels and shapes](https://jlsteenwyk.com/iris/learn-figure-style.html) |
+| Manage Iris Memory and share approved conventions | [learn-figure-style](skills/learn-figure-style/SKILL.md) | [Visit labels and shapes](https://jlsteenwyk.com/iris/learn-figure-style.html) |
 | Get a recommendation and a prompt | [ask-viz](skills/ask-viz/SKILL.md) | [One study or three?](https://jlsteenwyk.com/iris/ask-viz.html) |
 
 ## Figure studies

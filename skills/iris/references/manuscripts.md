@@ -18,6 +18,10 @@ Open `review-1/index.html` in a browser. The page works locally and downloads fi
 
 To choose a smaller set of editable files, repeat `--family` after `init`. For instance, `init genetics --family genome --family quartet`. Use the original CSV headers or an explicit mapping. Retain the JSON settings in version control, together with a documented link to each original source.
 
+## Freeze approved preferences
+
+To start from the researcher's preferences, use [Iris Memory](memory.md). Run `python "$S/scripts/paper.py" personalize my-paper/paper.json --lab oak --out my-paper/accepted.json` with the active alias or omit the lab. Review the new recipe and build and audit that file. It pins visual choices without profile IDs or decisions from later sessions. Rebuild from the same recipe, inputs and renderer. If an editor requests a temporary change, keep it within the proof or manuscript.
+
 ## Specify the agreement
 
 Make a table of recurring entities, measured quantities, terms and artwork before laying out the paper. Give each a stable key. Use the same term, capitalization, palette slot, outline, order and units in all appearances of an entity. Separate the key for a level from that of a change, ratio, prediction or transformed quantity. Custom figures can draw from this file and record the same decisions in their legends.

@@ -10,6 +10,8 @@ from pathlib import Path
 
 import figures as fg
 from canvas import Style, allowed, label, require
+from iris_memory import render as memory
+from iris_memory import store
 
 EXAMPLE_STYLE = {
     "terms": {"early": "Early", "late": "Late"},
@@ -95,7 +97,9 @@ def read_recipe(path):
     require(isinstance(specs, list) and specs, "Supply a list of figures.")
     jobs = {}
     for item in specs:
-        allowed(item, ("id", "family", "width_mm", "data", "settings", "design"), "figure")
+        allowed(
+            item, ("id", "family", "width_mm", "data", "settings", "design", "appearance"), "figure"
+        )
         key = identifier(item.get("id"))
         require(
             key.casefold() not in {k.casefold() for k in jobs},
@@ -128,7 +132,57 @@ def read_recipe(path):
             "journal": journal,
             "width": width,
         }
+        if "appearance" in item:
+            jobs[key]["appearance"] = memory.replay(
+                item["appearance"], memory.starter_task(family), journal
+            )
     return title, jobs, files
+
+
+def personalize(args):
+    """Freeze one snapshot for a new sibling recipe. Never re-query during build."""
+    import json
+
+    recipe = args.project.resolve()
+    require(
+        args.out.parent.resolve() == recipe.parent and args.out.suffix == ".json",
+        "Write a new JSON recipe beside the project so relative data paths still work.",
+    )
+    _, jobs, _ = read_recipe(recipe)
+    doc = fg.json_file(recipe)
+    args.journal = doc.get("journal", "general")
+    state = store.inspect()
+    cases = set()
+    first = next(iter(jobs.values()))
+    shared_case = Style(args.journal, first["width"], first["style"]).case
+    for item in doc["figures"]:
+        job = jobs[item["id"]]
+        require("appearance" not in item, "Start with the original recipe, not a frozen project.")
+        appearance = memory.resolve(
+            args,
+            memory.starter_task(job["family"]),
+            job["style"],
+            job["design"] or job["settings"].get("design"),
+            state=state,
+        )
+        if appearance:
+            item["appearance"] = appearance
+        cases.add(item.get("appearance", {}).get("choices", {}).get("panel_case", shared_case))
+    if len(cases) > 1:
+        # Never spread a task-specific preference to unrelated figures. Follow
+        # the shared paper style, just as consistency() requires at build time.
+        for item in doc["figures"]:
+            choices = item.get("appearance", {}).get("choices", {})
+            if choices.get("panel_case", shared_case) != shared_case:
+                choices["panel_case"] = shared_case
+                print(
+                    f"{item['id']} uses {shared_case} panel letters for manuscript consistency. "
+                    "Set panel_case in the shared style to change the whole paper.",
+                    file=sys.stderr,
+                )
+    with args.out.open("x", encoding="utf-8") as out:
+        json.dump(doc, out, ensure_ascii=False, indent=2, allow_nan=False)
+        out.write("\n")
 
 
 def consistency(manifests):
@@ -249,6 +303,12 @@ def main():
         choices=fg.FAMILIES,
         help="Repeat to choose starters. Defaults to traits, paired and time.",
     )
+    snapshot = verbs.add_parser("personalize", help="Freeze preferences in a new sibling recipe")
+    snapshot.add_argument("project", type=Path)
+    snapshot.add_argument("--out", required=True, type=Path)
+    snapshot.add_argument("--lab")
+    snapshot.add_argument("--manuscript")
+    snapshot.set_defaults(memory=True)
     make = verbs.add_parser("build", help="Render all figures and check for disagreements")
     make.add_argument("project", type=Path)
     make.add_argument("--out", required=True, type=Path)
@@ -257,6 +317,10 @@ def main():
     verify.add_argument("--project", type=Path)
     a = cli.parse_args()
     try:
+        if a.action == "personalize":
+            personalize(a)
+            print(f"Build {a.out} to reuse these exact choices without a profile.")
+            return 0
         if a.action == "init":
             start(a.directory, a.family)
             print(

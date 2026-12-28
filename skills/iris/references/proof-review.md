@@ -11,6 +11,10 @@ Use this for publication figures, substantive critique, crowded artwork or revis
 5. Follow an ordinary subject and an exception from raw ID through every view and the summary. Inspect the actual rendered pixels over points, ties, leaders, masks and fitted lines. Compare visible supports with the expected count of distinct positions. Use the [collision remedies](observations.md#collisions-and-gaps) when needed.
 6. Read the title, caption, alt text, table and editable figure description against the same key. Check directional words, group names, units, counts, uncertainty and exclusions as well as numbers. Preserve meaningful differences in what each medium should communicate.
 
+## Measure shared vertical axes
+
+For stacked axes intended to share one x position, compare the spines in the final vector PDF. On the 89 mm Nature time starter, run `python scripts/check_alignment.py proof/figure.pdf --near-x-mm 10.7 --radius-mm 1.2 --count 5` from the Iris skill folder. Choose a search band around the actual expected spine position in your proof. The [alignment check](../scripts/check_alignment.py) fails on an unexpected count, overlapping candidates or a spread above 0.1 mm by default. Use a placement-specific tolerance. It reads straight stroked segments at native size. Check raster, rotated, compound and outlined axes visually. Inspect scale values and tick alignment separately.
+
 ## Test a changed result
 
 A reproducible script can reproduce a stale claim. Keep raw records read-only. In a separate directory, check one plausible change that should reverse the answer and one change that should leave it alone. Label these test outputs, keep them out of the manuscript and rerun on untouched study inputs.

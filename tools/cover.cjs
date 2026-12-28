@@ -39,6 +39,21 @@ async function cover() {
     const cnsOnly = process.argv.includes('--cns');
     const viewersOnly = process.argv.includes('--viewers');
     if (!cnsOnly && !viewersOnly) await page.screenshot({ path: path.join(docs, 'images', 'cover.png') });
+    if (!cnsOnly && !viewersOnly) {
+      const card = await context.newPage();
+      await card.goto(pathToFileURL(path.join(docs, 'memory.html')).href);
+      await card.evaluate(async () => {
+        const poster = new Image();
+        poster.src = document.querySelector('video').poster;
+        await poster.decode();
+        poster.style.cssText = 'display:block;width:1200px;height:630px;object-fit:cover';
+        document.body.style.margin = '0';
+        document.body.replaceChildren(poster);
+      });
+      await card.screenshot({ path: path.join(docs, 'images', 'memory.png') });
+      await card.close();
+      if (process.argv.includes('--memory')) return;
+    }
     const pages = await page.locator('.case-link, .paper-card, #about .textlink, #workbench a[href$=".html"]').evaluateAll((links) =>
       links.map((a) => a.href),
     );

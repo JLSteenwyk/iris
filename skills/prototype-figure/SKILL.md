@@ -5,6 +5,8 @@ description: "Make and compare genuinely different scientific figure layouts fro
 
 # Prototype a figure
 
+When the goal is a reusable preference, isolate one choice at matched physical size. The [Atlas exercise](https://jlsteenwyk.com/iris/atlas.html#memory) compares two labeling styles with identical mark coordinates. Treat a selection as local to this figure unless the user asks to remember it. A full install can preview an exported decision through `learn-figure-style`. Keep “both” and “skip” neutral.
+
 Agree on the reading test before seeing the alternatives. Examples include “Which control separates the models?”, “Where does subject 14 have no observation?” and “Can I recover the denominator without the caption?” Choose one primary and one secondary question.
 
 Freeze an evidence inventory keyed by source, specimen, condition, value, unit, interval, missing status, control and exclusion. Save an unchanged input copy or digest. Fit each version to the same placement and font budget. Compare identical observations and estimands. If a version depends on aggregation, expose its contributing records and label the change.

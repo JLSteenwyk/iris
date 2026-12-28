@@ -11,6 +11,7 @@ from pathlib import Path
 import check_profile
 import figures as fg  # Registers the bundled plate modules.
 import profile_reader
+from iris_memory import render as memory
 
 import evidence_grid as grid  # isort: skip
 import paired_profile  # isort: skip
@@ -210,11 +211,14 @@ def signature(p):
     ).hexdigest()
 
 
-def draw(args, folder, source, width):
+def draw(args, folder, source, width, appearance=None):
     cfg, rows, tables, inputs = source
     style = fg.json_file(args.style) if args.style else {}
     if args.style:
         inputs["style"] = fg.sha(args.style)
+    choices = appearance["choices"] if appearance else {}
+    if "panel_case" in choices:
+        style["panel_case"] = choices["panel_case"]
     layout = Style(args.journal, width, style)
     profile = "paired_profile" in cfg
     if profile:
@@ -224,7 +228,7 @@ def draw(args, folder, source, width):
         tables = {**tables, "group-counts": stats}
         cfg_text = {"caption": caption_text, "alt": alt_text}
     else:
-        p = grid.render(layout, cfg, rows, args.role)
+        p = grid.render(layout, cfg, rows, args.role, choices)
         cfg_text = cfg
     quant = args.role != "overview"
     art = args.role != "results"
@@ -253,6 +257,8 @@ def draw(args, folder, source, width):
         "settings": cfg,
         "evidence_sha256": sig,
     }
+    if appearance:
+        spec["appearance"] = appearance
     assets = {
         "tables": tables,
         "inputs": inputs,
@@ -287,7 +293,7 @@ def draw(args, folder, source, width):
         )
     fg.as_json(folder / "recipe.json", cfg)
     manifest = fg.json_file(folder / "manifest.json")
-    if args.style:
+    if args.style or style:
         fg.as_json(folder / "style.json", style)
         manifest["files"]["style.json"] = fg.sha(folder / "style.json")
     for f in ("grayscale.png", "recipe.json"):
@@ -310,16 +316,23 @@ def draw(args, folder, source, width):
 
 def run(args):
     source = load(args)
+    cfg = source[0]
+    task = "cns"
+    if "paired_profile" in cfg:
+        task = "profile"
+    elif args.role != "overview" and any(panel["kind"] == "paired" for panel in cfg["panels"]):
+        task = "paired"
+    appearance = memory.resolve(args, task, fg.json_file(args.style))
 
     def build(folder):
         before = set(fg.plt.get_fignums())
         try:
-            digest = draw(args, folder, source, args.width_mm)
+            digest = draw(args, folder, source, args.width_mm, appearance)
             if args.compare_width_mm:
                 other = folder / "alternate"
                 other.mkdir()
                 require(
-                    digest == draw(args, other, source, args.compare_width_mm),
+                    digest == draw(args, other, source, args.compare_width_mm, appearance),
                     "Measurements differ between placements. Check the reflow.",
                 )
                 require(
@@ -343,6 +356,7 @@ def run(args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    memory.arguments(ap)
     source = ap.add_mutually_exclusive_group(required=True)
     source.add_argument(
         "--demo", action="store_true", help="Darwin's published maize pairs"

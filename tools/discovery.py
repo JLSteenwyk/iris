@@ -61,7 +61,7 @@ class Page:
 HOME = Page(
     "",
     "Iris · Scientific visualization for Claude Code, Codex and OpenCode",
-    f"Iris is a collection of {len(CASES)} open-source skills for scientific figures in Claude Code, Codex and OpenCode. Explore editable plots, illustrations and graphical abstracts.",
+    f"Iris is a collection of {len(CASES)} open-source AI skills for scientific figures in Claude Code, Codex and OpenCode. Personalize plots with Iris Memory.",
 )
 CNS = Page(
     "cns.html",
@@ -107,6 +107,14 @@ STUDY_PAGES = {
 }
 
 
+MEMORY = Page(
+    "memory.html",
+    "Iris Memory | Personalized scientific plots and lab styles",
+    "Save figure preferences in Claude Code, Codex or OpenCode. Compare paired plots, share a lab convention and rebuild a saved figure after changing your defaults.",
+    (View("Paired means", "docs/memory/iris-remembered.pdf",
+          "Maize heights in four pots. Only pot I has a lower crossed mean. Panel c labels both groups beside their marks."),),
+    "Iris Memory",
+)
 ATLAS_PAGE = Page(
     "atlas.html",
     "Editable scientific figure templates | Iris atlas",
@@ -226,6 +234,19 @@ def schema(page, images):
     study = PAPERS.get(page.path.removesuffix(".html"))
     if study:
         main.update(evidence(study, page.url, BASE))
+    if page == MEMORY:
+        main["video"] = {
+            "@type": "VideoObject",
+            "name": "Teach Iris once · Iris Memory",
+            "description": "Carry direct labels and lighter lines from simulated leaf measurements to Darwin’s maize study. Override the choice once or forget it.",
+            "thumbnailUrl": BASE + "memory/poster.jpg",
+            "contentUrl": BASE + "memory/demo.mp4",
+            "duration": "PT48S",
+            "uploadDate": "2026-12-28",
+            "inLanguage": "en",
+            "transcript": (ROOT / "docs/memory/transcript.txt").read_text(encoding="utf-8").strip(),
+        }
+        main["relatedLink"] = ATLAS_PAGE.url + "#memory"
     if page == ATLAS_PAGE:
         main["@type"] = "CollectionPage"
         main["mainEntity"] = {
@@ -285,6 +306,8 @@ def head(page, proof=None):
         page.card,
         "Scientific figure templates and an example paired measurement plot."
         if page == ATLAS_PAGE
+        else "Iris Memory. Teach Iris once. A blue iris with a paired measurement plot."
+        if page == MEMORY
         else images[-1]["description"]
         if page.path == "vision/"
         else images[0]["description"]
@@ -359,6 +382,7 @@ def indexes(out, proof):
         CNS,
         TUTORIAL,
         ATLAS_PAGE,
+        MEMORY,
         SIZE_PAGE,
         *(viewer(p)[0] for p in READERS),
     ]:
@@ -391,6 +415,10 @@ def indexes(out, proof):
         f"- [Citing Iris]({BASE}#cite) — Cite the software version, data and plotting libraries separately.",
         f"- [Install all {len(CASES)} skills in OpenCode]({BASE}#opencode)",
         f"- [Python and R tutorial]({TUTORIAL.url}): {TUTORIAL.description}",
+        f"- [Iris Memory]({MEMORY.url}) — {MEMORY.description}",
+        f"- [Compare labeling styles]({ATLAS_PAGE.url}#memory) — A shared key and direct labels on the same 11 simulated leaf measurements.",
+        f"- [How to save a preference]({MEMORY.url}#try-memory) — Ask Iris to remember a choice explicitly. Ordinary edits apply once.",
+        f"- [Privacy and reproducible figures]({MEMORY.url}#controls) — Preferences are local. Saved projects retain their appearance after preferences change.",
         f"- [Editable figure atlas]({ATLAS_PAGE.url}): {ATLAS_PAGE.description}",
         f"- [Figure size calculator]({SIZE_PAGE.url}): {SIZE_PAGE.description}",
         f"- [Image resolution calculator]({SIZE_PAGE.url}#resolution)",

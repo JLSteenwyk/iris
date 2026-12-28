@@ -11,6 +11,9 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "tools"))
+from memory_privacy import check_archive
+
 ATLAS = Path("examples/scientific-plotting/atlas")
 SCRIPTS = Path("skills/iris/scripts")
 SOURCES = (
@@ -59,6 +62,9 @@ def build(dest):
         run(ATLAS / "render.py", tmp / "gallery")
         run(ATLAS / "check_projects.py", tmp / "gallery")
         shutil.copyfile(tmp / "gallery/index.html", kit / "Gallery.html")
+        demo = Path("examples/memory/demo.py")
+        if (kit / demo).is_file():
+            run(demo, "--out", "memory")
         run(SCRIPTS / "paper.py", "init", "study")
         run(SCRIPTS / "paper.py", "build", "study/paper.json", "--out", "manuscript")
         run(SCRIPTS / "paper.py", "audit", "manuscript", "--project", "study/paper.json")
@@ -98,6 +104,7 @@ def build(dest):
                 if p.is_file():
                     z.write(p, p.relative_to(tmp))
         with zipfile.ZipFile(packed) as z:
+            check_archive(z)
             if z.testzip() is not None:
                 raise ValueError("Archive validation failed.")
         with dest.open("xb") as file, packed.open("rb") as data:

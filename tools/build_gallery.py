@@ -14,6 +14,7 @@ from types import SimpleNamespace
 from xml.etree import ElementTree as ET
 
 import cns_gallery
+from memory_atlas import memory_feature, memory_page
 import pymupdf
 from atlas_pages import atlas_html, publish_projects
 from captions import CAPTIONS
@@ -24,6 +25,7 @@ from discovery import (
     CNS,
     GIT,
     HOME,
+    MEMORY,
     PLUGIN,
     SIZE_PAGE,
     SKILLS,
@@ -112,6 +114,11 @@ GITHUB = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" ar
 
 
 def shell(page, content):
+    memory = (
+        '<link rel="stylesheet" href="memory.css"><script defer src="memory.js"></script>'
+        if page == ATLAS_PAGE
+        else ""
+    )
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -125,7 +132,7 @@ def shell(page, content):
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
 <link rel="icon" type="image/svg+xml" href="emblem.svg">
 <link rel="stylesheet" href="site.css">
-<script src="site.js" defer></script>
+<script src="site.js" defer></script>{memory}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -198,7 +205,7 @@ def getting_started():
 <h3 id="published">Can Iris replot a published figure?</h3>
 <p>Yes. Give the <a href="iris.html">Iris plotting skill</a> the original panel and source data. Its CNS workflow covers <a href="cns.html#cell">published rates in Cell</a>, <a href="cns.html#nature">individual weights in Nature</a> and <a href="cns.html#science">grouped counts in Science</a>. <a href="cns.html#replot">See how to check a redraw</a>.</p>
 <h3 id="offline">Can I use Iris without an AI assistant?</h3>
-<p>Yes. Download the <a href="{GIT}/archive/refs/heads/main.zip">current source ZIP</a> for the CNS examples. Extract it and open <code>docs/index.html</code>. The <a href="{RELEASE}">versioned release kit</a> may contain earlier examples. The {source("LICENSE", "MIT license")} covers the original code and skill instructions. The {source("CREDITS.md", "datasets have their own terms")}.</p>
+<p>Yes. Download the <a href="{GIT}/archive/refs/heads/main.zip">current source ZIP</a> for the CNS examples. Extract it and open <code>docs/index.html</code>. The <a href="{RELEASE}">full release kit</a> includes the offline gallery and Iris Memory demo. The {source("LICENSE", "MIT license")} covers the original code and skill instructions. The {source("CREDITS.md", "datasets have their own terms")}.</p>
 <h3 id="cite">How do I cite Iris?</h3>
 <p>{esc(AUTHOR)}. <i>Iris</i>, version {esc(PLUGIN["version"])}. <a href="{GIT}">GitHub</a>. For work from the main branch, record the commit. Cite the dataset and plotting libraries separately.</p>
 <div class="resources">{source("CITATION.cff", "Citation file")}{source("skills/iris/references.bib", "Software references")}<a href="llms.txt">Plain text index</a><a href="sitemap.xml">Sitemap</a></div>
@@ -218,6 +225,7 @@ def method(slug):
         "integrate-evidence": ("atlas.html#spatial", "Calibrated image template"),
         "illustrate-science": ("atlas.html#library", "Editable drawing library"),
         "prototype-figure": ("atlas.html#mechanism-integrated", "Compare three model layouts"),
+        "learn-figure-style": ("atlas.html#memory", "Try Iris Memory on real data"),
         "stress-test-figure": ("atlas.html#distribution", "Distribution template"),
         "journal-ready": ("figure-size.html", "Calculate print size"),
         "improve-figure": ("figure-size.html#resolution", "Check raster resolution"),
@@ -326,7 +334,7 @@ def index():
 <span class="eyebrow kicker">Claude Code · Codex · OpenCode</span>
 <h1 id="title"><span>Iris</span></h1>
 <p class="tagline">The art of <em>scientific visualization.</em></p>
-<p>Iris brings {len(CASES)} open-source AI skills to scientific plotting, illustration and graphical abstracts.</p>
+<p>Explore {len(CASES)} open-source AI skills for scientific plotting and illustration. Save your preferences with <a href="memory.html">Iris Memory</a>.</p>
 <div class="actions"><a class="primary" href="#skills">Explore skills {ARROW}</a><a class="textlink" href="#install">How to install {ARROW}</a></div>
 </div>
 <div class="botanical">
@@ -339,6 +347,7 @@ def index():
 <span id="lens-keys" class="sr">Use the arrow keys to move. Hold Shift for finer steps. Home finds the two flowers with matching lengths. Escape closes the lens.</span>
 <span id="glass-help" class="glass-help" hidden>Move or tap to inspect. Home finds the ring.</span>
 </div></section>
+{memory_feature()}
 {cns_gallery.teaser(img, proof, ARROW)}
 {studies_section(STUDY_PAGES, img)}
 <section id="skills"><div class="catalog-title"><h2>Skill library<sup>{len(CASES)}</sup></h2>
@@ -510,6 +519,9 @@ def main():
     )
     (OUT / SIZE_PAGE.path).write_text(
         shell(SIZE_PAGE, calculator(img, source, BY_NAME["journal-ready"])), encoding="utf-8"
+    )
+    (OUT / MEMORY.path).write_text(
+        shell(MEMORY, memory_page(copybox, source, MEMORY.views[0], img)), encoding="utf-8"
     )
     (OUT / TUTORIAL.path).write_text(tutorial(), encoding="utf-8")
     (OUT / "index.html").write_text(index(), encoding="utf-8")

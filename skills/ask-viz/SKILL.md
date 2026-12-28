@@ -25,7 +25,7 @@ Find what the reader must be able to do. Identify the object the user has now, t
 | Trace a claim or exported mark back to source records | `verify-evidence` |
 | Find edge cases in reusable plotting code with controlled changes to the input | `stress-test-figure` |
 | Check a submission against placement and current venue rules | `journal-ready` |
-| Capture an explicitly expressed figure convention for reuse | `learn-figure-style` |
+| Remember a figure convention, review or forget preferences, rank examples or share an Iris Memory guide | `learn-figure-style` |
 
 For a plot with specified colors, use `iris` and apply the mapping. Use `colorblind-friendly` when the user wants to make a figure accessible to people with color vision differences, including requests that also need a new plot. A general figure review can flag an unreadable distinction without recommending a replacement palette.
 

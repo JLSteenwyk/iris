@@ -1,0 +1,16 @@
+{
+  "id": "Sapling",
+  "source": "Iris teaching dataset, six simulated saplings.",
+  "simulated": true,
+  "panels": [{
+    "kind": "paired",
+    "title": "Leaf length at two visits",
+    "fields": ["first", "second"],
+    "labels": ["Early", "Late"],
+    "show_complete": true,
+    "unit": "Length (mm)",
+    "limits": [8, 20]
+  }],
+  "caption": "One leaf per sapling at two visits. Lines join observations of the same leaf. A lone circle indicates a missing second measurement. Equal values are separated vertically.",
+  "alt": "Five complete pairs. Three leaves grew longer. S3 shortened, S4 held at 13 mm and S5 has no second measurement."
+}

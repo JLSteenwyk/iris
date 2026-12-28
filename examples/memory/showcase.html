@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iris Memory · From saplings to maize</title>
+<link rel="icon" href="iris.svg">
+<style>
+@font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2);font-weight:200 800}
+@font-face{font-family:Newsreader;src:url(fonts/newsreader-italic.woff2);font-weight:200 800;font-style:italic}
+@font-face{font-family:DM;src:url(fonts/dm-sans.woff2);font-weight:100 1000}
+*{box-sizing:border-box}
+body{background:#faf9f4;color:#14233a;margin:auto;width:min(92%,1200px);font:17px/1.52 DM,system-ui,sans-serif}
+header,nav,figcaption,.title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+header{border-bottom:1px solid #c8cfd8;padding:1.3rem 0}
+header b{font:500 1.8rem Newsreader,Georgia,serif;display:flex;align-items:center;gap:.55rem}
+small, .tag{font:.77rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:#1743aa}
+h1,h2{font:400 clamp(2.4rem,5.5vw,4.4rem)/1.02 Newsreader,Georgia,serif;letter-spacing:-.035em;text-wrap:balance;margin:.6rem 0}
+h2{font-size:clamp(2.1rem,4.5vw,3.2rem)}
+em,a{color:#1b47ae}
+a{text-underline-offset:4px}
+a:hover{color:#943412}
+p{margin:.3rem 0;max-width:60ch;color:#41516b}
+.title{padding:2.5rem 0 1.5rem;align-items:end}
+.title p{max-width:43ch}
+nav{justify-content:start;gap:.35rem;margin-bottom:1rem}
+button{background:transparent;color:inherit;padding:.7rem .9rem;min-height:44px;font:600 .96rem DM,system-ui,sans-serif;border:1px solid #bac4d4;border-radius:6px;cursor:pointer}
+button:hover{background:#ebf0fa}
+button[aria-pressed=true]{background:#1b47ae;color:white;border-color:#1b47ae}
+:focus-visible{outline:3px solid #b54a5c;outline-offset:4px}
+[hidden]{display:none!important}
+section{border-top:1px solid #c8cfd8;margin:3rem 0}
+figure{margin:0 0 1rem;background:white;border-radius:12px;border:1px solid #c8cfd8;padding:clamp(.75rem,2.4vw,1.7rem)}
+figure img{width:100%;display:block;height:auto;max-width:965px;margin:0 auto 1.5rem}
+figcaption{padding-top:1rem;border-top:1px solid #dbe0e3;font-size:.92rem;justify-content:start}
+figcaption b{margin-right:auto}
+.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.exchange{gap:clamp(1.8rem,5vw,4rem);padding-top:2.5rem}
+.exchange h2{font-size:clamp(2rem,3.8vw,2.75rem)}
+.exchange p{margin:.8rem 0;font-size:1rem}
+table{border-collapse:collapse;width:100%;font-size:clamp(.86rem,2.5vw,1rem);font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #c8cfd8;padding:.65rem .2rem;text-align:right}
+th:first-child{text-align:left}
+tbody th{font-weight:400}
+td strong{color:#1743aa}
+thead{color:#41516b}
+@media print{nav,button{display:none!important}figure{break-inside:avoid}body{background:white}#proofs figure{display:block!important}figure img{max-width:183mm}.side figure img{max-width:89mm}}
+aside{padding:1.25rem 1.5rem;border-left:3px solid #1b47ae;background:#eaf0fd;margin-top:1rem}
+aside p{max-width:none}
+footer{border-top:1px solid #c8cfd8;margin-top:3rem;padding:1.5rem 0 3rem;font-size:.94rem}
+footer p{max-width:90ch}
+details{margin-top:1rem}
+summary{font-weight:600;cursor:pointer;color:#1b47ae}
+code{overflow-wrap:anywhere}
+@media(max-width:740px){.side{grid-template-columns:1fr;gap:0}.title{padding:1.5rem 0 1rem}nav{display:grid;grid-template-columns:1fr 1fr}button{font-size:.89rem;padding-inline:.35rem}figcaption b{width:100%}}
+</style>
+</head>
+<body>
+<header><b><img width="42" height="42" src="iris.svg" alt="">Iris Memory</b><a href="report.json">Verification report</a></header>
+<main>
+<div class="title"><div><small>New session · Published data</small><h1>From saplings to <em>maize</em></h1></div>
+<p>“For paired measurements, keep the lines light and label the groups directly.” See how one saved request changes a different study.</p></div>
+<nav hidden aria-label="Compare the same 15 maize pairs">
+<button aria-controls="baseline" aria-pressed="false">Default</button>
+<button aria-controls="remembered" aria-pressed="true">With memory</button>
+<button aria-controls="restored" aria-pressed="false">After forgetting</button>
+<button aria-controls="replay" aria-pressed="false">Frozen replay</button>
+</nav>
+<div id="proofs">@MAIZE@</div>
+<aside><b id="note" role="status">Every view shows the same measurements.</b>
+<p>Pot I is the only pot with a negative mean difference. Its second pair reverses the trend by 21.3 cm.
+The ranges span the observed extremes. The plants and measuring guides are schematic.</p></aside>
+<section>
+<div class="title"><div><small>Original request · Simulated data</small><h2>What Iris learned</h2></div>
+<p>Six saplings, 11 measurements. Look for the reversal at S3, the tie at S4 and the missing visit at S5. The one-time edit became a default only after approval.</p></div>
+<div class="side">@VISITS@</div>
+<p>One unrelated overview was also rendered twice. Its pixels matched with and without memory. Compare the <a href="control/figure.pdf">original</a> and <a href="other/figure.pdf">new proof</a>.</p>
+</section>
+<section class="side exchange" aria-label="Two simulated exercises">
+<div><small>Two simulated researchers</small><h2>Share one convention</h2>
+<p>Both researchers imported the <a download href="shared-labels.json">same labeling guide</a> into their lab profiles. Each kept a personal choice about connecting lines. Open their proofs to compare the strokes in panel c.</p>
+<table aria-label="Two independent 183 mm exports"><thead><tr><th scope="col">Proof</th><th scope="col">Labeling</th><th scope="col">Line weight</th></tr></thead>
+<tbody><tr><th scope="row"><a href="lab-light/figure.pdf">Researcher 1</a></th><td>Direct</td><td>0.55 pt</td></tr>
+<tr><th scope="row"><a href="lab-standard/figure.pdf">Researcher 2</a></th><td>Direct</td><td>0.67 pt</td></tr></tbody></table>
+<p>The file contains one choice and its reason. The researchers’ names, private settings and measurements stay out of the guide.</p></div>
+<div><small>Gallery · Simulated feedback</small><h2>How reasons affect a match</h2>
+<p>A simulated lab rated the <a href="labels/figure.pdf">directly labeled saplings</a>. Higher scores move a reference up the list. The lab’s feedback left personal rankings unchanged.</p>
+<table id="ranking" aria-label="Retrieval scores for two unrated proofs"><thead><tr><th scope="col">Lab feedback</th><th scope="col"><a href="baseline/figure.pdf">Key</a></th><th scope="col"><a href="lab-standard/figure.pdf">Direct</a></th></tr></thead>
+<tbody>@RANKING@</tbody></table>
+<p>Structure, audience and width give both examples the same starting score. An explicit reason adds or removes two points. A vote alone creates no plotting rule.</p></div>
+</section>
+</main>
+<footer>
+<small>Source and limits</small>
+<p>Charles Darwin (1876), <cite>The Effects of Cross and Self Fertilisation in the Vegetable Kingdom</cite>, Table XCVII, p. 234. Fifteen pairs in four pots, converted from eighths of an inch before rounding.
+<a href="remembered/source.csv">Original records</a> · <a href="remembered/pairs.csv">Converted pairs</a> · <a href="remembered/appearance.json">Frozen choices</a></p>
+<p>The local demonstration used fresh processes and removed its temporary profiles. Select a figure to open a zoomable print PDF. The editable SVGs and source tables remain in this folder.</p>
+<details><summary>Reproduce this comparison</summary>
+<p>From an Iris checkout with the renderer dependencies installed, run <code>python examples/memory/demo.py --out build/another-run</code> with a new destination. Use <code>python examples/memory/benchmark.py --out build/memory-trial</code> for the six held-out projects and separate reader sheets.</p></details>
+</footer>
+<script>
+const notes = {
+  baseline: 'The key defines both groups. Each segment connects two pot means.',
+  remembered: 'The paired rule matched panel c. Direct names save a trip to the key, and light lines keep the means prominent.',
+  restored: 'The decisions were forgotten. This new render matches the original default pixel for pixel.',
+  replay: 'No profile was consulted. The saved appearance reproduced the approved proof pixel for pixel.'
+};
+const buttons = document.querySelectorAll('nav button');
+function show(button) {
+  const id = button.getAttribute('aria-controls');
+  for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+  for (const view of document.querySelectorAll('#proofs figure')) view.hidden = view.id !== id;
+  document.querySelector('#note').textContent = notes[id];
+}
+for (const b of buttons) b.addEventListener('click', () => show(b));
+document.querySelector('nav').hidden = false;
+show(buttons[1]);
+</script>
+</body>
+</html>

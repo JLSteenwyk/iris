@@ -7,6 +7,8 @@ import subprocess
 import zipfile
 from pathlib import Path
 
+from memory_privacy import check_archive
+
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "JLSteenwyk/iris"
 PREFIX = "Iris/"
@@ -53,6 +55,7 @@ def build(path):
         revision = zipfile.ZipInfo(PREFIX + "REVISION.txt", info.date_time)
         dst.writestr(revision, f"{REPO}\n{commit}\n")
     with zipfile.ZipFile(result) as final:
+        check_archive(final)
         if final.testzip() is not None:
             raise ValueError("Archive failed its integrity check.")
         for name in ("LICENSE", "README.md", "CREDITS.md", ".claude-plugin/plugin.json"):

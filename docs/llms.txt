@@ -1,6 +1,6 @@
 # Iris
 
-> Iris is a collection of 17 open-source skills for scientific figures in Claude Code, Codex and OpenCode. Explore editable plots, illustrations and graphical abstracts.
+> Iris is a collection of 17 open-source AI skills for scientific figures in Claude Code, Codex and OpenCode. Personalize plots with Iris Memory.
 
 Each skill page includes a worked example, a check, source files and a prompt. Examples distinguish observed data, simulations and schematic drawings.
 
@@ -11,6 +11,10 @@ Each skill page includes a worked example, a check, source files and a prompt. E
 - [Citing Iris](https://jlsteenwyk.com/iris/#cite) — Cite the software version, data and plotting libraries separately.
 - [Install all 17 skills in OpenCode](https://jlsteenwyk.com/iris/#opencode)
 - [Python and R tutorial](https://jlsteenwyk.com/iris/python-r.html): Rebuild the same illustrated bar chart with Matplotlib or ggplot2. Compare downloadable PDFs, inspect the scripts and check the counts behind each percentage.
+- [Iris Memory](https://jlsteenwyk.com/iris/memory.html) — Save figure preferences in Claude Code, Codex or OpenCode. Compare paired plots, share a lab convention and rebuild a saved figure after changing your defaults.
+- [Compare labeling styles](https://jlsteenwyk.com/iris/atlas.html#memory) — A shared key and direct labels on the same 11 simulated leaf measurements.
+- [How to save a preference](https://jlsteenwyk.com/iris/memory.html#try-memory) — Ask Iris to remember a choice explicitly. Ordinary edits apply once.
+- [Privacy and reproducible figures](https://jlsteenwyk.com/iris/memory.html#controls) — Preferences are local. Saved projects retain their appearance after preferences change.
 - [Editable figure atlas](https://jlsteenwyk.com/iris/atlas.html): Search 22 editable scientific figure projects. Compare 11 layouts at 89 and 183 mm, inspect PDFs and download the inputs, styles and rebuild instructions.
 - [Figure size calculator](https://jlsteenwyk.com/iris/figure-size.html): Calculate printed font size, effective image resolution and required pixels for journal figures. Compare scaled and recomposed single-column figures.
 - [Image resolution calculator](https://jlsteenwyk.com/iris/figure-size.html#resolution)

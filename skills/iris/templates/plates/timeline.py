@@ -241,9 +241,12 @@ def render(s, rows, opt, assets):
     def trace(key, track, y, mid, role, kind):
         coords = [(t, track.get(t)) for t in schedule]
         color, shape = s.identity(kind, *s.role(role))
+        light = (
+            kind == "individual" and (assets or {}).get("appearance", {}).get("lines") == "light"
+        )
         for (t, a), (u, b) in itertools.pairwise(coords):
             if a is not None and b is not None and u - t <= gap:
-                p.rule(x(t), y(a), x(u), y(b), color, 0.85)
+                p.rule(x(t), y(a), x(u), y(b), color, 0.55 if light else 0.85)
         for t, v in coords:
             ypos = y(v) if v is not None else mid
             gid = p.record(key, x(t), ypos, v, kind, time=t)
