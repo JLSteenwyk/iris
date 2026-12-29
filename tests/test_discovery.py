@@ -384,6 +384,14 @@ class DiscoveryTest(unittest.TestCase):
                                 archive.read(f), bundle.read(prefix + f), name + "/" + f
                             )
 
+    def test_badges(self):
+        readme = (ROOT / "README.md").read_text()
+        self.assertIn("https://skills.sh/jlsteenwyk/iris", self.docs[BASE].hrefs)
+        for url in ("skills.sh/b/jlsteenwyk/iris", "img.shields.io/github/stars/JLSteenwyk/iris",
+                    f"img.shields.io/badge/included_skills-{len(CASES)}-", f"img.shields.io/badge/AI_clients-{COUNT}-",
+                    "img.shields.io/badge/license-MIT-"):
+            self.assertIn("https://" + url, readme)
+
     def test_clients(self):
         self.assertIn("agents", self.docs[BASE].ids)
         self.assertIn(f"{COUNT} AI clients", self.docs[BASE].tags["title"])

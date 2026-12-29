@@ -276,6 +276,18 @@ footer nav,
   line-height: 1.5;
   letter-spacing: -0.016em;
 }
+.install-count {
+  display: inline-flex;
+  align-items: center;
+  gap: .25em;
+  margin-top: 18px;
+  font: 500 .94rem/1.5 var(--sans);
+  color: var(--blue);
+  text-decoration: none;
+}
+.install-count span {font-weight: 700}
+.install-count:hover {text-decoration: underline}
+.install-count .arrow {width: .95em; height: .95em}
 .actions {
   margin-top: clamp(25px, 2.3vw, 40px);
   gap: clamp(23px, 2.4vw, 43px);

@@ -3,6 +3,17 @@
 // Every case is a static document. Enhancement is local to this page.
 const one = (q, el = document) => el.querySelector(q);
 const all = (q, el = document) => Array.from(el.querySelectorAll(q));
+// Keep offline copies self-contained. Read only the public badge label.
+const installs = one('.install-count span');
+if (installs && location.origin === 'https://jlsteenwyk.com') {
+  fetch('https://www.skills.sh/b/jlsteenwyk/iris', { credentials: 'omit', referrerPolicy: 'no-referrer' })
+    .then(response => response.ok ? response.text() : '')
+    .then(svg => {
+      const count = svg.match(/<svg\b[^>]*\baria-label=["']Skills: ([0-9][0-9,.]*[KMB]?)["']/i);
+      if (count) installs.textContent = count[1] + (count[1] === '1' ? ' skill install' : ' skill installs');
+    })
+    .catch(() => {}); // The directory link remains usable if the badge is unavailable.
+}
 // Browsers can block sibling caption files when the kit opens from disk.
 if (location.protocol === 'file:') {
   for (const track of all('track[data-offline]')) {

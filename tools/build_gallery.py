@@ -348,6 +348,7 @@ def index():
 <p class="tagline">The art of <em>scientific visualization.</em></p>
 <p>Plot and illustrate data with Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenCode and <a href="#agents">more</a>. Save your preferences with <a href="memory.html">Iris Memory</a>.</p>
 <div class="actions"><a class="primary" href="#skills">Explore skills {ARROW}</a><a class="textlink" href="#install">How to install {ARROW}</a></div>
+<a class="install-count" href="https://skills.sh/jlsteenwyk/iris" title="Counts individual skill installs. One person can install multiple skills."><span>View skill installs</span> on skills.sh {ARROW}</a>
 </div>
 <div class="botanical">
 {plate()}

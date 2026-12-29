@@ -18,7 +18,7 @@ async function cover() {
     await page.goto(pathToFileURL(path.join(docs, 'index.html')).href);
     await page.addStyleTag({
       content: `
-      .top, .actions, .plate-tools, .plate-key, .skip, #skills, #studies, .spotlight, #install, footer {display:none;}
+      .top, .actions, .install-count, .plate-tools, .plate-key, .skip, #skills, #studies, .spotlight, #install, footer {display:none;}
       .wrap {width:100%;}
       .hero {height:630px; padding:0 35px 0 68px;grid-template-columns:46fr 54fr;}
       .intro h1 {font-size:178px; margin:34px 0 0;}

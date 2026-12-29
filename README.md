@@ -1,5 +1,11 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="brand/iris-dark.svg"><img src="brand/iris.svg" width="44" height="44" align="absmiddle" alt=""></picture> Iris
 
+[![Skill installs on skills.sh](https://skills.sh/b/jlsteenwyk/iris "Recorded skill installs across the collection")](https://skills.sh/jlsteenwyk/iris)
+[![GitHub stars](https://img.shields.io/github/stars/JLSteenwyk/iris?style=flat&color=1b47ae&label=stars)](https://github.com/JLSteenwyk/iris/stargazers)
+[![17 skills](https://img.shields.io/badge/included_skills-17-1b47ae)](https://jlsteenwyk.com/iris/#skills)
+[![77 AI clients](https://img.shields.io/badge/AI_clients-77-1b47ae)](https://jlsteenwyk.com/iris/#agents)
+[![MIT license](https://img.shields.io/badge/license-MIT-1b47ae)](LICENSE)
+
 *The art of scientific visualization.*
 
 **Iris is a collection of 17 open-source scientific visualization skills.** Install Iris with the Skills CLI for **Claude Code, Codex, OpenCode, Cursor, GitHub Copilot, Gemini CLI, Windsurf, Cline, Antigravity, Posit Assistant and more.** Turn a data table into a scientific figure, draw the anatomy behind a measurement, or build a graphical abstract. Each worked example includes a prompt, source files and a check you can repeat.
