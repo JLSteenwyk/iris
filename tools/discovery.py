@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+from agent_targets import COUNT, TARGETS
 from atlas_pages import LAYOUTS
 from captions import CAPTIONS
 from cases import CASES, View
@@ -60,8 +61,8 @@ class Page:
 
 HOME = Page(
     "",
-    "Iris · Scientific visualization for Claude Code, Codex and OpenCode",
-    f"Iris is a collection of {len(CASES)} open-source AI skills for scientific figures in Claude Code, Codex and OpenCode. Personalize plots with Iris Memory.",
+    f"Iris · Scientific visualization skills for {COUNT} AI clients",
+    f"Install {len(CASES)} scientific figure skills for Claude Code, Codex, OpenCode, Cursor, GitHub Copilot, Gemini CLI and more. Personalize plots with Iris Memory.",
 )
 CNS = Page(
     "cns.html",
@@ -110,7 +111,7 @@ STUDY_PAGES = {
 MEMORY = Page(
     "memory.html",
     "Iris Memory | Personalized scientific plots and lab styles",
-    "Save figure preferences in Claude Code, Codex or OpenCode. Compare paired plots, share a lab convention and rebuild a saved figure after changing your defaults.",
+    "Save local figure preferences across AI assistant sessions. Compare paired plots, share a lab convention and rebuild a saved figure after changing your defaults.",
     (View("Paired means", "docs/memory/iris-remembered.pdf",
           "Maize heights in four pots. Only pot I has a lower crossed mean. Panel c labels both groups beside their marks."),),
     "Iris Memory",
@@ -413,6 +414,8 @@ def indexes(out, proof):
         f"- [Install Iris]({BASE}#install) — Choose assistant and skills with `npx skills@latest add {GIT.removeprefix('https://github.com/')}`.",
         f"- [What to supply]({BASE}#inputs) — Provide a table, units, the record or pairing key and the reader’s question.",
         f"- [Citing Iris]({BASE}#cite) — Cite the software version, data and plotting libraries separately.",
+        f"- [Choose a client]({BASE}#agents) — Project installs verified for {COUNT} named clients plus Universal. Runtime discovery verified in Claude Code, Codex and OpenCode. Rendering requires shell access and dependencies. Memory requires persistent local storage.",
+        "- Skills CLI project targets — " + ", ".join(f"{name} (`-a {key}`)" for name, key, _ in TARGETS),
         f"- [Install all {len(CASES)} skills in OpenCode]({BASE}#opencode)",
         f"- [Python and R tutorial]({TUTORIAL.url}): {TUTORIAL.description}",
         f"- [Iris Memory]({MEMORY.url}) — {MEMORY.description}",

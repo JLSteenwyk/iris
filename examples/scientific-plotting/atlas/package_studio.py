@@ -93,7 +93,11 @@ def build(dest):
         landing = kit / "Start-here.html"
         shutil.copyfile(kit / ATLAS / "start.html.in", landing)
         for url in re.findall(r'(?:href|src)="([^"]+)"', landing.read_text(encoding="utf-8")):
-            if not (kit / url).is_file():
+            path, _, anchor = url.partition("#")
+            destination = kit / path
+            if not destination.is_file() or (
+                anchor and f'id="{anchor}"' not in destination.read_text(encoding="utf-8")
+            ):
                 raise ValueError(f"Missing startup file {url}.")
         (kit / "REVISION.txt").write_text(
             f"JLSteenwyk/iris\n{commit}\n", encoding="utf-8"

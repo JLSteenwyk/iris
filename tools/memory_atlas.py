@@ -143,9 +143,9 @@ def memory_page(copybox, source, view, img):
 <section class="memory-guide" id="try-memory">
 <div><span class="eyebrow kicker">01 &nbsp; / &nbsp; Save a preference</span>
 <h2>Which edits should Iris remember?</h2></div>
-<div><p>Start with <a href="./#install">the iris skill</a> in Claude Code, Codex or OpenCode. An ordinary correction applies to one figure. Ask Iris to remember a choice to reuse it across sessions.</p>
+<div><p>Start with <a href="./#install">the iris skill</a> in a <a href="./#agents">compatible assistant</a>. Use a session that can run Python and write to the same local profile each time. An ordinary correction applies to one figure. Ask Iris to remember a choice to reuse it across sessions.</p>
 {copybox(prompt, "paired measurement prompt", "wide")}
-<p>With a direct install, start with <code>/iris</code> in Claude Code, <code>$iris</code> in Codex or “Use the iris skill” in OpenCode. The Claude Code plugin uses <code>/iris:iris</code>.</p>
+<p>With a direct install, start with <code>/iris</code> in Claude Code, <code>$iris</code> in Codex or “Use the iris skill” in OpenCode, Cursor, GitHub Copilot, Gemini CLI and other skill-aware clients. The Claude Code plugin uses <code>/iris:iris</code>.</p>
 <p>In a fresh session using the same local profile, ask “Draw Darwin’s maize example. Why did you use those labels?”</p></div></section>
 <section class="memory-guide" id="paired">
 <div><span class="eyebrow kicker">02 &nbsp; / &nbsp; Check the evidence</span>

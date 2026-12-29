@@ -43,6 +43,10 @@ The tests cover approvals, scopes, concurrent writers, migration, recovery, froz
 
 For a packaging check, build both archives from a clean revision as described in [the contribution guide](../CONTRIBUTING.md). Open `Iris/Start-here.html` in the full kit and follow the maize memory link without a network connection. Both packagers and the public tree check reject profiles, recovery files and private gallery reviews, including those inside nested ZIPs. They recognize Iris formats. Inspect the rest of a distribution for private material separately.
 
+### Client compatibility
+
+The directory follows the [Skills CLI project targets](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). With `skills@1.12.2` on PATH and an isolated home and cache, run `python tests/agent_installs.py` or pass the extracted compact Iris directory as its argument. Each of 77 clients and the Universal fallback gets a fresh project. Check all 17 folders, compare files (allowing Eve’s equivalent YAML formatting), and run the installed Memory choices command. This tests packaging independently of client discovery. To refresh the directory, update `tools/agent_targets.py`, run `python tools/agent_targets.py` and rebuild the gallery. Verify the installed clients separately.
+
 From separate disposable projects, install the extracted compact kit using `npx skills@1.12.2 add /path/to/Iris -p --copy -a codex --skill '*' -y`. Repeat with `claude-code` and `opencode`. Use an isolated home, configuration and cache directories, and one absolute test-only `IRIS_MEMORY_DIR` for all three. Confirm the following before trying conversational prompts.
 
 | Local client tested | Direct install path | Runtime discovery check |

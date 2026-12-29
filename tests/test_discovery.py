@@ -17,6 +17,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 sys.path.insert(0, str(ROOT / "tools"))
+from agent_targets import COUNT, TARGETS, directory
 from atlas_pages import ARCHIVE, LAYOUTS, WIDTHS, archive_name
 from captions import CAPTIONS
 from cases import CASES
@@ -383,11 +384,22 @@ class DiscoveryTest(unittest.TestCase):
                                 archive.read(f), bundle.read(prefix + f), name + "/" + f
                             )
 
+    def test_clients(self):
+        self.assertIn("agents", self.docs[BASE].ids)
+        self.assertIn(f"{COUNT} AI clients", self.docs[BASE].tags["title"])
+        for file in ("README.md", "tools/skills-readme.md"):
+            self.assertIn(directory(), (ROOT / file).read_text())
+        index = (DOCS / "index.html").read_text()
+        llms = (DOCS / "llms.txt").read_text()
+        for name, key, folder in TARGETS:
+            self.assertIn(f'value="{key}" data-folder="{folder}"', index)
+            self.assertIn(f"{name} (`-a {key}`)", llms)
+
     def test_opencode_quick_start(self):
         command = "npx skills@latest add JLSteenwyk/iris -a opencode --skill '*' -y"
         self.assertIn(command, (ROOT / "README.md").read_text())
         self.assertIn("opencode", self.docs[BASE].ids)
-        self.assertIn("OpenCode", self.docs[BASE].tags["title"])
+        self.assertIn("OpenCode", self.docs[BASE].tags["description"])
         self.assertIn(BASE + "#opencode", (DOCS / "llms.txt").read_text())
         self.assertIn("iris.html#opencode-prompt", self.docs[BASE].hrefs)
         for url in self.skills:

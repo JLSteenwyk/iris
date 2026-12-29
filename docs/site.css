@@ -706,9 +706,22 @@ footer {
 #opencode .copybox {
   margin-bottom: 12px;
 }
-#opencode code span {
-  white-space: nowrap;
+#client {
+  width: 100%;
+  background: white;
+  color: var(--ink);
+  font: 1.1rem var(--sans);
+  padding: 12px;
+  border: 1px solid var(--blue);
+  border-radius: 7px;
+  margin-top: 12px;
 }
+#opencode #client-check {
+  font: .86rem/1.55 var(--mono);
+  color: var(--blue);
+}
+#opencode code span {white-space: nowrap}
+#agents {scroll-margin-top: 32px}
 .install h3 {
   font-size: 1.08rem;
 }

@@ -2,9 +2,9 @@
 
 *The art of scientific visualization.*
 
-**Iris is a collection of 17 open-source scientific visualization skills for Claude Code, Codex and OpenCode.** Turn a data table into a scientific figure, draw the anatomy behind a measurement, or build a graphical abstract. Each worked example includes a prompt, source files and a check you can repeat.
+**Iris is a collection of 17 open-source scientific visualization skills.** Install Iris with the Skills CLI for **Claude Code, Codex, OpenCode, Cursor, GitHub Copilot, Gemini CLI, Windsurf, Cline, Antigravity, Posit Assistant and more.** Turn a data table into a scientific figure, draw the anatomy behind a measurement, or build a graphical abstract. Each worked example includes a prompt, source files and a check you can repeat.
 
-[Explore all 17 skills](https://jlsteenwyk.com/iris/) · [Install](#install) · [OpenCode quick start](#opencode) · [Release downloads](https://github.com/JLSteenwyk/iris/releases/latest) · [Browse 22 editable projects](https://jlsteenwyk.com/iris/atlas.html)
+[Explore all 17 skills](https://jlsteenwyk.com/iris/) · [Install](#install) · [77 clients](#supported-clients) · [Release downloads](https://github.com/JLSteenwyk/iris/releases/latest) · [Browse 22 editable projects](https://jlsteenwyk.com/iris/atlas.html)
 
 ## Iris Memory
 
@@ -31,7 +31,7 @@ To try a visual choice, open `docs/atlas.html` in a browser and choose **Try Iri
 |---|---|
 | Claude Code | `/iris For paired measurements, keep the specimen lines light and label the groups directly. Remember that for me. Draw the maize example and explain the changes.` |
 | Codex | `Use $iris. For paired measurements, keep the specimen lines light and label the groups directly. Remember that for me. Draw the maize example and explain the changes.` |
-| OpenCode | `Use the iris skill. For paired measurements, keep the specimen lines light and label the groups directly. Remember that for me. Draw the maize example and explain the changes.` |
+| OpenCode, Cursor, Gemini CLI, GitHub Copilot and other skill-aware clients | `Use the iris skill. For paired measurements, keep the specimen lines light and label the groups directly. Remember that for me. Draw the maize example and explain the changes.` |
 
 In a new session, ask “Use my usual paired style on these observations. Keep a key for this figure only.” To remove just one preference, ask “Forget my direct-label rule. Keep the light lines.” With a namespaced install, use the skill name shown by your client.
 
@@ -65,6 +65,107 @@ npx skills@latest add JLSteenwyk/iris
 
 To install only the main skill, append `--skill iris`. The full set includes 16 specialist skills. To install only the color accessibility skill, use `--skill colorblind-friendly`.
 
+### Supported clients
+
+[Choose your client and copy its install command](https://jlsteenwyk.com/iris/#agents). For example, install all 17 skills in a Cursor project with
+
+```sh
+npx skills@1.12.2 add JLSteenwyk/iris -p --copy -a cursor --skill '*' -y
+```
+
+Replace `cursor` with the CLI name for your client, such as `github-copilot`, `gemini-cli`, `windsurf`, `cline`, `posit-assistant`, `zed` or `antigravity`. Start a new session in the project and ask “Use the iris skill to plot my paired measurements. Show every observation and flag missing pairs.”
+
+We checked project installs for **77 named clients** plus Universal. We also verified skill discovery in Claude Code, Codex and OpenCode. Use a client mode with Agent Skills support. Rendering needs a local shell and the plotting dependencies. Memory also needs a writable profile that persists across sessions.
+
+<!-- targets -->
+<details><summary>All 77 clients and the Universal option · project folders and CLI names</summary>
+
+Verified with [Skills CLI 1.12.2](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Each target installed all 17 skills and ran the local Memory choices command. Discovery means the client itself also listed Iris. Model responses and tool permissions vary.
+
+| Client | CLI option | Project folder | Checked |
+|---|---|---|---|
+| AdaL | `-a adal` | `.adal/skills/` | Install |
+| AiderDesk | `-a aider-desk` | `.aider-desk/skills/` | Install |
+| Amp | `-a amp` | `.agents/skills/` | Install |
+| Antigravity | `-a antigravity` | `.agents/skills/` | Install |
+| Antigravity CLI | `-a antigravity-cli` | `.agents/skills/` | Install |
+| AstrBot | `-a astrbot` | `data/skills/` | Install |
+| Augment | `-a augment` | `.agents/skills/` | Install |
+| Autohand Code CLI | `-a autohand-code` | `.agents/skills/` | Install |
+| Claude Code | `-a claude-code` | `.claude/skills/` | Install + discovery |
+| Cline | `-a cline` | `.agents/skills/` | Install |
+| Code Studio | `-a codestudio` | `.agents/skills/` | Install |
+| CodeArts Agent | `-a codearts-agent` | `.codeartsdoer/skills/` | Install |
+| CodeBuddy | `-a codebuddy` | `.codebuddy/skills/` | Install |
+| Codemaker | `-a codemaker` | `.codemaker/skills/` | Install |
+| Codex | `-a codex` | `.agents/skills/` | Install + discovery |
+| Command Code | `-a command-code` | `.agents/skills/` | Install |
+| Continue | `-a continue` | `.continue/skills/` | Install |
+| Cortex Code | `-a cortex` | `.agents/skills/` | Install |
+| Crush | `-a crush` | `.agents/skills/` | Install |
+| Cursor | `-a cursor` | `.agents/skills/` | Install |
+| Deep Agents | `-a deepagents` | `.agents/skills/` | Install |
+| Devin for Terminal | `-a devin` | `.agents/skills/` | Install |
+| Dexto | `-a dexto` | `.agents/skills/` | Install |
+| Droid | `-a droid` | `.agents/skills/` | Install |
+| Eve | `-a eve` | `agent/skills/` | Install |
+| Firebender | `-a firebender` | `.agents/skills/` | Install |
+| ForgeCode | `-a forgecode` | `.forge/skills/` | Install |
+| fx | `-a fx` | `.agents/skills/` | Install |
+| Gemini CLI | `-a gemini-cli` | `.agents/skills/` | Install |
+| GitHub Copilot | `-a github-copilot` | `.agents/skills/` | Install |
+| Goose | `-a goose` | `.agents/skills/` | Install |
+| Grok Build | `-a grok` | `.agents/skills/` | Install |
+| Hermes Agent | `-a hermes-agent` | `.agents/skills/` | Install |
+| IBM Bob | `-a bob` | `.bob/skills/` | Install |
+| inference.sh | `-a inference-sh` | `.inferencesh/skills/` | Install |
+| Jazz | `-a jazz` | `.jazz/skills/` | Install |
+| Junie | `-a junie` | `.agents/skills/` | Install |
+| Kilo Code | `-a kilo` | `.agents/skills/` | Install |
+| Kimchi | `-a kimchi` | `.agents/skills/` | Install |
+| Kimi Code CLI | `-a kimi-code-cli` | `.agents/skills/` | Install |
+| Kiro CLI | `-a kiro-cli` | `.agents/skills/` | Install |
+| Kode | `-a kode` | `.kode/skills/` | Install |
+| Lingma | `-a lingma` | `.lingma/skills/` | Install |
+| Loaf | `-a loaf` | `.agents/skills/` | Install |
+| MCPJam | `-a mcpjam` | `.agents/skills/` | Install |
+| MiniMax Code | `-a minimax-code` | `.agents/skills/` | Install |
+| Mistral Vibe | `-a mistral-vibe` | `.agents/skills/` | Install |
+| Moxby | `-a moxby` | `.moxby/skills/` | Install |
+| Mux | `-a mux` | `.agents/skills/` | Install |
+| Neovate | `-a neovate` | `.neovate/skills/` | Install |
+| Ona | `-a ona` | `.agents/skills/` | Install |
+| OpenClaw | `-a openclaw` | `.agents/skills/` | Install |
+| OpenCode | `-a opencode` | `.agents/skills/` | Install + discovery |
+| OpenHands | `-a openhands` | `.agents/skills/` | Install |
+| Pi | `-a pi` | `.agents/skills/` | Install |
+| Pochi | `-a pochi` | `.agents/skills/` | Install |
+| Posit Assistant | `-a posit-assistant` | `.agents/skills/` | Install |
+| PromptScript | `-a promptscript` | `.agents/skills/` | Install |
+| Qoder | `-a qoder` | `.agents/skills/` | Install |
+| Qoder CN | `-a qoder-cn` | `.agents/skills/` | Install |
+| Qwen Code | `-a qwen-code` | `.agents/skills/` | Install |
+| Reasonix | `-a reasonix` | `.agents/skills/` | Install |
+| Replit | `-a replit` | `.agents/skills/` | Install |
+| Roo Code | `-a roo` | `.agents/skills/` | Install |
+| Rovo Dev | `-a rovodev` | `.agents/skills/` | Install |
+| Sarvam Code | `-a sarvam-code` | `.agents/skills/` | Install |
+| Tabnine CLI | `-a tabnine-cli` | `.agents/skills/` | Install |
+| Terramind | `-a terramind` | `.terramind/skills/` | Install |
+| Tinycloud | `-a tinycloud` | `.tinycloud/skills/` | Install |
+| Trae | `-a trae` | `.trae/skills/` | Install |
+| Trae CN | `-a trae-cn` | `.trae/skills/` | Install |
+| Universal | `-a universal` | `.agents/skills/` | Install |
+| Warp | `-a warp` | `.agents/skills/` | Install |
+| Windsurf | `-a windsurf` | `.agents/skills/` | Install |
+| ZCode | `-a zcode` | `.agents/skills/` | Install |
+| Zed | `-a zed` | `.agents/skills/` | Install |
+| Zencoder | `-a zencoder` | `.agents/skills/` | Install |
+| Zenflow | `-a zenflow` | `.agents/skills/` | Install |
+
+</details>
+<!-- /targets -->
+
 ### OpenCode
 
 To install all 17 skills for [OpenCode](https://opencode.ai/docs/skills/), run this in your project directory.
@@ -77,7 +178,7 @@ OpenCode discovers the skills in `.agents/skills/`. Start a new session in the s
 
 > Use the iris skill to plot paired measurements from measurements.csv. Show each subject, flag missing pairs and export an editable SVG.
 
-Choose **OpenCode** on any [skill page](https://jlsteenwyk.com/iris/iris.html#opencode-prompt) to copy a prompt for that skill. The [Python and R dependencies](#rebuild-a-first-figure) are separate. For the Python renderer, activate a virtual environment with Python 3.12 or newer and run `python -m pip install -r .agents/skills/iris/requirements.txt`.
+Choose **OpenCode & others** on any [skill page](https://jlsteenwyk.com/iris/iris.html#opencode-prompt) to copy a prompt for that skill. The [Python and R dependencies](#rebuild-a-first-figure) are separate. For the Python renderer, activate a virtual environment with Python 3.12 or newer and run `python -m pip install -r .agents/skills/iris/requirements.txt`.
 
 ### Claude Code and Codex
 
@@ -132,7 +233,7 @@ The main skill works on its own. Use a specialist when a particular step needs m
 
 The illustrated cases use original drawings, measured geometry where available and the [ggpubfigs and pypubfigs themes](skills/iris/references/style.md). The [composition guide](skills/iris/references/illustrated-series.md) explains how to borrow reading strategies from a figure reference and build new artwork from the study itself.
 
-Iris preserves the colors in your figure. To make it readable without relying on color alone, ask OpenCode to use the `colorblind-friendly` skill, use `$colorblind-friendly` in Codex or run `/colorblind-friendly` in a direct Claude Code install. [Compare the original and revised curves](https://jlsteenwyk.com/iris/vision/) or [review a saved figure](skills/colorblind-friendly/SKILL.md) in grayscale and three simulated color vision views.
+Iris preserves the colors in your figure. To make it readable without relying on color alone, ask your assistant to use the `colorblind-friendly` skill, use `$colorblind-friendly` in Codex or run `/colorblind-friendly` in a direct Claude Code install. [Compare the original and revised curves](https://jlsteenwyk.com/iris/vision/) or [review a saved figure](skills/colorblind-friendly/SKILL.md) in grayscale and three simulated color vision views.
 
 ## Cell, Nature and Science figures
 

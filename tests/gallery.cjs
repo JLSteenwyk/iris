@@ -137,10 +137,19 @@ async function catalog(page) {
   await opening(page);
   assert.equal(await page.locator('.top .brand').textContent(), 'Iris');
   assert.equal(await page.locator('.intro h1').textContent(), 'Iris');
-  assert.match(await page.locator('.intro .kicker').textContent(), /OpenCode/);
+  assert.match(await page.locator('.intro .kicker').textContent(), /77 AI clients/);
   const installs = await page.locator('#install .copybox code').allTextContents();
-  assert.equal(installs[0], 'npx skills@latest add JLSteenwyk/iris');
-  assert.equal(installs[1], "npx skills@latest add JLSteenwyk/iris -a opencode --skill '*' -y");
+  assert.equal(installs[1], 'npx skills@latest add JLSteenwyk/iris');
+  const prefix = "npx skills@1.12.2 add JLSteenwyk/iris -p --copy -a ";
+  assert.equal(installs[0], prefix + "opencode --skill '*' -y");
+  const client = page.locator('#client');
+  assert.equal(await client.locator('option').count(), 78);
+  for (const [key, path] of [['cursor','.agents'], ['claude-code','.claude'], ['eve','agent'], ['opencode','.agents']]) {
+    await client.selectOption(key);
+    assert.equal(await page.locator('#client-path').textContent(), path + '/skills/');
+    assert.equal(await page.locator('.client-pip code').textContent(), 'python -m pip install -r ' + path + '/skills/iris/requirements.txt');
+    assert.equal(await page.locator('#opencode .copybox code').textContent(), prefix + key + " --skill '*' -y");
+  }
   assert.equal(installs[2], '/plugin marketplace add JLSteenwyk/iris\n/plugin install iris@iris');
   assert(installs.includes('python -m pip install -r .agents/skills/iris/requirements.txt'));
   const links = await page.locator('a.case-link').evaluateAll((els) => els.map((a) => a.href));
@@ -161,8 +170,8 @@ async function catalog(page) {
   await page.locator('#opencode .copy').click();
   await page.locator('#opencode .copy').filter({ hasText: /Copied|Selected/ }).waitFor();
   if (!offline)
-    assert.equal(installs[1], await page.evaluate(() => navigator.clipboard.readText()));
-  await page.locator('#install .copy').first().click();
+    assert.equal(installs[0], await page.evaluate(() => navigator.clipboard.readText()));
+  await page.locator('#install .copy').nth(1).click();
   if (!offline)
     assert.match(
       await page.evaluate(() => navigator.clipboard.readText()),

@@ -75,7 +75,7 @@ footer{border-top:1px solid #c5d4dc;margin-top:25px}
 </div></section>
 <section id="make"><h2>Make your own</h2>
 <details open><summary>Work with a coding assistant</summary>
-<p>Open the extracted folder as a workspace. Use the included <a href="skills/iris/SKILL.md">Iris skill</a> or install that folder in your assistant’s skills directory. For a first pass, try this request.</p>
+<p>Open the extracted folder as a workspace. Use the included <a href="skills/iris/SKILL.md">Iris skill</a> or <a href="docs/index.html#agents">find your assistant’s install command and project folder</a>. For a first pass, try this request.</p>
 <blockquote>Use skills/iris/SKILL.md to rebuild study/paper.json. Show me the missing observation in the time series and one individual moving against the median. Explain how to adapt this project to my data. Keep all source files intact.</blockquote>
 <p>For a study, provide the actual observations, figure question, units, biological references and intended print width. Use approved storage and review permissions before sharing any source data.</p></details>
 <details><summary>Rebuild from a terminal</summary><p>From this extracted folder, use a Python 3.12 or newer virtual environment. Installing dependencies can require internet access. The included proofs and gallery work offline.</p>

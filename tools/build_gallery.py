@@ -35,6 +35,7 @@ from discovery import (
     indexes,
     publish_viewer,
 )
+from agent_targets import CLI, COUNT, DISCOVERY, TARGETS
 from frontispiece import plate
 from icon import build as build_icons
 from methods import METHODS, SOURCES
@@ -48,7 +49,7 @@ OUT = ROOT / "docs"
 REPO = GIT.removeprefix("https://github.com/")
 RELEASE = f"{GIT}/releases/latest"
 COMMAND = f"npx skills@latest add {REPO}"
-OPENCODE = (*COMMAND.rsplit(" ", 1), "-a opencode", "--skill '*' -y")
+INSTALL = f"npx skills@{CLI} add {REPO} -p --copy"
 CLAUDE = f"/plugin marketplace add {REPO}\n/plugin install iris@iris"
 BY_NAME = {c.slug: c for c in CASES}
 SECTIONS = ("Draw", "Arrange", "Explain", "Check", "Guide")
@@ -171,33 +172,44 @@ def copybox(code, desc, kind=""):
 
 
 def install():
+    options = "".join(
+        f'<option value="{key}" data-folder="{path}" data-discovery="{int(key in DISCOVERY)}"'
+        f'{" selected" if key == "opencode" else ""}>{esc(name)}</option>'
+        for name, key, path in TARGETS
+    )
     return f"""<section id="install" class="install">
 <div><span class="eyebrow kicker">Get started</span><h2>Install Iris</h2>
-<p>Run the Skills CLI in your project to choose your assistant and skills. Start with <code>/iris</code> in Claude Code, <code>$iris</code> in Codex or “Use the iris skill” in <a href="#opencode">OpenCode</a>.</p>
+<p>Choose your assistant for a project install. Run the command from your project folder and open a fresh session.</p>
+<p>The Skills CLI installed all {len(CASES)} skills for {COUNT} named clients plus Universal. We also verified that Claude Code, Codex and OpenCode discover Iris.</p>
+<p>Use a mode that supports Agent Skills. Rendering requires shell access and dependencies. Iris Memory needs persistent local storage.</p>
+<p>{source("tests/README.md", "How we tested compatibility")}</p>
 <a class="textlink" href="{GIT}/archive/refs/heads/main.zip">Download current source (ZIP) {ARROW}</a></div>
 <div class="setup">
-<h3>Skills CLI</h3>
+<div id="agents"><div id="opencode">
+<h3><label for="client">Choose your assistant</label></h3>
+<select id="client" data-install="{INSTALL}" disabled>{options}</select>
+<p id="client-check" aria-live="polite">OpenCode · Install and discovery verified</p>
+{copybox((INSTALL, "-a opencode", "--skill '*' -y"), "project install command")}
+<p>Project folder &nbsp;<code id="client-path">.agents/skills/</code></p>
+<p>Start with <span id="client-prompt">“Use the iris skill”</span> or <a href="iris.html#opencode-prompt">copy a plotting prompt</a>.</p>
+<noscript>For other clients, use the interactive CLI below or see the {source("README.md", "client directory")}.</noscript>
+</div></div>
+<h3>Choose individual skills</h3>
 {copybox(COMMAND, "Skills CLI command")}
-<div id="opencode">
-<h3>OpenCode</h3>
-<p>Install all {len(CASES)} skills in this project with one command.</p>
-{copybox(OPENCODE, "OpenCode install command")}
-<p>Start a new OpenCode session in the same project. Ask for a skill by name or <a href="iris.html#opencode-prompt">copy a plotting prompt</a>.</p>
-</div>
 <h3>Claude Code plugin</h3>
 {copybox(CLAUDE, "Claude Code plugin commands")}
 <p>Run the two slash commands in Claude Code. Start with <code>/iris:iris</code> or ask <code>/iris:ask-viz</code> which skill to use.</p>
 <details><summary>Rebuild figures with Python or R</summary><p>Install the rendering packages separately in your project. From a checkout with Python 3.12 or later, use a fresh virtual environment and run</p>
 {copybox("python -m pip install -r skills/iris/requirements.txt", "Python dependencies")}
-<p>For the project install above, <a href="https://opencode.ai/docs/skills/">OpenCode discovers skills</a> in <code>.agents/skills/</code>. Use this path in your virtual environment instead.</p>
-{copybox("python -m pip install -r .agents/skills/iris/requirements.txt", "OpenCode Python dependencies")}
+<p>For the selected project install, use this command in your virtual environment.</p>
+{copybox("python -m pip install -r .agents/skills/iris/requirements.txt", "project Python dependencies", "client-pip")}
 <p>For the R starters, use <code>ggplot2</code> and <code>ggpubfigs</code>. {source("skills/iris/references/style.md", "See the setup guide")}.</p></details></div></section>"""
 
 
 def getting_started():
     return f"""<section class="install notes" id="about">
 <div><span class="eyebrow kicker">Field notes</span><h2>Using Iris</h2>
-<p>Iris is a collection of agent skills for Claude Code, Codex and OpenCode. Each skill gives your assistant instructions for a specific part of making or reviewing a scientific figure.</p>
+<p>Iris works with the open Agent Skills format. <a href="#agents">Find your client</a>, including Cursor, GitHub Copilot, Gemini CLI, Claude Code, Codex, OpenCode, Antigravity, Cline, Posit Assistant, Windsurf and Zed. Each skill gives your assistant instructions for a specific part of making or reviewing a scientific figure.</p>
 <a href="python-r.html" class="textlink">Build a first figure in Python or R {ARROW}</a></div>
 <div>
 <h3 id="inputs">What should I give the assistant?</h3>
@@ -331,10 +343,10 @@ def index():
         f"""
 <section class="hero" aria-labelledby="title">
 <div class="intro">
-<span class="eyebrow kicker">Claude Code · Codex · OpenCode</span>
+<span class="eyebrow kicker">{len(CASES)} skills · {COUNT} AI clients</span>
 <h1 id="title"><span>Iris</span></h1>
 <p class="tagline">The art of <em>scientific visualization.</em></p>
-<p>Explore {len(CASES)} open-source AI skills for scientific plotting and illustration. Save your preferences with <a href="memory.html">Iris Memory</a>.</p>
+<p>Plot and illustrate data with Claude Code, Codex, Cursor, Copilot, Gemini CLI, OpenCode and <a href="#agents">more</a>. Save your preferences with <a href="memory.html">Iris Memory</a>.</p>
 <div class="actions"><a class="primary" href="#skills">Explore skills {ARROW}</a><a class="textlink" href="#install">How to install {ARROW}</a></div>
 </div>
 <div class="botanical">
@@ -472,11 +484,11 @@ def detail(case, i):
 {method(case.slug)}
 {simulator() if case.slug == "colorblind-friendly" else ""}
 <section class="try" id="prompt"><div><span class="eyebrow">In your project</span><h2>Try this prompt</h2>
-<p>Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
+<p>For Cursor, Copilot, Gemini CLI and <a href="./#agents">other clients</a>, ask for the skill by name. Supply the relevant files or use the linked study. Replace example terms and assumptions with your own.</p></div>
 <div class="prompt" id="opencode-prompt"><div class="switch" role="group" aria-label="Prompt format" hidden>
 <button data-mode="codex" type="button" aria-pressed="true">Codex</button>
-<button type="button" data-mode="claude" aria-pressed="false">Claude Code</button>
-<button type="button" data-mode="opencode" aria-pressed="false">OpenCode</button>
+<button type="button" id="claude-prompt" data-mode="claude" aria-pressed="false">Claude Code</button>
+<button type="button" data-mode="opencode" aria-pressed="false">OpenCode &amp; others</button>
 <button type="button" data-mode="plugin" aria-pressed="false">Claude plugin</button>
 <button type="button" data-mode="plain" aria-pressed="false">Plain text</button></div>
 <div data-skill="{case.slug}" data-command="{esc(case.prompt)}">{copybox(code, "example prompt", "wide")}</div>

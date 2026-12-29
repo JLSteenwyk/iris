@@ -86,6 +86,32 @@ for (const panel of all('[data-panel]')) {
   }
   one('.switch', panel).hidden = false;
 }
+const client = one('#client');
+if (client) {
+  const updateInstall = () => {
+    const option = client.selectedOptions[0];
+    const key = option.value;
+    const folder = option.dataset.folder;
+    const check = option.dataset.discovery === '1' ? 'Install and discovery verified' : 'Install verified';
+    one('#client-check').textContent = option.text + ' · ' + check;
+    one('#client-path').textContent = folder;
+    const code = one('#opencode .copybox code');
+    code.replaceChildren();
+    for (const part of [...client.dataset.install.split(' '), '-a ' + key, "--skill '*' -y"]) {
+      const span = document.createElement('span');
+      span.textContent = part;
+      if (code.childNodes.length) code.append(' ');
+      code.append(span);
+    }
+    one('.client-pip code').textContent = 'python -m pip install -r ' + folder + 'iris/requirements.txt';
+    one('#client-prompt').textContent = key === 'codex' ? '$iris' : key === 'claude-code' ? '/iris' : '“Use the iris skill”';
+    one('#opencode a').href = 'iris.html#' + (key === 'codex' ? 'prompt' : key === 'claude-code' ? 'claude-prompt' : 'opencode-prompt');
+    for (const button of all('#opencode .copy, .client-pip .copy')) button.textContent = 'Copy';
+  };
+  client.disabled = false;
+  client.addEventListener('change', updateInstall);
+  updateInstall();
+}
 const promptBox = one('[data-skill]');
 if (promptBox) {
   const { skill, command } = promptBox.dataset;
@@ -110,7 +136,7 @@ if (promptBox) {
     });
   }
   one('.prompt .switch').hidden = false;
-  const initial = location.hash === '#opencode-prompt' ? 'opencode' : 'codex';
+  const initial = location.hash === '#claude-prompt' ? 'claude' : location.hash === '#prompt' ? 'codex' : 'opencode';
   setMode(one('[data-mode="' + initial + '"]'));
 }
 

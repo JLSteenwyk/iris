@@ -40,7 +40,7 @@ class Method:
 
 METHODS = {
     "iris": Method(
-        "Scientific plotting with Claude Code, Codex and OpenCode",
+        "Scientific plotting with Iris and AI coding assistants",
         "Build a scientific figure from paired data with Iris. Compare means with 15 pairs of maize seedlings, inspect the Python code and download the editable SVG.",
         "How should I plot paired measurements?",
         "Keep one identifier for each pair and define the direction of subtraction in the caption. "
@@ -187,7 +187,7 @@ METHODS = {
     ),
     "ask-viz": Method(
         "Which Iris skill should I use for my figure?",
-        "Choose a scientific visualization skill for Claude Code, Codex or OpenCode. Start with a data table, an illustration brief or a draft figure that needs checking.",
+        "Choose a scientific visualization skill for your AI assistant. Start with a data table, an illustration brief or a draft figure that needs checking.",
         "Where should I start with Iris?",
         "For a raw table, start with Scientific plotting and name the comparison the reader should "
         "make. For a drawing, supply a reference and identify the structures that matter. For an "
